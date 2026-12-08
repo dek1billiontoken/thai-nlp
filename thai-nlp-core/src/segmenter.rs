@@ -383,7 +383,10 @@ impl Segmenter {
         let mut step: u32 = 0;
         let mut order: Vec<usize> = (0..ctxs.len()).collect();
         let mut rng: u64 = 0x9E37_79B9_7F4A_7C15;
-        for _ in 0..epochs {
+        for epoch in 0..epochs {
+            // First half: gold history (teacher forcing); second half: the
+            // model's own history, as at inference.
+            let own_history = epoch * 2 >= epochs;
             for i in (1..order.len()).rev() {
                 rng ^= rng << 13;
                 rng ^= rng >> 7;
@@ -405,7 +408,11 @@ impl Segmenter {
                     }
                     // Teacher forcing: history features follow gold (tried predicted
                     // history on BEST: no better).
-                    want
+                    if own_history {
+                        got
+                    } else {
+                        want
+                    }
                 });
                 for (feats, delta) in updates {
                     for b in feats {
