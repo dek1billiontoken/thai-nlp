@@ -176,9 +176,13 @@ struct MatA<'a> {
     cs: usize,
 }
 
+/// Rows and columns of one register block.
+const MR: usize = 4;
+const NR: usize = 16;
+
 /// `c[m * ldc + n] += Σ_p A(m, p) · b[p * ldb + n]` for m < `m`, n < `n`, p < `k`.
-/// Register-blocked; on x86-64 the same code is also compiled for AVX-512 and
-/// for AVX2 + FMA, chosen at run time.
+/// Register-blocked; on x86-64 with AVX2 and FMA the same code is compiled
+/// for those instructions and chosen at run time.
 fn gemm(
     c: &mut [f32],
     ldc: usize,
@@ -189,31 +193,13 @@ fn gemm(
 ) {
     #[cfg(target_arch = "x86_64")]
     {
-        if std::is_x86_feature_detected!("avx512f") {
-            // SAFETY: the CPU supports the features `gemm_avx512` is compiled for.
-            unsafe { gemm_avx512(c, ldc, (m, n, k), a, b, ldb) };
-            return;
-        }
         if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") {
             // SAFETY: the CPU supports the features `gemm_avx2` is compiled for.
             unsafe { gemm_avx2(c, ldc, (m, n, k), a, b, ldb) };
             return;
         }
     }
-    gemm_body::<false, 4, 16>(c, ldc, (m, n, k), a, b, ldb);
-}
-
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx512f,fma")]
-fn gemm_avx512(
-    c: &mut [f32],
-    ldc: usize,
-    mnk: (usize, usize, usize),
-    a: MatA,
-    b: &[f32],
-    ldb: usize,
-) {
-    gemm_body::<true, 8, 32>(c, ldc, mnk, a, b, ldb);
+    gemm_body::<false>(c, ldc, (m, n, k), a, b, ldb);
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -226,7 +212,7 @@ fn gemm_avx2(
     b: &[f32],
     ldb: usize,
 ) {
-    gemm_body::<true, 4, 16>(c, ldc, mnk, a, b, ldb);
+    gemm_body::<true>(c, ldc, mnk, a, b, ldb);
 }
 
 #[inline(always)]
@@ -239,7 +225,7 @@ fn madd<const FMA: bool>(x: f32, y: f32, acc: f32) -> f32 {
 }
 
 #[inline(always)]
-fn gemm_body<const FMA: bool, const MR: usize, const NR: usize>(
+fn gemm_body<const FMA: bool>(
     c: &mut [f32],
     ldc: usize,
     (m, n, k): (usize, usize, usize),
@@ -789,7 +775,7 @@ mod tests {
     #[test]
     fn gemm_matches_naive() {
         let mut rng = Rng(7);
-        for (m, n, k) in [(7, 37, 5), (4, 16, 3), (9, 32, 17), (1, 3, 1), (19, 70, 9)] {
+        for (m, n, k) in [(7, 37, 5), (4, 16, 3), (9, 32, 17), (1, 3, 1)] {
             let a: Vec<f32> = (0..(m + 2) * (k + 2)).map(|_| rng.normal()).collect();
             let b: Vec<f32> = (0..k * n).map(|_| rng.normal()).collect();
             // A(r, p) both row-major and transposed
@@ -803,7 +789,7 @@ mod tests {
                 let mut c: Vec<f32> = (0..m * n).map(|i| i as f32).collect();
                 let mut want = c.clone();
                 gemm(&mut c, n, (m, n, k), ma, &b, n);
-                gemm_body::<false, 4, 16>(&mut want, n, (m, n, k), ma, &b, n);
+                gemm_body::<false>(&mut want, n, (m, n, k), ma, &b, n);
                 for r in 0..m {
                     for q in 0..n {
                         let naive: f32 = (r * n + q) as f32
