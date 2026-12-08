@@ -45,6 +45,76 @@ pub struct NerTagger {
     weights: Vec<f32>,
     /// `(n_tags + 1) * n_tags` transitions; row `n_tags` is the start state.
     trans: Vec<f32>,
+    clusters: ClusterTable,
+}
+
+/// Word clusters, e.g. from `thai-embed cluster` (thai-embed-rs): one cluster
+/// id per granularity for each word. Used as NER features, so words never
+/// seen in the NER training data still share evidence with similar words.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ClusterTable {
+    columns: usize,
+    /// Sorted by word.
+    rows: Vec<(String, Vec<u32>)>,
+}
+
+const MAX_CLUSTER_COLUMNS: usize = 16;
+const MAX_CLUSTER_WORD: usize = 1024;
+
+impl ClusterTable {
+    /// Parses `word<TAB>id<TAB>id...` lines; a first line starting with `#`
+    /// is a header. Every row must have the same number of ids.
+    pub fn parse(text: &str) -> Result<Self> {
+        let mut rows = Vec::new();
+        let mut columns = None;
+        for (n, line) in text.lines().enumerate() {
+            if line.is_empty() || (n == 0 && line.starts_with('#')) {
+                continue;
+            }
+            let mut parts = line.split('\t');
+            let word = parts.next().unwrap_or("");
+            let ids = parts
+                .map(|p| p.trim().parse::<u32>())
+                .collect::<std::result::Result<Vec<u32>, _>>()
+                .map_err(|_| Error::InvalidInput(format!("clusters line {}: bad id", n + 1)))?;
+            if word.is_empty() || word.len() > MAX_CLUSTER_WORD {
+                continue;
+            }
+            if ids.is_empty()
+                || ids.len() > MAX_CLUSTER_COLUMNS
+                || columns.is_some_and(|c| c != ids.len())
+            {
+                return Err(Error::InvalidInput(format!(
+                    "clusters line {}: expected the same 1..={MAX_CLUSTER_COLUMNS} ids on every line",
+                    n + 1
+                )));
+            }
+            columns = Some(ids.len());
+            rows.push((word.to_string(), ids));
+        }
+        rows.sort();
+        rows.dedup_by(|a, b| a.0 == b.0);
+        Ok(ClusterTable {
+            columns: columns.unwrap_or(0),
+            rows,
+        })
+    }
+
+    /// Number of words.
+    pub fn len(&self) -> usize {
+        self.rows.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.rows.is_empty()
+    }
+
+    fn get(&self, word: &str) -> Option<&[u32]> {
+        self.rows
+            .binary_search_by(|(w, _)| w.as_str().cmp(word))
+            .ok()
+            .map(|i| self.rows[i].1.as_slice())
+    }
 }
 
 fn fnv(ns: u8, parts: &[&str]) -> u64 {
@@ -134,7 +204,7 @@ fn near<'a>(tokens: &[&'a str], i: usize, dir: isize) -> &'a str {
     }
 }
 
-fn features(tokens: &[&str], i: usize, out: &mut Vec<u64>) {
+fn features(tokens: &[&str], i: usize, clusters: &ClusterTable, out: &mut Vec<u64>) {
     out.clear();
     let w = tokens[i];
     let lw = w.to_lowercase();
@@ -166,6 +236,25 @@ fn features(tokens: &[&str], i: usize, out: &mut Vec<u64>) {
     out.push(fnv(20, &[&len, shape(w)]));
     out.push(fnv(21, &[near(tokens, i.saturating_sub(1), -1), np]));
     out.push(fnv(22, &[nn, near(tokens, i + 1, 1)]));
+    if !clusters.is_empty() {
+        for (slot, word) in [(0u8, w), (1, np), (2, nn)] {
+            let lower = word.to_lowercase();
+            match clusters.get(&lower) {
+                Some(ids) => {
+                    for (k, id) in ids.iter().enumerate() {
+                        let id = id.to_string();
+                        let k = k.to_string();
+                        out.push(fnv(40 + slot, &[&k, &id]));
+                        if slot == 0 {
+                            out.push(fnv(43, &[&k, &id, np]));
+                            out.push(fnv(44, &[&k, &id, nn]));
+                        }
+                    }
+                }
+                None => out.push(fnv(40 + slot, &["none", shape(word)])),
+            }
+        }
+    }
 }
 
 /// Splits a BIO tag into (prefix, label): `B-PERSON` -> (`B`, `PERSON`).
@@ -347,11 +436,11 @@ impl NerTagger {
         emis
     }
 
-    fn sentence_features(tokens: &[&str]) -> Vec<Vec<u64>> {
+    fn sentence_features(&self, tokens: &[&str]) -> Vec<Vec<u64>> {
         let mut buf = Vec::new();
         (0..tokens.len())
             .map(|i| {
-                features(tokens, i, &mut buf);
+                features(tokens, i, &self.clusters, &mut buf);
                 buf.clone()
             })
             .collect()
@@ -363,6 +452,17 @@ impl NerTagger {
         corpus: &[Vec<(String, String)>],
         epochs: usize,
         log2_buckets: u32,
+    ) -> Result<Self> {
+        Self::train_with_clusters(corpus, epochs, log2_buckets, ClusterTable::default())
+    }
+
+    /// Like [`NerTagger::train`], with word-cluster features. The clusters are
+    /// stored in the model.
+    pub fn train_with_clusters(
+        corpus: &[Vec<(String, String)>],
+        epochs: usize,
+        log2_buckets: u32,
+        clusters: ClusterTable,
     ) -> Result<Self> {
         if !(8..=MAX_LOG2_BUCKETS).contains(&log2_buckets) {
             return Err(Error::InvalidInput(format!(
@@ -385,6 +485,7 @@ impl NerTagger {
             log2_buckets,
             weights: vec![0.0; buckets * n],
             trans: vec![0.0; (n + 1) * n],
+            clusters,
         };
         let data: Vec<(Vec<Vec<u64>>, Vec<usize>)> = corpus
             .iter()
@@ -395,7 +496,7 @@ impl NerTagger {
                     .iter()
                     .map(|(_, t)| model.tags.binary_search(t).unwrap_or(0))
                     .collect();
-                (Self::sentence_features(&toks), gold)
+                (model.sentence_features(&toks), gold)
             })
             .collect();
 
@@ -454,7 +555,7 @@ impl NerTagger {
 
     /// BIO tag for each token.
     pub fn tag(&self, tokens: &[&str]) -> Vec<&str> {
-        let feats = Self::sentence_features(tokens);
+        let feats = self.sentence_features(tokens);
         let emis = self.emissions(&feats);
         self.viterbi(&emis, tokens.len())
             .into_iter()
@@ -512,6 +613,15 @@ impl NerTagger {
                 out.extend_from_slice(&w.to_le_bytes());
             }
         }
+        out.extend_from_slice(&(self.clusters.columns as u32).to_le_bytes());
+        out.extend_from_slice(&(self.clusters.rows.len() as u32).to_le_bytes());
+        for (word, ids) in &self.clusters.rows {
+            out.extend_from_slice(&(word.len() as u32).to_le_bytes());
+            out.extend_from_slice(word.as_bytes());
+            for id in ids {
+                out.extend_from_slice(&id.to_le_bytes());
+            }
+        }
         out
     }
 
@@ -564,6 +674,25 @@ impl NerTagger {
                 weights[b * n + k] = w;
             }
         }
+        let columns = u32_at(take(4)?) as usize;
+        if columns > MAX_CLUSTER_COLUMNS {
+            return Err(bad("too many cluster columns"));
+        }
+        let count = u32_at(take(4)?) as usize;
+        let mut rows: Vec<(String, Vec<u32>)> = Vec::new();
+        for _ in 0..count {
+            let len = u32_at(take(4)?) as usize;
+            if len == 0 || len > MAX_CLUSTER_WORD {
+                return Err(bad("cluster word length out of range"));
+            }
+            let word =
+                std::str::from_utf8(take(len)?).map_err(|_| bad("cluster word not UTF-8"))?;
+            let ids = take(columns * 4)?.chunks(4).map(&u32_at).collect();
+            if rows.last().is_some_and(|(w, _)| w.as_str() >= word) {
+                return Err(bad("cluster words not sorted"));
+            }
+            rows.push((word.to_string(), ids));
+        }
         if take(1).is_ok() {
             return Err(bad("trailing bytes"));
         }
@@ -572,6 +701,7 @@ impl NerTagger {
             log2_buckets: log2,
             weights,
             trans,
+            clusters: ClusterTable { columns, rows },
         })
     }
 
@@ -655,6 +785,21 @@ mod tests {
         let mut extra = bytes.clone();
         extra.push(0);
         assert!(NerTagger::from_bytes(&extra).is_err());
+    }
+
+    #[test]
+    fn cluster_features_generalize_and_round_trip() {
+        let table =
+            ClusterTable::parse("#k\t2\nสมชาย\t0\nสมหญิง\t0\nวิชัย\t0\nมานี\t0\nสุดา\t0\nไป\t1\n")
+                .unwrap();
+        assert_eq!(table.len(), 6);
+        let m = NerTagger::train_with_clusters(&corpus(), 10, 12, table).unwrap();
+        let back = NerTagger::from_bytes(&m.to_bytes()).unwrap();
+        let toks = ["คุณ", "สุดา", "อยู่", "ระยอง"];
+        assert_eq!(m.tag(&toks), back.tag(&toks));
+        assert_eq!(m.tag(&toks)[1], "B-PERSON");
+        assert!(ClusterTable::parse("a\t1\nb\t1\t2\n").is_err());
+        assert!(ClusterTable::parse("a\tx\n").is_err());
     }
 
     #[test]
