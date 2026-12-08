@@ -925,111 +925,150 @@ impl Bert {
     ) {
         let n_params = self.params.len();
         let lay = Lay::new(self.cfg);
+        let threads = cfg.threads.max(1);
         let mut m = vec![0.0f32; n_params];
         let mut v = vec![0.0f32; n_params];
+        // one gradient buffer per thread, kept across steps
+        let mut grads: Vec<Vec<f32>> = (0..threads).map(|_| vec![0.0f32; n_params]).collect();
         let mut rng = Rng(cfg.seed | 1);
         let mut order: Vec<usize> = (0..samples.len()).collect();
         let batch = cfg.batch.max(1);
         let steps_per_epoch = samples.len().div_ceil(batch).max(1);
         let total = (steps_per_epoch * cfg.epochs.max(1)) as f32;
         let warm = (total * cfg.warmup).max(1.0);
-        let threads = cfg.threads.max(1);
-        let (b1, b2, eps) = (0.9f32, 0.999f32, 1e-8f32);
         // no weight decay on biases, layer norms and the position / type rows
-        let mut decay = vec![true; n_params];
-        decay[lay.pos..lay.eln_b + self.cfg.hidden].fill(false);
+        let h = self.cfg.hidden;
+        let mut no_decay: Vec<(usize, usize)> = vec![(lay.pos, lay.eln_b + h)];
         for o in &lay.layers {
             for (at, n) in [
-                (o.q_b, self.cfg.hidden),
-                (o.k_b, self.cfg.hidden),
-                (o.v_b, self.cfg.hidden),
-                (o.o_b, self.cfg.hidden),
-                (o.ln1_g, 2 * self.cfg.hidden),
+                (o.q_b, h),
+                (o.k_b, h),
+                (o.v_b, h),
+                (o.o_b, h),
+                (o.ln1_g, 2 * h),
                 (o.i_b, self.cfg.inter),
-                (o.f_b, self.cfg.hidden),
-                (o.ln2_g, 2 * self.cfg.hidden),
+                (o.f_b, h),
+                (o.ln2_g, 2 * h),
             ] {
-                decay[at..at + n].fill(false);
+                no_decay.push((at, at + n));
             }
         }
-        decay[lay.head_b..].fill(false);
+        no_decay.push((lay.head_b, n_params));
+        let mut decay = vec![true; n_params];
+        for &(s, e) in &no_decay {
+            decay[s..e].fill(false);
+        }
         let start = std::time::Instant::now();
         let mut step = 0usize;
+        let chunk = n_params.div_ceil(threads);
         for epoch in 0..cfg.epochs {
             for i in (1..order.len()).rev() {
                 order.swap(i, (rng.next() as usize) % (i + 1));
             }
             let (mut ep_loss, mut ep_n) = (0.0f64, 0usize);
-            for chunk in order.chunks(batch) {
+            for batch_ids in order.chunks(batch) {
                 let me = &*self;
-                let parts: Vec<Vec<usize>> = (0..threads)
-                    .map(|t| chunk.iter().copied().skip(t).step_by(threads).collect())
-                    .collect();
-                let results: Vec<(Vec<f32>, f32, usize)> = thread::scope(|sc| {
-                    let hs: Vec<_> = parts
-                        .iter()
-                        .filter(|p| !p.is_empty())
-                        .map(|part| {
+                // forward / backward; threads take the next sequence as they finish
+                let next = std::sync::atomic::AtomicUsize::new(0);
+                let next = &next;
+                let stats: Vec<(f32, usize)> = thread::scope(|sc| {
+                    let hs: Vec<_> = grads
+                        .iter_mut()
+                        .map(|g| {
                             sc.spawn(move || {
-                                let mut g = vec![0.0f32; n_params];
+                                g.fill(0.0);
                                 let (mut loss, mut n) = (0.0f32, 0usize);
-                                for &s in part {
+                                while let Some(&s) = batch_ids
+                                    .get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
+                                {
                                     let (ids, labels) = &samples[s];
                                     let tr = me.forward(ids, true);
-                                    loss += me.backward(&tr, labels, cfg.pos_weight, &mut g);
+                                    loss += me.backward(&tr, labels, cfg.pos_weight, g);
                                     n += labels.iter().filter(|&&l| l != IGNORE).count();
                                 }
-                                (g, loss, n)
+                                (loss, n)
                             })
                         })
                         .collect();
                     hs.into_iter().filter_map(|h| h.join().ok()).collect()
                 });
-                let mut grad = vec![0.0f32; n_params];
-                let (mut loss, mut n) = (0.0f32, 0usize);
-                for (g, l, k) in results {
-                    axpy(&mut grad, 1.0, &g);
-                    loss += l;
-                    n += k;
-                }
+                let loss: f32 = stats.iter().map(|s| s.0).sum();
+                let n: usize = stats.iter().map(|s| s.1).sum();
                 if n == 0 {
                     continue;
                 }
                 let scale = 1.0 / n as f32;
-                let mut norm = 0.0f32;
-                for g in &mut grad {
-                    *g *= scale;
-                    norm += *g * *g;
-                }
-                let clip = (1.0 / norm.sqrt().max(1e-12)).min(1.0);
+                // sum the threads' gradients into the first buffer, in parallel slices
+                let (first, rest) = grads.split_at_mut(1);
+                let norm2: f32 = thread::scope(|sc| {
+                    let rest = &*rest;
+                    let hs: Vec<_> = first[0]
+                        .chunks_mut(chunk)
+                        .enumerate()
+                        .map(|(k, g0)| {
+                            sc.spawn(move || {
+                                let off = k * chunk;
+                                let mut s2 = 0.0f32;
+                                for other in rest {
+                                    axpy(g0, 1.0, &other[off..off + g0.len()]);
+                                }
+                                for x in g0.iter_mut() {
+                                    *x *= scale;
+                                    s2 += *x * *x;
+                                }
+                                s2
+                            })
+                        })
+                        .collect();
+                    hs.into_iter().filter_map(|h| h.join().ok()).sum()
+                });
+                let clip = (1.0 / norm2.sqrt().max(1e-12)).min(1.0);
                 step += 1;
-                let s = step as f32;
-                let f = if s < warm {
-                    s / warm
+                let st = step as f32;
+                let f = if st < warm {
+                    st / warm
                 } else {
-                    ((total - s) / (total - warm).max(1.0)).max(0.0)
+                    ((total - st) / (total - warm).max(1.0)).max(0.0)
                 };
+                let (b1, b2, eps) = (0.9f32, 0.999f32, 1e-8f32);
                 let (c1, c2) = (1.0 - b1.powi(step as i32), 1.0 - b2.powi(step as i32));
-                for (i, ((pv, &g), (mi, vi))) in self
-                    .params
-                    .iter_mut()
-                    .zip(&grad)
-                    .zip(m.iter_mut().zip(v.iter_mut()))
-                    .enumerate()
-                {
-                    let lr = f * if i >= lay.head_w {
-                        cfg.head_learning_rate
-                    } else {
-                        cfg.learning_rate
-                    };
-                    let g = g * clip;
-                    *mi = b1 * *mi + (1.0 - b1) * g;
-                    *vi = b2 * *vi + (1.0 - b2) * g * g;
-                    if decay[i] {
-                        *pv -= lr * cfg.weight_decay * *pv;
+                let (lr_body, lr_head, wd) = (
+                    f * cfg.learning_rate,
+                    f * cfg.head_learning_rate,
+                    cfg.weight_decay,
+                );
+                let head_w = lay.head_w;
+                let g0 = &grads[0];
+                let decay = &decay;
+                thread::scope(|sc| {
+                    for (k, ((pc, mc), vc)) in self
+                        .params
+                        .chunks_mut(chunk)
+                        .zip(m.chunks_mut(chunk))
+                        .zip(v.chunks_mut(chunk))
+                        .enumerate()
+                    {
+                        sc.spawn(move || {
+                            let off = k * chunk;
+                            for (j, ((pv, mi), vi)) in pc
+                                .iter_mut()
+                                .zip(mc.iter_mut())
+                                .zip(vc.iter_mut())
+                                .enumerate()
+                            {
+                                let i = off + j;
+                                let g = g0[i] * clip;
+                                let lr = if i >= head_w { lr_head } else { lr_body };
+                                *mi = b1 * *mi + (1.0 - b1) * g;
+                                *vi = b2 * *vi + (1.0 - b2) * g * g;
+                                if decay[i] {
+                                    *pv -= lr * wd * *pv;
+                                }
+                                *pv -= lr * (*mi / c1) / ((*vi / c2).sqrt() + eps);
+                            }
+                        });
                     }
-                    *pv -= lr * (*mi / c1) / ((*vi / c2).sqrt() + eps);
-                }
+                });
                 ep_loss += f64::from(loss);
                 ep_n += n;
                 if step.is_multiple_of(50) {

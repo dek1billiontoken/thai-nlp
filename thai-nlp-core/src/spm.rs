@@ -56,13 +56,23 @@ fn normalize_spans(text: &str) -> Vec<(char, Range<usize>)> {
                 push('\u{0E4D}', r.clone());
                 push('\u{0E32}', r);
             }
+            // format and control characters are dropped
+            '\u{00AD}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2061}'..='\u{2064}'
+            | '\u{206A}'..='\u{206F}' => {}
+            c if c.is_control() && !c.is_whitespace() => {}
+            '\u{2103}' => {
+                push('\u{00B0}', r.clone());
+                push('C', r);
+            }
             '\u{2026}' => {
                 for _ in 0..3 {
                     push('.', r.clone());
                 }
             }
             c if c.is_whitespace()
-                || matches!(c, '\u{200B}'..='\u{200D}' | '\u{2060}' | '\u{FEFF}') =>
+                || matches!(c, '\u{200B}'..='\u{200F}' | '\u{2060}' | '\u{FEFF}') =>
             {
                 push(' ', r);
             }

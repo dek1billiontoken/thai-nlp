@@ -90,7 +90,7 @@ fn sample<S: AsRef<str>>(sents: &[S]) -> (Vec<char>, Vec<u8>) {
 }
 
 /// Punctuation dropped from the speech-like variant of a partial document.
-fn is_punct(c: char) -> bool {
+pub(crate) fn is_punct(c: char) -> bool {
     c.is_ascii_punctuation()
         || matches!(
             c,
