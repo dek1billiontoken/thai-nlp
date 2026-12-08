@@ -11,7 +11,8 @@ use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
     parse_conllu_words, parse_ner_tsv, parse_thai_date, sent_tokenize, tcc_iter,
     thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
-    DialectAnalyzer, NerTagger, PosTagger, Segmenter, SpellChecker, Stopwords, Tokenizer,
+    DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SpellChecker, Stopwords,
+    Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
@@ -45,6 +46,7 @@ fn print_usage() {
     );
     println!("  pos-train <train.conllu> <out.model> [epochs]     Train the POS tagger on CoNLL-U");
     println!("  pos-eval <model> <test.conllu>     POS tagging accuracy on CoNLL-U");
+    println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
     println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
@@ -133,6 +135,8 @@ fn parse_options(args: &[String]) -> CmdOptions {
                     i += 1;
                 }
             }
+            "--raw" => {}
+            "--lexicon" => i += 1,
             other => opts.text_parts.push(other.to_owned()),
         }
         i += 1;
@@ -718,6 +722,32 @@ fn cmd_segment(sep: &str) {
     }
 }
 
+/// Splits a dictionary compound into two dictionary words of at least two
+/// characters each (`ไปเที่ยว` -> `ไป`, `เที่ยว`), so each is romanized as a
+/// word, when the split does not change the reading; otherwise returns the
+/// word whole.
+fn split_compound<'a>(word: &'a str, dict: &mut Trie) -> Vec<&'a str> {
+    let starts_syllable =
+        |c: char| ('\u{0E01}'..='\u{0E2E}').contains(&c) || ('\u{0E40}'..='\u{0E44}').contains(&c);
+    let idx: Vec<usize> = word.char_indices().map(|(i, _)| i).collect();
+    for k in (2..idx.len().saturating_sub(1)).rev() {
+        let (a, b) = word.split_at(idx[k]);
+        if b.chars().next().is_some_and(starts_syllable)
+            && !a
+                .chars()
+                .last()
+                .is_some_and(|c| ('\u{0E40}'..='\u{0E44}').contains(&c))
+            && dict.contains(a)
+            && dict.contains(b)
+            && thai_nlp_core::romanize(a) + &thai_nlp_core::romanize(b)
+                == thai_nlp_core::romanize(word)
+        {
+            return vec![a, b];
+        }
+    }
+    vec![word]
+}
+
 fn read_ner_corpus(path: &str) -> Vec<Vec<(String, String)>> {
     let text = fs::read_to_string(path).unwrap_or_else(|e| {
         eprintln!("error: cannot read {path}: {e}");
@@ -902,6 +932,59 @@ fn main() {
         Some("dialect") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_dialect(&opts);
+        }
+        Some("romanize") => {
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            let text = resolve_input(&opts).unwrap_or_else(|e| {
+                eprintln!("error: {e}");
+                process::exit(1);
+            });
+            let raw = args.iter().any(|a| a == "--raw");
+            let lexicon_path = args
+                .iter()
+                .position(|a| a == "--lexicon")
+                .and_then(|i| args.get(i + 1).cloned())
+                .or_else(|| env::var("THAI_NLP_ROMAN_LEXICON").ok());
+            let romanizer = match lexicon_path {
+                Some(path) => {
+                    let text = fs::read_to_string(&path).unwrap_or_else(|e| {
+                        eprintln!("error: cannot read {path}: {e}");
+                        process::exit(3);
+                    });
+                    Romanizer::with_lexicon(&text)
+                }
+                None => Romanizer::new(),
+            };
+            let mut tokenizer = Tokenizer::new();
+            for line in text.lines() {
+                let norm = normalize(line);
+                let mut parts: Vec<String> = Vec::new();
+                for chunk in norm.split_whitespace() {
+                    if raw || romanizer.knows(chunk) {
+                        parts.push(romanizer.word(chunk));
+                        continue;
+                    }
+                    let words: Vec<String> = tokenizer
+                        .tokenize_normalized(chunk, false)
+                        .into_iter()
+                        .map(str::to_owned)
+                        .collect();
+                    for w in &words {
+                        if w == "ๆ" {
+                            if let Some(prev) = parts.last().cloned() {
+                                parts.push(prev);
+                            }
+                        } else if romanizer.knows(w) {
+                            parts.push(romanizer.word(w));
+                        } else {
+                            for piece in split_compound(w, tokenizer.dict_mut()) {
+                                parts.push(romanizer.word(piece));
+                            }
+                        }
+                    }
+                }
+                println!("{}", parts.join(" "));
+            }
         }
         Some("ner") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));

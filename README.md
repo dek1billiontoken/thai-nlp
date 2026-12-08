@@ -54,6 +54,7 @@ thai-nlp bench
 thai-nlp spell "ผมชอบโทรศัพมาก"        # โทรศัพ @15 -> โทรศัพท์, ...
 thai-nlp num 2011021                   # สองล้านหนึ่งหมื่นหนึ่งพันยี่สิบเอ็ด
 thai-nlp baht 1,250.50                 # หนึ่งพันสองร้อยห้าสิบบาทห้าสิบสตางค์
+thai-nlp romanize "ฉันอยากไปเที่ยวเชียงใหม่"  # chan yak pai thiao chiangmai (RTGS)
 thai-nlp date "วันที่ 8 ธ.ค. 2569"       # วันอังคารที่ 8 ธันวาคม พ.ศ. 2569 (2026-12-08)
 
 # Segment a file line by line (e.g. for thai-embed-rs: thai-embed train seg.txt m.temb --unit word)
@@ -88,6 +89,27 @@ Hugging Face: [JonusNattapong/thai-nlp-segmenter-pud](https://huggingface.co/Jon
   - `eval`: Span-level Precision, Recall, and F1-Score evaluator.
 - **`thai-nlp-cli`**: Zero-dependency CLI tool with `stdin` pipe support (`-`) for tokenization, sentence splitting, Soundex, regional dialect analysis, F1 evaluation, and `std::time::Instant` benchmarks.
 
+
+## Romanization (RTGS)
+
+`romanize` / `thai-nlp romanize`: rule-based Royal Institute (RTGS) transcription, plus an
+optional exception lexicon (`--lexicon words.tsv`, or `THAI_NLP_ROMAN_LEXICON`; TSV `thai<TAB>roman`)
+for words whose reading the spelling does not show (linking vowels such as ราชบุรี *ratchaburi*,
+irregular words, names). The CLI segments text first, looks each word up in the lexicon, and
+splits a compound into two dictionary words when their readings join to the same result.
+
+Exact match after removing spaces:
+
+| set | thai-nlp rules | thai-nlp + lexicon | PyThaiNLP `royin` |
+|---|---:|---:|---:|
+| 149 common words (`bench/romanize`, self-made) | **96.0%** | | 82.6% |
+| 77 province names (official RTGS, self-made list) | **72.7%** | | 44.2% |
+| 3,000 held-out pairs of [thai-romanization-dataset](https://huggingface.co/datasets/pythainlp/thai-romanization-dataset) (mostly names) | 57.3% | **89.6%** | 36.6% |
+
+The held-out pairs are words the lexicon was not built from (split by CRC32 of the word). The
+lexicon is published separately because its source is CC BY-SA 3.0:
+[JonusNattapong/thai-romanization-lexicon](https://huggingface.co/datasets/JonusNattapong/thai-romanization-lexicon).
+Run the small sets with `python bench/romanize/bench.py` (PyThaiNLP installed).
 
 ## Accuracy and speed vs other engines (reproducible)
 
