@@ -28,6 +28,6 @@ jobs:
         run: |
           cargo build --release -p thai-nlp-cli
           bin=target/release/thai-nlp
-          $bin tokenize "นายกรัฐมนตรีประกาศนโยบายเศรษฐกิจใหม่" | grep -q "นายกรัฐมนตรี | ประกาศ"
+          $bin tokenize "นายกรัฐมนตรีประกาศนโยบายเศรษฐกิจใหม่" | grep "นายกรัฐมนตรี | ประกาศ" > /dev/null
           test "$($bin baht 100)" = "หนึ่งร้อยบาทถ้วน"
           test "$($bin num 21)" = "ยี่สิบเอ็ด"
