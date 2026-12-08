@@ -131,3 +131,33 @@ Tried and dropped: adding VISTEC to a plain model (TUD test 0.903 -> 0.826), ove
 time of a single-style model (twice the features). "TUD+PUD plain": PUD row from the same 5
 folds, other rows trained on TUD train plus all of PUD.
 
+## Sentence segmentation
+
+Test data: `sentseg/data/sentences/*.jsonl` of
+[OpenThai2.0-NLP-Core-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-NLP-Core-Benchmark)
+(boundary F1, whitespace removed, document ends not counted: the benchmark's definition; our
+scorer reproduces its "a sentence at every whitespace" row: ALT 25.05, PUD 35.87).
+
+```bash
+# training documents, three variants each (as written / no whitespace / no whitespace or punctuation)
+REPS=3 python3 bench/sentence/make_sent.py tud-train.conllu tud.tsv        # random TUD sentences joined
+ALT_TEST_JSONL=sentseg/data/sentences/alt.jsonl \
+  python3 bench/sentence/make_alt.py alt.tsv alt-parallel/train-00000-of-00001.parquet   # mutiyama/alt
+python3 bench/sentence/make_alt.py altdev/ alt-parallel/validation-00000-of-00001.parquet   # dev
+python3 bench/sentence/make_scb.py scb/train-00000-of-00001.parquet scb.tsv 100000         # pythainlp/scb_mt_enth_2020
+cat tud.tsv alt.tsv scb.tsv > train.tsv
+thai-nlp sent-train train.tsv sentence.model 10 22 --clusters clusters-top50k.tsv --threshold -10
+THAI_NLP_SENT_MODEL=sentence.model python3 bench/sentence/sentscore.py sentseg/data/sentences
+```
+
+| set | F1 | | set | F1 | | set | F1 |
+|---|---:|---|---|---:|---|---|---:|
+| alt | 67.2 | | alt-nospace | 57.0 | | alt-asr | 53.6 |
+| pud | 60.0 | | pud-nospace | 38.7 | | pud-asr | 38.0 |
+| sukity | 68.3 | | sukity-nospace | 48.2 | | sukity-asr | 46.3 |
+
+ALT validation (dev, threshold sweep): as written 65.2 / 66.1 / 67.5 at threshold 0 / -5 / -10.
+Without scb the dev score is higher (70.0) but sukity (chat, reviews, other registers) drops from
+68.3 to 58.9, so scb stays. Still far below neural models (OpenThai2.0-NLP-Core-Lite 87.8 as written):
+a linear model over `newmm` words cannot tell a clause-final space from a sentence-final one well.
+

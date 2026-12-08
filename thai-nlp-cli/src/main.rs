@@ -9,10 +9,10 @@ use std::time::Instant;
 
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
-    parse_conllu_words, parse_ner_tsv, parse_thai_date, sent_tokenize, tcc_iter,
-    thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
-    DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SpellChecker, Stopwords,
-    Tokenizer,
+    parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
+    tcc_iter, thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
+    DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SentenceSegmenter, SpellChecker,
+    Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
@@ -46,6 +46,11 @@ fn print_usage() {
     );
     println!("  pos-train <train.conllu> <out.model> [epochs]     Train the POS tagger on CoNLL-U");
     println!("  pos-eval <model> <test.conllu>     POS tagging accuracy on CoNLL-U");
+    println!("  sent-train <docs.tsv> <out.model> [epochs] [log2 buckets, 20] [--clusters c.tsv] [--threshold T]");
+    println!("                                     Train sentence segmentation:");
+    println!(
+        "                                     one document per line, sentences separated by tabs"
+    );
     println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
@@ -68,6 +73,7 @@ fn print_usage() {
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
     println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
+    println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train) for `sent`");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -255,7 +261,28 @@ fn cmd_sent(opts: &CmdOptions) {
         }
     };
 
-    let sentences = sent_tokenize(&text);
+    let model = env::var_os("THAI_NLP_SENT_MODEL").map(|path| {
+        SentenceSegmenter::load_from_file(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot load sentence model {}: {e}",
+                path.to_string_lossy()
+            );
+            process::exit(3);
+        })
+    });
+    let model = model.map(|mut m| {
+        if let Some(t) = env::var("THAI_NLP_SENT_THRESHOLD")
+            .ok()
+            .and_then(|t| t.parse().ok())
+        {
+            m.set_threshold(t);
+        }
+        m
+    });
+    let sentences = match &model {
+        Some(m) => m.split(&text),
+        None => sent_tokenize(&text),
+    };
     if opts.json {
         println!("{{\"sentences\":{}}}", json_str_array(&sentences));
     } else {
@@ -706,6 +733,39 @@ fn cmd_seg_train(train: &str, out: &str, epochs: usize, buckets_log2: u32) {
     );
 }
 
+fn cmd_sent_train(
+    train: &str,
+    out: &str,
+    epochs: usize,
+    buckets_log2: u32,
+    clusters: Option<&str>,
+    threshold: f32,
+) {
+    let docs = parse_sentence_docs(&read_file_or_exit(train));
+    let start = Instant::now();
+    let mut model =
+        SentenceSegmenter::with_tokenizer(Tokenizer::new(), 1usize << buckets_log2.clamp(10, 26));
+    if let Some(path) = clusters {
+        let table = ClusterTable::parse(&read_file_or_exit(path)).unwrap_or_else(|e| {
+            eprintln!("error: {path}: {e}");
+            std::process::exit(3);
+        });
+        model = model.with_clusters(table);
+    }
+    model.train(&docs, epochs);
+    model.set_threshold(threshold);
+    if let Err(e) = model.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} documents, {epochs} epochs in {:.1}s; {} weights; saved {out}",
+        docs.len(),
+        start.elapsed().as_secs_f64(),
+        model.feature_count()
+    );
+}
+
 fn cmd_pos_eval(model: &str, test: &str) {
     let tagger = PosTagger::load_from_file(model).unwrap_or_else(|e| {
         eprintln!("error: cannot load {model}: {e}");
@@ -970,6 +1030,34 @@ fn main() {
                 let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
                 let buckets = args.get(5).and_then(|b| b.parse().ok()).unwrap_or(20);
                 cmd_seg_train(train, out, epochs, buckets);
+            }
+            _ => print_usage(),
+        },
+        Some("sent-train") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let flag = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                        .map(String::as_str)
+                };
+                let mut pos = Vec::new();
+                let mut skip = false;
+                for a in args.iter().skip(4) {
+                    if skip {
+                        skip = false;
+                    } else if a.starts_with("--") {
+                        skip = true;
+                    } else {
+                        pos.push(a.as_str());
+                    }
+                }
+                let epochs = pos.first().and_then(|e| e.parse().ok()).unwrap_or(10);
+                let buckets = pos.get(1).and_then(|b| b.parse().ok()).unwrap_or(20);
+                let threshold = flag("--threshold")
+                    .and_then(|t| t.parse().ok())
+                    .unwrap_or(0.0);
+                cmd_sent_train(train, out, epochs, buckets, flag("--clusters"), threshold);
             }
             _ => print_usage(),
         },

@@ -53,9 +53,9 @@ pub struct NerTagger {
 /// seen in the NER training data still share evidence with similar words.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ClusterTable {
-    columns: usize,
+    pub(crate) columns: usize,
     /// Sorted by word.
-    rows: Vec<(String, Vec<u32>)>,
+    pub(crate) rows: Vec<(String, Vec<u32>)>,
 }
 
 const MAX_CLUSTER_COLUMNS: usize = 16;
@@ -109,7 +109,7 @@ impl ClusterTable {
         self.rows.is_empty()
     }
 
-    fn get(&self, word: &str) -> Option<&[u32]> {
+    pub(crate) fn get(&self, word: &str) -> Option<&[u32]> {
         self.rows
             .binary_search_by(|(w, _)| w.as_str().cmp(word))
             .ok()
