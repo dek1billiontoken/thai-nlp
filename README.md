@@ -89,6 +89,32 @@ thai-nlp seg-train "tud=tud.conllu,pud=pud.conllu,vistec=vistec.conllu" seg.mode
 
 Steps in `bench/README.md` ("Multi-style segmenter").
 
+## Sentence segmentation
+
+`thai-nlp sent` splits with rules by default. A learned model (`SentenceSegmenter`, `thai-nlp sent-train`)
+reads the words around every candidate end, whether a space follows, open quotes, the chunks before and
+after, and word clusters, so it also splits text written without spaces (chat, speech recognition):
+
+```bash
+THAI_NLP_SENT_MODEL=sentence.model thai-nlp sent "สวัสดีครับ วันนี้อากาศดีมาก ผมจะไปเที่ยวทะเล คุณจะไปด้วยไหม"
+# [1] สวัสดีครับ วันนี้อากาศดีมาก  [2] ผมจะไปเที่ยวทะเล  [3] คุณจะไปด้วยไหม
+```
+
+Boundary F1 on the sentence part of
+[OpenThai2.0-NLP-Core-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-NLP-Core-Benchmark)
+(9 of its 12 sets; OPUS-100 is not distributed; mean of ALT, PUD, sukity per condition):
+
+| system | as written | no spaces | no spaces or punctuation (ASR) |
+|---|---:|---:|---:|
+| thai-nlp rules (`sent_tokenize`) | 13.3 | 4.1 | 0.0 |
+| thai-nlp learned model | 65.2 | 48.0 | 46.0 |
+| OpenThai2.0-NLP-Core-Lite (their table) | **87.8** | **80.2** | **78.2** |
+
+Trained on open data only: UD Thai-TUD train (CC BY-SA 4.0), ALT Parallel Corpus train (CC BY 4.0;
+no article of the benchmark's ALT test), 100k one-sentence pairs of scb-mt-en-th-2020 (CC BY-SA 4.0),
+clusters from [thai-embed-wiki-w100](https://huggingface.co/JonusNattapong/thai-embed-wiki-w100).
+The threshold was chosen on ALT validation. Steps in `bench/README.md` ("Sentence segmentation").
+
 ## Workspace Architecture
 
 - **`thai-nlp-dict`**: Compact flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary child search) with an embedded full Central Thai dictionary (`62,122` words: PyThaiNLP `words_th.txt`, CC0-1.0, merged with our starter list; the `full-dict` feature, on by default — turn it off for the `1,952`-word starter list), `Trie::fuzzy_search` (Levenshtein, pruned trie walk), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and external dictionary loading (`Trie::from_file`).
