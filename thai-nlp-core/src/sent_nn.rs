@@ -13,7 +13,9 @@ use crate::nn::{char_id, CharCnn, CnnConfig, TrainConfig};
 use crate::segmenter::Ctx;
 use crate::tokenizer::Tokenizer;
 
-const MAGIC: &[u8; 8] = b"TNLPSNN1";
+const MAGIC: &[u8; 8] = b"TNLPSNN2";
+/// Older layout without the window.
+const MAGIC_V1: &[u8; 8] = b"TNLPSNN1";
 /// Character rows of the embedding table.
 const CHAR_ROWS: usize = 1024;
 /// Positions read per character with dictionary features.
@@ -26,6 +28,8 @@ const FEAT_ROWS: usize = 20;
 pub struct SentenceNet {
     cnn: CharCnn,
     threshold: f32,
+    /// an end must have the highest logit within this many characters
+    window: u32,
     /// dictionary for the features; `None` for a characters-only network
     tok: Option<Tokenizer>,
 }
@@ -227,6 +231,7 @@ impl SentenceNet {
         Self {
             cnn,
             threshold: 0.0,
+            window: 0,
             tok,
         }
     }
@@ -248,6 +253,39 @@ impl SentenceNet {
         self.threshold = t;
     }
 
+    /// Non-maximum suppression window: a sentence ends only where the logit
+    /// is the highest within this many characters on each side (0: off).
+    #[must_use]
+    pub fn window(&self) -> u32 {
+        self.window
+    }
+
+    /// Sets the suppression window (saved with the model).
+    pub fn set_window(&mut self, w: u32) {
+        self.window = w;
+    }
+
+    /// Indices of the characters a sentence ends after.
+    fn ends(&self, chars: &[char], logits: &[f32]) -> Vec<usize> {
+        let w = self.window as usize;
+        let score = |i: usize| {
+            if chars.get(i).is_none_or(|c| c.is_whitespace()) {
+                f32::NEG_INFINITY
+            } else {
+                logits.get(i).copied().unwrap_or(f32::NEG_INFINITY)
+            }
+        };
+        (0..chars.len())
+            .filter(|&i| {
+                let z = score(i);
+                z > self.threshold
+                    // ties go to the earlier position
+                    && (i.saturating_sub(w)..i).all(|j| score(j) < z)
+                    && (i + 1..=(i + w).min(chars.len().saturating_sub(1))).all(|j| score(j) <= z)
+            })
+            .collect()
+    }
+
     /// The underlying network.
     #[must_use]
     pub fn network(&self) -> &CharCnn {
@@ -258,13 +296,14 @@ impl SentenceNet {
     #[must_use]
     pub fn split<'a>(&self, text: &'a str) -> Vec<&'a str> {
         let chars: Vec<(usize, char)> = text.char_indices().collect();
+        let cs: Vec<char> = chars.iter().map(|&(_, c)| c).collect();
         let logits = self.logits(text);
         let mut out = Vec::new();
         let mut start = 0usize;
-        for (i, &(b, c)) in chars.iter().enumerate() {
-            if c.is_whitespace() || logits.get(i).is_none_or(|&z| z <= self.threshold) {
+        for i in self.ends(&cs, &logits) {
+            let Some(&(b, c)) = chars.get(i) else {
                 continue;
-            }
+            };
             let end = b + c.len_utf8();
             if let Some(s) = text
                 .get(start..end)
@@ -281,11 +320,12 @@ impl SentenceNet {
         out
     }
 
-    /// Model bytes: magic, threshold, then the network.
+    /// Model bytes: magic, threshold, window, then the network.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = MAGIC.to_vec();
         out.extend_from_slice(&self.threshold.to_le_bytes());
+        out.extend_from_slice(&self.window.to_le_bytes());
         out.extend_from_slice(&self.cnn.to_bytes());
         out
     }
@@ -293,7 +333,7 @@ impl SentenceNet {
     /// True when `bytes` starts like a [`SentenceNet`] model.
     #[must_use]
     pub fn is_model(bytes: &[u8]) -> bool {
-        bytes.starts_with(MAGIC)
+        bytes.starts_with(MAGIC) || bytes.starts_with(MAGIC_V1)
     }
 
     /// Parses [`to_bytes`](Self::to_bytes) output.
@@ -311,7 +351,18 @@ impl SentenceNet {
             .map(f32::from_le_bytes)
             .filter(|t| t.is_finite())
             .ok_or_else(|| bad("truncated"))?;
-        let rest = bytes.get(12..).unwrap_or(&[]);
+        let (window, body) = if bytes.starts_with(MAGIC_V1) {
+            (0, 12)
+        } else {
+            let w = bytes
+                .get(12..16)
+                .and_then(|s| s.try_into().ok())
+                .map(u32::from_le_bytes)
+                .filter(|&w| w <= 1024)
+                .ok_or_else(|| bad("truncated"))?;
+            (w, 16)
+        };
+        let rest = bytes.get(body..).unwrap_or(&[]);
         let (cnn, used) = CharCnn::from_bytes(rest)?;
         if used != rest.len() {
             return Err(bad("trailing bytes"));
@@ -325,6 +376,7 @@ impl SentenceNet {
         Ok(Self {
             cnn,
             threshold,
+            window,
             tok,
         })
     }
@@ -349,6 +401,30 @@ impl SentenceNet {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn suppression_keeps_local_maxima() {
+        let docs = vec![vec!["กข ", "คง"]];
+        let tc = TrainConfig {
+            epochs: 1,
+            threads: 1,
+            ..TrainConfig::default()
+        };
+        let shape = CnnConfig {
+            dim: 4,
+            layers: 1,
+            ..CnnConfig::default()
+        };
+        let mut m = SentenceNet::train(&docs, &[], shape, false, tc, |_| {});
+        m.set_threshold(0.0);
+        let chars: Vec<char> = "abcd efgh".chars().collect();
+        let logits = [1.0, 3.0, 2.0, 0.5, 9.0, 1.0, 1.0, 4.0, -1.0];
+        assert_eq!(m.ends(&chars, &logits), vec![0, 1, 2, 3, 5, 6, 7]);
+        m.set_window(1);
+        assert_eq!(m.ends(&chars, &logits), vec![1, 5, 7]);
+        m.set_window(2);
+        assert_eq!(m.ends(&chars, &logits), vec![1, 7]);
+    }
 
     #[test]
     fn labels_partial_documents() {
@@ -385,8 +461,10 @@ mod tests {
             let mut m = SentenceNet::train(&docs, &docs, shape, feats, tc, |_| {});
             assert_eq!(m.network().config().slots, if feats { 4 } else { 1 });
             m.set_threshold(-1.5);
+            m.set_window(3);
             let back = SentenceNet::from_bytes(&m.to_bytes()).expect("roundtrip");
             assert_eq!(back.threshold(), -1.5);
+            assert_eq!(back.window(), 3);
             assert_eq!(back.split("กข คง"), m.split("กข คง"));
             assert_eq!(m.logits("กข คง").len(), 5);
             assert!(SentenceNet::from_bytes(&m.to_bytes()[..20]).is_err());

@@ -54,7 +54,7 @@ fn print_usage() {
     println!(
         "  sent-train-nn <docs.tsv> <out.model> [--epochs 5] [--dim 64] [--layers 7] [--lr 0.002]"
     );
-    println!("                [--pos-weight 1] [--threshold 0] [--max-len 1024] [--chars-only]");
+    println!("                [--pos-weight 1] [--threshold 0] [--window 0] [--max-len 1024] [--chars-only]");
     println!("                [--partial paras.tsv]  (documents as tab-separated paragraphs whose");
     println!(
         "                                     sentence ends are known only at paragraph ends)"
@@ -85,7 +85,9 @@ fn print_usage() {
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
     println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
-    println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train) for `sent`");
+    println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train, sent-train-nn) for `sent`");
+    println!("  THAI_NLP_SENT_THRESHOLD=<t>        Override the model's threshold (log-odds)");
+    println!("  THAI_NLP_SENT_WINDOW=<n>           Override the neural model's suppression window");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -293,6 +295,12 @@ fn cmd_sent(opts: &CmdOptions) {
                 let mut m = SentenceNet::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
                 if let Some(t) = threshold {
                     m.set_threshold(t);
+                }
+                if let Some(w) = env::var("THAI_NLP_SENT_WINDOW")
+                    .ok()
+                    .and_then(|w| w.parse().ok())
+                {
+                    m.set_window(w);
                 }
                 m.split(&text)
             } else {
@@ -795,7 +803,7 @@ fn cmd_sent_train_nn(
     partial: Option<&str>,
     dict_features: bool,
     tc: TrainConfig,
-    threshold: f32,
+    (threshold, window): (f32, u32),
 ) {
     let docs = parse_sentence_docs(&read_file_or_exit(train));
     let partial = partial
@@ -806,6 +814,7 @@ fn cmd_sent_train_nn(
         eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
     });
     model.set_threshold(threshold);
+    model.set_window(window);
     if let Err(e) = model.save_to_file(out) {
         eprintln!("error: cannot write {out}: {e}");
         std::process::exit(3);
@@ -1151,7 +1160,16 @@ fn main() {
                     .position(|a| a == "--partial")
                     .and_then(|i| args.get(i + 1))
                     .map(String::as_str);
-                cmd_sent_train_nn(train, out, shape, partial, dict_features, tc, threshold);
+                let window = flag("--window").unwrap_or(0.0) as u32;
+                cmd_sent_train_nn(
+                    train,
+                    out,
+                    shape,
+                    partial,
+                    dict_features,
+                    tc,
+                    (threshold, window),
+                );
             }
             _ => print_usage(),
         },
