@@ -1,0 +1,6 @@
+[package]
+name = "thai-nlp-dict"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

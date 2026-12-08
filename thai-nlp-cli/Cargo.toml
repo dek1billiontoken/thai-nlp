@@ -1,0 +1,8 @@
+[package]
+name = "thai-nlp-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thai-nlp-core = { path = "../thai-nlp-core" }
+thai-nlp-dict = { path = "../thai-nlp-dict" }
