@@ -60,7 +60,19 @@ cargo run --release -p thai-nlp-cli -- seg-train best-train.conllu best.model 10
 | thai-nlp (dictionary) | 0.8776 | 0.7330 | 0.6509 | 0.6895 | 15 | **26.6** | **9.2M** |
 | nlpo3 | 0.8783 | 0.7348 | 0.6485 | 0.6889 | 94 | 11.5 | 4.0M |
 | pythainlp newmm | 0.8777 | 0.7338 | 0.6448 | 0.6864 | 454 | 2.8 | 0.96M |
-| deepcut | (run pending) | | | | | | |
+
+DeepCut runs at ~1,300 chars/s, so it was scored on a 1-in-10 sample of the
+held-out lines (1,563 lines), together with the two others on the same sample:
+
+| engine (BEST sample) | boundary F1 | word P | word R | word F1 | chars/s |
+|---|---:|---:|---:|---:|---:|
+| deepcut | **0.9911** | **0.9750** | **0.9764** | **0.9757** | 1.3k |
+| **thai-nlp-learned** | 0.9871 | 0.9657 | 0.9720 | 0.9688 | **1.77M** |
+| pythainlp attacut | 0.9835 | 0.9581 | 0.9616 | 0.9598 | 69k |
+
+DeepCut is the most accurate on BEST itself (its training corpus; these files
+may be in its training set), but it is ~1,360x slower and falls behind
+thai-nlp-learned on text it has not seen (PUD, below).
 
 ### 2. Cross-corpus: trained on BEST, tested on UD Thai-PUD (all 1,000 sentences)
 

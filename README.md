@@ -79,11 +79,13 @@ thai-nlp matches newmm's accuracy at ~9x its speed; a neural segmenter is far mo
 
 | test | thai-nlp-learned | AttaCut | DeepCut | newmm |
 |---|---:|---:|---:|---:|
-| BEST-2010 held-out files, word F1 | **0.969** | 0.961 | (pending) | 0.686 |
+| BEST-2010 held-out files, word F1 | 0.969 | 0.961 | **0.976**¹ | 0.686 |
 | UD Thai-PUD, trained on BEST (cross-corpus), word F1 | **0.860** | 0.850 | 0.849 | 0.679 |
 | speed (chars/s) | **~1.9M** | ~65k | ~1k | ~0.9M |
 
-That makes it more accurate than AttaCut and DeepCut on both corpora, and about 29x faster than AttaCut. BEST is CC BY-NC-SA and PUD is CC BY-SA, so no model ships with the repo: run `seg-train`, then set `THAI_NLP_SEG_MODEL=<file>` to make `tokenize` use it.
+¹ DeepCut on a 1-in-10 sample of the held-out lines (it runs at ~1.3k chars/s); on that sample thai-nlp-learned scores 0.969 and AttaCut 0.960.
+
+So it beats AttaCut on both corpora and runs about 29x faster than it. DeepCut is still more accurate on BEST, its own training corpus, but it is about 1,360x slower and loses on text from outside BEST (PUD). BEST is CC BY-NC-SA and PUD is CC BY-SA, so no model ships with the repo: run `seg-train`, then set `THAI_NLP_SEG_MODEL=<file>` to make `tokenize` use it.
 
 ## Earlier benchmark (corpus not in the repo)
 
