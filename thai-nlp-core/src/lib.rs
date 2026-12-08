@@ -3,6 +3,7 @@
 pub mod dialect;
 pub mod error;
 pub mod eval;
+pub mod ner;
 pub mod normalizer;
 pub mod numbers;
 pub mod pos_tagger;
@@ -18,6 +19,7 @@ pub mod tokenizer;
 pub use dialect::{lookup_central, DetectedDialect, DialectAnalyzer, DialectReport, DialectScores};
 pub use error::{Error, Result};
 pub use eval::{evaluate_corpus, evaluate_segmentation, EvalMetrics};
+pub use ner::{bio_entities, ner_scores, parse_ner_tsv, Entity, NerScores, NerTagger};
 pub use normalizer::normalize;
 pub use numbers::{
     arabic_digits_to_thai, bahttext, int_to_thaiword, num_to_thaiword, thai_digits_to_arabic,
