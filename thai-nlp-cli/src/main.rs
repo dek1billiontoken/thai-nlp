@@ -1,86 +1,280 @@
-//! Zero-dependency CLI for Thai NLP tokenization, regional dialect analysis,
-//! evaluation, and `std::time::Instant` benchmarks.
+//! Zero-dependency CLI (`thai-nlp`) for Thai NLP tokenization, regional dialect analysis,
+//! JSON piping, evaluation, and `std::time::Instant` benchmarks.
 
 use std::env;
 use std::fs;
 use std::io::{self, Read};
+use std::process;
 use std::time::Instant;
 
 use thai_nlp_core::{
-    evaluate_corpus, lk82, normalize, sent_tokenize, tcc_iter, DialectAnalyzer, PosTagger,
-    Stopwords, Tokenizer,
+    evaluate_corpus, lk82, normalize, sent_tokenize, tcc_iter, DetectedDialect, Dialect,
+    DialectAnalyzer, PosTagger, Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 fn print_usage() {
-    println!("thai-nlp-cli (Pure Rust, Zero-Dependency)");
-    println!("Usage:");
-    println!("  thai-nlp-cli tokenize <text | ->                  Normalize, segment, remove stopwords, and POS-tag");
-    println!("  thai-nlp-cli sent <text | ->                      Split text into Thai sentences");
-    println!("  thai-nlp-cli soundex <word>                       Compute Thai Soundex LK82 code");
-    println!("  thai-nlp-cli dialect <text | ->                   Detect regional dialect & normalize to Central Thai");
-    println!("  thai-nlp-cli eval                                 Run F1-Score segmentation evaluation");
-    println!("  thai-nlp-cli bench                                Run built-in std::time::Instant benchmark");
-    println!("  thai-nlp-cli bench-corpus <dict> <text> [iters]   Benchmark newmm on external dict & text file");
+    println!("thai-nlp v{VERSION} (Pure Rust, Zero-Dependency)");
+    println!();
+    println!("USAGE:");
+    println!("  thai-nlp <COMMAND> [OPTIONS] [TEXT | -]");
+    println!();
+    println!("COMMANDS:");
+    println!("  tokenize <text | ->                Normalize, segment, filter stopwords, and POS-tag");
+    println!("  sent <text | ->                    Split text into Thai sentences");
+    println!("  soundex <word>                     Compute Thai Soundex LK82 code");
+    println!("  dialect <text | ->                 Detect regional dialect (Isan/Northern/Southern) & translate");
+    println!("  eval                               Run F1-Score segmentation evaluation");
+    println!("  bench                              Run built-in std::time::Instant benchmark");
+    println!("  bench-corpus <dict> <text> [iters] Benchmark newmm on external dictionary & text file");
+    println!();
+    println!("OPTIONS (for tokenize, sent, dialect):");
+    println!("  --json                             Output machine-readable JSON (ideal for jq / pipelines)");
+    println!("  --file <path>                      Read input text from a UTF-8 file");
+    println!("  --dict <path>                      Load custom dictionary file (1 word per line, tokenize)");
+    println!("  --dialect                          Include Isan/Northern/Southern words in tokenizer");
+    println!("  -V, --version                      Print version");
+    println!("  -h, --help                         Print this help message");
 }
 
-fn read_text_arg(args: &[String]) -> String {
-    let joined = args.join(" ");
+/// Escapes a string into a valid JSON string literal without external crates.
+fn json_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => {
+                out.push_str(&format!("\\u{:04x}", c as u32));
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+fn json_str_array(items: &[&str]) -> String {
+    let mut out = String::from("[");
+    for (i, item) in items.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str(&json_str(item));
+    }
+    out.push(']');
+    out
+}
+
+struct CmdOptions {
+    json: bool,
+    with_dialect: bool,
+    dict_path: Option<String>,
+    file_path: Option<String>,
+    text_parts: Vec<String>,
+}
+
+fn parse_options(args: &[String]) -> CmdOptions {
+    let mut opts = CmdOptions {
+        json: false,
+        with_dialect: false,
+        dict_path: None,
+        file_path: None,
+        text_parts: Vec::new(),
+    };
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--json" => opts.json = true,
+            "--dialect" => opts.with_dialect = true,
+            "--dict" => {
+                if let Some(p) = args.get(i + 1) {
+                    opts.dict_path = Some(p.clone());
+                    i += 1;
+                }
+            }
+            "--file" => {
+                if let Some(p) = args.get(i + 1) {
+                    opts.file_path = Some(p.clone());
+                    i += 1;
+                }
+            }
+            other => opts.text_parts.push(other.to_owned()),
+        }
+        i += 1;
+    }
+    opts
+}
+
+fn resolve_input(opts: &CmdOptions) -> Result<String, String> {
+    if let Some(path) = &opts.file_path {
+        return fs::read_to_string(path)
+            .map(|s| s.trim().to_owned())
+            .map_err(|e| format!("failed to read file '{path}': {e}"));
+    }
+
+    let joined = opts.text_parts.join(" ");
     if joined.trim() == "-" {
         let mut buf = String::new();
-        let _ = io::stdin().read_to_string(&mut buf);
-        buf.trim().to_owned()
+        io::stdin()
+            .read_to_string(&mut buf)
+            .map_err(|e| format!("failed to read stdin: {e}"))?;
+        Ok(buf.trim().to_owned())
     } else {
-        joined
+        Ok(joined)
     }
 }
 
-fn cmd_tokenize(text: &str) {
-    let tokenizer = Tokenizer::new();
+fn cmd_tokenize(opts: &CmdOptions) {
+    let text = match resolve_input(opts) {
+        Ok(t) if !t.is_empty() => t,
+        Ok(_) => {
+            print_usage();
+            return;
+        }
+        Err(e) => {
+            eprintln!("error: {e}");
+            process::exit(1);
+        }
+    };
+
+    let tokenizer = if let Some(dict_path) = &opts.dict_path {
+        match Trie::from_file(dict_path) {
+            Ok(dict) => Tokenizer::with_dict(dict),
+            Err(e) => {
+                eprintln!("error: failed to load dictionary '{dict_path}': {e}");
+                process::exit(1);
+            }
+        }
+    } else if opts.with_dialect {
+        Tokenizer::with_dialects(&Dialect::ALL)
+    } else {
+        Tokenizer::new()
+    };
+
     let stopwords = Stopwords::default_thai();
     let tagger = PosTagger::default_thai();
 
-    let norm = normalize(text);
+    let norm = normalize(&text);
     let tokens = tokenizer.tokenize_normalized(norm.as_ref(), false);
     let content_tokens = stopwords.filter(tokens.iter().copied());
     let tags = tagger.tag(&tokens);
 
-    println!("Normalized : {norm}");
-    println!("Tokens     : {}", tokens.join(" | "));
-    println!("No-Stopword: {}", content_tokens.join(" | "));
-
-    let tagged: Vec<String> = tokens
-        .iter()
-        .zip(tags.iter())
-        .map(|(w, t)| format!("{w}/{t}"))
-        .collect();
-    println!("POS Tags   : {}", tagged.join(" "));
+    if opts.json {
+        let pos_items: Vec<String> = tokens
+            .iter()
+            .zip(tags.iter())
+            .map(|(w, t)| format!("[{},{}]", json_str(w), json_str(t.as_str())))
+            .collect();
+        println!(
+            "{{\"normalized\":{},\"tokens\":{},\"keywords\":{},\"pos\":[{}]}}",
+            json_str(norm.as_ref()),
+            json_str_array(&tokens),
+            json_str_array(&content_tokens),
+            pos_items.join(",")
+        );
+    } else {
+        println!("Normalized : {norm}");
+        println!("Tokens     : {}", tokens.join(" | "));
+        println!("No-Stopword: {}", content_tokens.join(" | "));
+        let tagged: Vec<String> = tokens
+            .iter()
+            .zip(tags.iter())
+            .map(|(w, t)| format!("{w}/{t}"))
+            .collect();
+        println!("POS Tags   : {}", tagged.join(" "));
+    }
 }
 
-fn cmd_dialect(text: &str) {
-    let analyzer = DialectAnalyzer::new();
-    let (report, central) = analyzer.to_central_auto(text);
-    let tokens = analyzer.tokenizer().tokenize(text, false);
-
-    println!(
-        "Detected : {} (Isan={}, Northern={}, Southern={})",
-        report.detected, report.scores.isan, report.scores.northern, report.scores.southern
-    );
-    println!("Tokens   : {}", tokens.join(" | "));
-    let markers: Vec<String> = report
-        .matched_markers
-        .iter()
-        .map(|(w, d)| format!("{w}({})", d.thai_name()))
-        .collect();
-    println!(
-        "Markers  : {}",
-        if markers.is_empty() {
-            String::from("-")
-        } else {
-            markers.join(", ")
+fn cmd_sent(opts: &CmdOptions) {
+    let text = match resolve_input(opts) {
+        Ok(t) if !t.is_empty() => t,
+        Ok(_) => {
+            print_usage();
+            return;
         }
-    );
-    println!("Central  : {central}");
+        Err(e) => {
+            eprintln!("error: {e}");
+            process::exit(1);
+        }
+    };
+
+    let sentences = sent_tokenize(&text);
+    if opts.json {
+        println!("{{\"sentences\":{}}}", json_str_array(&sentences));
+    } else {
+        for (i, s) in sentences.iter().enumerate() {
+            println!("[{}] {s}", i + 1);
+        }
+    }
+}
+
+fn dialect_code(d: DetectedDialect) -> &'static str {
+    match d {
+        DetectedDialect::Central => "central",
+        DetectedDialect::Isan => "isan",
+        DetectedDialect::Northern => "northern",
+        DetectedDialect::Southern => "southern",
+    }
+}
+
+fn cmd_dialect(opts: &CmdOptions) {
+    let text = match resolve_input(opts) {
+        Ok(t) if !t.is_empty() => t,
+        Ok(_) => {
+            print_usage();
+            return;
+        }
+        Err(e) => {
+            eprintln!("error: {e}");
+            process::exit(1);
+        }
+    };
+
+    let analyzer = DialectAnalyzer::new();
+    let (report, central) = analyzer.to_central_auto(&text);
+    let tokens = analyzer.tokenizer().tokenize(&text, false);
+    let token_refs: Vec<&str> = tokens.iter().map(String::as_str).collect();
+
+    if opts.json {
+        println!(
+            "{{\"detected\":{},\"detected_th\":{},\"scores\":{{\"isan\":{},\"northern\":{},\"southern\":{}}},\"tokens\":{},\"central\":{}}}",
+            json_str(dialect_code(report.detected)),
+            json_str(report.detected.thai_name()),
+            report.scores.isan,
+            report.scores.northern,
+            report.scores.southern,
+            json_str_array(&token_refs),
+            json_str(&central),
+        );
+    } else {
+        println!(
+            "Detected : {} (Isan={}, Northern={}, Southern={})",
+            report.detected, report.scores.isan, report.scores.northern, report.scores.southern
+        );
+        println!("Tokens   : {}", tokens.join(" | "));
+        let markers: Vec<String> = report
+            .matched_markers
+            .iter()
+            .map(|(w, d)| format!("{w}({})", d.thai_name()))
+            .collect();
+        println!(
+            "Markers  : {}",
+            if markers.is_empty() {
+                String::from("-")
+            } else {
+                markers.join(", ")
+            }
+        );
+        println!("Central  : {central}");
+    }
 }
 
 fn cmd_eval() {
@@ -130,7 +324,10 @@ fn cmd_eval() {
         .collect();
 
     let metrics = evaluate_corpus(&pairs);
-    println!("=== Word Segmentation Evaluation ({} sentences) ===", gold_set.len());
+    println!(
+        "=== Word Segmentation Evaluation ({} sentences) ===",
+        gold_set.len()
+    );
     println!("{metrics}");
 }
 
@@ -211,7 +408,9 @@ fn cmd_bench() {
         วันนี้วันหยุดอากาศดีมากครับ การเดินทางในกรุงเทพมหานครสะดวกแล้ว ดูข้อมูลเพิ่มเติมที่ https://rust-lang.org ราคา 1,250.50 บาท 🚀 ";
     let sample = base_paragraph.repeat(4);
     let dirty_sample = format!("เเม่น้ำ\u{200B}ก\u{0E4D}\u{0E48}\u{0E32} {sample}");
-    let dialect_sample = "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ โหม๋เราไปหลาด หรอยจังฮู้ ".repeat(6);
+    let dialect_sample =
+        "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ โหม๋เราไปหลาด หรอยจังฮู้ "
+            .repeat(6);
     let normalized_tokens = tokenizer.tokenize_normalized(&sample, false);
 
     let iters = 1_000;
@@ -239,10 +438,7 @@ fn cmd_bench() {
     })
     .print();
 
-    run_bench("tcc_iter", sample.len(), iters, || {
-        tcc_iter(&sample).count()
-    })
-    .print();
+    run_bench("tcc_iter", sample.len(), iters, || tcc_iter(&sample).count()).print();
 
     run_bench("newmm(tokenize)", sample.len(), iters, || {
         tokenizer.tokenize_normalized(&sample, false).len()
@@ -276,7 +472,7 @@ fn cmd_bench_corpus(dict_path: &str, text_path: &str, iters: usize, dump_path: O
         Ok(d) => d,
         Err(e) => {
             eprintln!("Failed to load dictionary {dict_path}: {e}");
-            return;
+            process::exit(1);
         }
     };
     let load_ms = t_load.elapsed().as_secs_f64() * 1_000.0;
@@ -285,7 +481,7 @@ fn cmd_bench_corpus(dict_path: &str, text_path: &str, iters: usize, dump_path: O
         Ok(t) => t,
         Err(e) => {
             eprintln!("Failed to read text {text_path}: {e}");
-            return;
+            process::exit(1);
         }
     };
 
@@ -328,31 +524,27 @@ fn cmd_bench_corpus(dict_path: &str, text_path: &str, iters: usize, dump_path: O
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("-V" | "--version") => println!("thai-nlp {VERSION}"),
+        Some("-h" | "--help") | None => print_usage(),
         Some("tokenize") => {
-            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
-            if text.is_empty() {
-                print_usage();
-            } else {
-                cmd_tokenize(&text);
-            }
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            cmd_tokenize(&opts);
         }
         Some("sent") => {
-            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
-            for (i, s) in sent_tokenize(&text).iter().enumerate() {
-                println!("[{}] {s}", i + 1);
-            }
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            cmd_sent(&opts);
         }
         Some("soundex") => {
             let word = args.get(2).map(String::as_str).unwrap_or("");
-            println!("{} -> {}", word, lk82(word));
-        }
-        Some("dialect") => {
-            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
-            if text.is_empty() {
+            if word.is_empty() {
                 print_usage();
             } else {
-                cmd_dialect(&text);
+                println!("{} -> {}", word, lk82(word));
             }
+        }
+        Some("dialect") => {
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            cmd_dialect(&opts);
         }
         Some("eval") => cmd_eval(),
         Some("bench") => cmd_bench(),
@@ -368,8 +560,10 @@ fn main() {
                 print_usage();
             }
         }
-        _ => {
+        Some(unknown) => {
+            eprintln!("error: unknown command '{unknown}'");
             print_usage();
+            process::exit(1);
         }
     }
 }
