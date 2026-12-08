@@ -61,7 +61,20 @@ THAI_NLP_POS_MODEL=thai.model ./target/release/thai-nlp-cli tokenize "..."
 ./target/release/thai-nlp-cli bench
 ```
 
-## Head-to-Head Benchmark Summary
+## Accuracy and speed vs other engines (reproducible)
+
+UD Thai-PUD (1,000 sentences, 22k words), same machine; full table and steps in `bench/README.md`:
+
+| engine | word F1 | boundary F1 | throughput | load | peak RSS |
+|---|---:|---:|---:|---:|---:|
+| **thai-nlp** | 0.678 | 0.872 | **21.5 MB/s** | **17 ms** | **19 MB** |
+| nlpo3 | 0.679 | 0.874 | 9.7 MB/s | 88 ms | 84 MB |
+| PyThaiNLP newmm | 0.679 | 0.874 | 2.35 MB/s | 347 ms | 90 MB |
+| PyThaiNLP AttaCut (neural) | **0.850** | **0.946** | 0.13 MB/s | 1,170 ms | |
+
+thai-nlp matches newmm's accuracy at ~9x its speed; a neural segmenter is far more accurate on this corpus.
+
+## Earlier benchmark (corpus not in the repo)
 
 Measured on the same CPU and same `6,904`-byte (`2,424`-char) Thai corpus using the same `62,106`-word dictionary (`words_th.txt`):
 
