@@ -9,9 +9,9 @@ use std::time::Instant;
 
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
-    parse_conllu_words, parse_thai_date, sent_tokenize, tcc_iter, thai_digits_to_arabic,
-    thaiword_to_num, DetectedDialect, Dialect, DialectAnalyzer, PosTagger, Segmenter, SpellChecker,
-    Stopwords, Tokenizer,
+    parse_conllu_words, parse_ner_tsv, parse_thai_date, sent_tokenize, tcc_iter,
+    thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
+    DialectAnalyzer, NerTagger, PosTagger, Segmenter, SpellChecker, Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
@@ -45,6 +45,9 @@ fn print_usage() {
     );
     println!("  pos-train <train.conllu> <out.model> [epochs]     Train the POS tagger on CoNLL-U");
     println!("  pos-eval <model> <test.conllu>     POS tagging accuracy on CoNLL-U");
+    println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
+    println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
+    println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
     println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter");
     println!();
     println!("OPTIONS (for tokenize, sent, dialect):");
@@ -59,6 +62,7 @@ fn print_usage() {
     println!();
     println!("ENVIRONMENT:");
     println!("  THAI_NLP_POS_MODEL=<file>          Trained POS model for `tokenize`");
+    println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
 }
 
@@ -714,6 +718,105 @@ fn cmd_segment(sep: &str) {
     }
 }
 
+fn read_ner_corpus(path: &str) -> Vec<Vec<(String, String)>> {
+    let text = fs::read_to_string(path).unwrap_or_else(|e| {
+        eprintln!("error: cannot read {path}: {e}");
+        process::exit(3);
+    });
+    parse_ner_tsv(&text).unwrap_or_else(|e| {
+        eprintln!("error: {path}: {e}");
+        process::exit(3);
+    })
+}
+
+fn load_ner(path: &std::ffi::OsStr) -> NerTagger {
+    NerTagger::load_from_file(path).unwrap_or_else(|e| {
+        eprintln!(
+            "error: cannot load NER model {}: {e}",
+            path.to_string_lossy()
+        );
+        process::exit(3);
+    })
+}
+
+fn cmd_ner_train(train: &str, out: &str, epochs: usize, log2: u32, clusters: Option<&str>) {
+    let corpus = read_ner_corpus(train);
+    let clusters = clusters.map_or_else(ClusterTable::default, |path| {
+        let text = fs::read_to_string(path).unwrap_or_else(|e| {
+            eprintln!("error: cannot read {path}: {e}");
+            process::exit(3);
+        });
+        ClusterTable::parse(&text).unwrap_or_else(|e| {
+            eprintln!("error: {path}: {e}");
+            process::exit(3);
+        })
+    });
+    let start = Instant::now();
+    let model =
+        NerTagger::train_with_clusters(&corpus, epochs, log2, clusters).unwrap_or_else(|e| {
+            eprintln!("error: {e}");
+            process::exit(3);
+        });
+    if let Err(e) = model.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        process::exit(3);
+    }
+    println!(
+        "trained on {} sentences, {} tags, {epochs} epochs in {:.1}s; saved {out}",
+        corpus.len(),
+        model.tags().len(),
+        start.elapsed().as_secs_f64()
+    );
+}
+
+fn cmd_ner_eval(model: &str, test: &str) {
+    let m = load_ner(std::ffi::OsStr::new(model));
+    let s = m.evaluate(&read_ner_corpus(test));
+    println!(
+        "precision {:.2}% recall {:.2}% F1 {:.2}% (correct {} / predicted {} / gold {})",
+        s.precision * 100.0,
+        s.recall * 100.0,
+        s.f1 * 100.0,
+        s.correct,
+        s.predicted,
+        s.gold
+    );
+}
+
+fn cmd_ner(opts: &CmdOptions) {
+    let text = resolve_input(opts).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(1);
+    });
+    let Some(path) = env::var_os("THAI_NLP_NER_MODEL") else {
+        eprintln!("error: set THAI_NLP_NER_MODEL to a model trained with ner-train");
+        process::exit(3);
+    };
+    let model = load_ner(&path);
+    let norm = normalize(&text);
+    let tokens = Tokenizer::new().tokenize_normalized(norm.as_ref(), true);
+    let entities = model.entities(&tokens);
+    if opts.json {
+        let items: Vec<String> = entities
+            .iter()
+            .map(|e| {
+                format!(
+                    "{{\"label\":{},\"text\":{},\"start\":{},\"end\":{}}}",
+                    json_str(&e.label),
+                    json_str(&tokens[e.start..e.end].concat()),
+                    e.start,
+                    e.end
+                )
+            })
+            .collect();
+        println!("[{}]", items.join(","));
+    } else {
+        for e in &entities {
+            println!("{}\t{}", e.label, tokens[e.start..e.end].concat());
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
@@ -800,6 +903,31 @@ fn main() {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_dialect(&opts);
         }
+        Some("ner") => {
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            cmd_ner(&opts);
+        }
+        Some("ner-train") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let clusters = args
+                    .iter()
+                    .position(|a| a == "--clusters")
+                    .and_then(|i| args.get(i + 1))
+                    .map(String::as_str);
+                let rest: Vec<&String> = args[4..]
+                    .iter()
+                    .filter(|a| a.parse::<u32>().is_ok())
+                    .collect();
+                let epochs = rest.first().and_then(|e| e.parse().ok()).unwrap_or(10);
+                let log2 = rest.get(1).and_then(|b| b.parse().ok()).unwrap_or(18);
+                cmd_ner_train(train, out, epochs, log2, clusters);
+            }
+            _ => print_usage(),
+        },
+        Some("ner-eval") => match (args.get(2), args.get(3)) {
+            (Some(model), Some(test)) => cmd_ner_eval(model, test),
+            _ => print_usage(),
+        },
         Some("eval") => cmd_eval(),
         Some("bench") => cmd_bench(),
         Some("bench-corpus") => {
