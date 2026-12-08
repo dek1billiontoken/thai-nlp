@@ -54,7 +54,11 @@ fn print_usage() {
     println!(
         "  sent-train-nn <docs.tsv> <out.model> [--epochs 5] [--dim 64] [--layers 7] [--lr 0.002]"
     );
-    println!("                [--pos-weight 1] [--threshold 0]  Train the neural (character CNN) sentence model");
+    println!("                [--pos-weight 1] [--threshold 0] [--max-len 1024] [--chars-only]");
+    println!("                                     Train the neural sentence model (character CNN; reads");
+    println!(
+        "                                     dictionary word boundaries unless --chars-only)"
+    );
     println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
@@ -780,10 +784,17 @@ fn cmd_sent_train(
     );
 }
 
-fn cmd_sent_train_nn(train: &str, out: &str, shape: CnnConfig, tc: TrainConfig, threshold: f32) {
+fn cmd_sent_train_nn(
+    train: &str,
+    out: &str,
+    shape: CnnConfig,
+    dict_features: bool,
+    tc: TrainConfig,
+    threshold: f32,
+) {
     let docs = parse_sentence_docs(&read_file_or_exit(train));
     let start = Instant::now();
-    let mut model = SentenceNet::train(&docs, shape, tc, |line| {
+    let mut model = SentenceNet::train(&docs, shape, dict_features, tc, |line| {
         eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
     });
     model.set_threshold(threshold);
@@ -1122,8 +1133,12 @@ fn main() {
                 if let Some(v) = flag("--layers") {
                     shape.layers = v as usize;
                 }
+                if let Some(v) = flag("--max-len") {
+                    tc.max_len = v as usize;
+                }
                 let threshold = flag("--threshold").unwrap_or(0.0) as f32;
-                cmd_sent_train_nn(train, out, shape, tc, threshold);
+                let dict_features = !args.iter().any(|a| a == "--chars-only");
+                cmd_sent_train_nn(train, out, shape, dict_features, tc, threshold);
             }
             _ => print_usage(),
         },

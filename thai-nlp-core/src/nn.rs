@@ -4,6 +4,11 @@
 //! sentence ends after this character"), sees about `2^layers` characters on
 //! each side, and trains on CPU threads with Adam and hand-written backprop.
 //!
+//! Every position reads `slots` ids from one embedding table and sums their
+//! vectors: slot 0 is the character ([`char_id`]), further slots carry
+//! per-position features chosen by the caller (dictionary evidence, for
+//! example), with [`NONE`] for an empty slot.
+//!
 //! Used by [`SentenceNet`](crate::SentenceNet); the layout is generic so other
 //! per-character tasks can reuse it.
 
@@ -13,11 +18,17 @@ use std::thread;
 
 use crate::error::{Error, Result};
 
-const MAGIC: &[u8; 8] = b"TNLPCNN1";
+const MAGIC: &[u8; 8] = b"TNLPCNN2";
+const HEADER: usize = 24;
+
+/// An empty feature slot.
+pub const NONE: u32 = u32::MAX;
 const KERNEL: usize = 3;
 
-/// Index of a character in the embedding table.
-fn char_id(c: char, vocab: usize) -> usize {
+/// Index of a character in an embedding table of `vocab` character rows:
+/// ASCII, the Thai block, then everything else hashed.
+#[must_use]
+pub fn char_id(c: char, vocab: usize) -> usize {
     let u = c as u32;
     let id = match u {
         0..=0x7f => u as usize,
@@ -36,6 +47,8 @@ pub struct CnnConfig {
     pub dim: usize,
     /// Residual convolution layers, dilations 1, 2, 4, ...
     pub layers: usize,
+    /// Embedding ids read per position (1: the character only).
+    pub slots: usize,
 }
 
 impl Default for CnnConfig {
@@ -44,6 +57,7 @@ impl Default for CnnConfig {
             vocab: 1024,
             dim: 64,
             layers: 7,
+            slots: 1,
         }
     }
 }
@@ -121,7 +135,8 @@ impl Layout {
 
 /// Activations of one forward pass, kept for backprop.
 struct Trace {
-    ids: Vec<usize>,
+    /// T × slots embedding ids
+    ids: Vec<u32>,
     /// x[0..=layers], each T × d
     xs: Vec<Vec<f32>>,
     /// pre-activation z per layer, T × d
@@ -131,10 +146,10 @@ struct Trace {
 
 fn dot(a: &[f32], b: &[f32]) -> f32 {
     let mut acc = [0.0f32; 8];
-    let ca = a.chunks_exact(8);
-    let cb = b.chunks_exact(8);
-    let (ra, rb) = (ca.remainder(), cb.remainder());
-    for (x, y) in ca.zip(cb) {
+    let n = a.len().min(b.len());
+    let (ca, ra) = a[..n].as_chunks::<8>();
+    let (cb, rb) = b[..n].as_chunks::<8>();
+    for (x, y) in ca.iter().zip(cb) {
         for k in 0..8 {
             acc[k] += x[k] * y[k];
         }
@@ -178,6 +193,7 @@ impl CharCnn {
             vocab: cfg.vocab.max(384),
             dim: cfg.dim.max(4),
             layers: cfg.layers.clamp(1, 12),
+            slots: cfg.slots.clamp(1, 16),
         };
         let lay = Layout::new(cfg);
         let mut params = vec![0.0f32; lay.total];
@@ -211,14 +227,32 @@ impl CharCnn {
         self.params.len()
     }
 
-    fn forward(&self, chars: &[char]) -> Trace {
+    /// Embedding ids of `chars` for a one-slot network.
+    fn char_ids(&self, chars: &[char]) -> Vec<u32> {
+        chars
+            .iter()
+            .map(|&c| u32::try_from(char_id(c, self.cfg.vocab)).unwrap_or(0))
+            .collect()
+    }
+
+    /// Row of an id in the embedding table, `None` for an empty or unknown id.
+    fn row(&self, id: u32) -> Option<usize> {
+        let id = id as usize;
+        (id < self.cfg.vocab).then_some(Layout::new(self.cfg).emb + id * self.cfg.dim)
+    }
+
+    fn forward(&self, ids: &[u32]) -> Trace {
         let lay = Layout::new(self.cfg);
-        let (d, t_len) = (lay.d, chars.len());
-        let ids: Vec<usize> = chars.iter().map(|&c| char_id(c, self.cfg.vocab)).collect();
+        let slots = self.cfg.slots;
+        let (d, t_len) = (lay.d, ids.len() / slots);
+        let ids = ids[..t_len * slots].to_vec();
         let mut x = vec![0.0f32; t_len * d];
-        for (t, &id) in ids.iter().enumerate() {
-            let src = &self.params[lay.emb + id * d..lay.emb + (id + 1) * d];
-            x[t * d..(t + 1) * d].copy_from_slice(src);
+        for (t, pos) in ids.chunks_exact(slots).enumerate() {
+            for &id in pos {
+                if let Some(r) = self.row(id) {
+                    axpy(&mut x[t * d..(t + 1) * d], 1.0, &self.params[r..r + d]);
+                }
+            }
         }
         let mut xs = vec![x];
         let mut zs = Vec::with_capacity(self.cfg.layers);
@@ -267,19 +301,32 @@ impl CharCnn {
         }
     }
 
-    /// Per-character logits (log-odds of a positive label).
+    /// Per-character logits (log-odds of a positive label) of a one-slot
+    /// network; further slots, if any, stay empty.
     #[must_use]
     pub fn logits(&self, chars: &[char]) -> Vec<f32> {
-        if chars.is_empty() {
+        let slots = self.cfg.slots;
+        let mut ids = Vec::with_capacity(chars.len() * slots);
+        for id in self.char_ids(chars) {
+            ids.push(id);
+            ids.extend(std::iter::repeat_n(NONE, slots - 1));
+        }
+        self.logits_ids(&ids)
+    }
+
+    /// Per-position logits from embedding ids, `slots` per position.
+    #[must_use]
+    pub fn logits_ids(&self, ids: &[u32]) -> Vec<f32> {
+        if ids.len() < self.cfg.slots {
             return Vec::new();
         }
-        self.forward(chars).logits
+        self.forward(ids).logits
     }
 
     /// Adds the gradient of the weighted logistic loss to `grad`; returns the loss.
     fn backward(&self, tr: &Trace, labels: &[u8], pos_weight: f32, grad: &mut [f32]) -> f32 {
         let lay = Layout::new(self.cfg);
-        let (d, t_len) = (lay.d, tr.ids.len());
+        let (d, t_len) = (lay.d, tr.logits.len());
         let mut loss = 0.0f32;
         let mut dx = vec![0.0f32; t_len * d];
         let hw: Vec<f32> = self.params[lay.head..lay.head + d].to_vec();
@@ -348,31 +395,50 @@ impl CharCnn {
                 }
             }
         }
-        for (t, &id) in tr.ids.iter().enumerate() {
-            axpy(
-                &mut grad[lay.emb + id * d..lay.emb + (id + 1) * d],
-                1.0,
-                &dx[t * d..(t + 1) * d],
-            );
+        for (t, pos) in tr.ids.chunks_exact(self.cfg.slots).enumerate() {
+            for &id in pos {
+                if let Some(r) = self.row(id) {
+                    axpy(&mut grad[r..r + d], 1.0, &dx[t * d..(t + 1) * d]);
+                }
+            }
         }
         loss
     }
 
-    /// Trains on (characters, labels) samples; a label is 0, 1, or 2 to
-    /// ignore the position. `log` gets one line per epoch.
+    /// Trains a one-slot network on (characters, labels) samples; a label
+    /// is 0, 1, or 2 to ignore the position. `log` gets one line per epoch.
     pub fn train(
         &mut self,
         samples: &[(Vec<char>, Vec<u8>)],
         cfg: TrainConfig,
+        log: impl FnMut(&str),
+    ) {
+        let samples: Vec<(Vec<u32>, Vec<u8>)> = samples
+            .iter()
+            .map(|(c, l)| (self.char_ids(c), l.clone()))
+            .collect();
+        self.train_ids(&samples, cfg, log);
+    }
+
+    /// Trains on (embedding ids, labels) samples, `slots` ids per position.
+    pub fn train_ids(
+        &mut self,
+        samples: &[(Vec<u32>, Vec<u8>)],
+        cfg: TrainConfig,
         mut log: impl FnMut(&str),
     ) {
+        let slots = self.cfg.slots;
         // cut long samples into windows
-        let mut windows: Vec<(&[char], &[u8])> = Vec::new();
-        for (c, l) in samples {
+        let mut windows: Vec<(&[u32], &[u8])> = Vec::new();
+        for (ids, l) in samples {
+            let n = ids.len() / slots;
             let mut s = 0;
-            while s < c.len() {
-                let e = (s + cfg.max_len.max(16)).min(c.len());
-                windows.push((&c[s..e], &l[s..e.min(l.len())]));
+            while s < n {
+                let e = (s + cfg.max_len.max(16)).min(n);
+                windows.push((
+                    &ids[s * slots..e * slots],
+                    &l[s.min(l.len())..e.min(l.len())],
+                ));
                 s = e;
             }
         }
@@ -381,7 +447,7 @@ impl CharCnn {
         let mut v = vec![0.0f32; n_params];
         let mut rng = Rng(cfg.seed | 1);
         let mut order: Vec<usize> = (0..windows.len()).collect();
-        let total_chars: usize = windows.iter().map(|w| w.0.len()).sum();
+        let total_chars: usize = windows.iter().map(|w| w.0.len() / slots).sum();
         let steps_per_epoch = total_chars.div_ceil(cfg.batch_chars.max(1)).max(1);
         let total_steps = (steps_per_epoch * cfg.epochs.max(1)) as f32;
         let mut step = 0usize;
@@ -400,7 +466,7 @@ impl CharCnn {
                 let mut chars = 0usize;
                 while idx < order.len() && chars < cfg.batch_chars {
                     let w = order[idx];
-                    chars += windows[w].0.len();
+                    chars += windows[w].0.len() / slots;
                     batch.push(w);
                     idx += 1;
                 }
@@ -465,12 +531,17 @@ impl CharCnn {
         }
     }
 
-    /// Model bytes: magic, vocab, dim, layers, then f32 parameters.
+    /// Model bytes: magic, vocab, dim, layers, slots, then f32 parameters.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = Vec::with_capacity(20 + self.params.len() * 4);
+        let mut out = Vec::with_capacity(HEADER + self.params.len() * 4);
         out.extend_from_slice(MAGIC);
-        for v in [self.cfg.vocab, self.cfg.dim, self.cfg.layers] {
+        for v in [
+            self.cfg.vocab,
+            self.cfg.dim,
+            self.cfg.layers,
+            self.cfg.slots,
+        ] {
             out.extend_from_slice(&u32::try_from(v).unwrap_or(0).to_le_bytes());
         }
         for p in &self.params {
@@ -500,19 +571,23 @@ impl CharCnn {
             vocab: u(8)?,
             dim: u(12)?,
             layers: u(16)?,
+            slots: u(20)?,
         };
         if !(384..=1 << 16).contains(&cfg.vocab)
             || !(4..=512).contains(&cfg.dim)
             || !(1..=12).contains(&cfg.layers)
+            || !(1..=16).contains(&cfg.slots)
         {
             return Err(bad("bad shape"));
         }
         let n = Layout::new(cfg).total;
-        let end = 20 + n * 4;
-        let body = bytes.get(20..end).ok_or_else(|| bad("truncated"))?;
+        let end = HEADER + n * 4;
+        let body = bytes.get(HEADER..end).ok_or_else(|| bad("truncated"))?;
         let params: Vec<f32> = body
-            .chunks_exact(4)
-            .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&c| f32::from_le_bytes(c))
             .collect();
         if params.iter().any(|p| !p.is_finite()) {
             return Err(bad("non-finite weight"));
@@ -539,9 +614,18 @@ mod tests {
             vocab: 384,
             dim: 4,
             layers: 2,
+            slots: 2,
         };
         let mut net = CharCnn::new(cfg, 3);
         let chars: Vec<char> = "กขค ab".chars().collect();
+        // slot 1: a feature on some positions (rows 300, 301), empty elsewhere
+        let feats = [300, NONE, 301, 300, NONE, 301];
+        let chars: Vec<u32> = net
+            .char_ids(&chars)
+            .into_iter()
+            .zip(feats)
+            .flat_map(|(c, f)| [c, f])
+            .collect();
         let labels = vec![0, 1, 0, 2, 0, 1];
         let tr = net.forward(&chars);
         let mut grad = vec![0.0f32; net.params.len()];
@@ -554,6 +638,7 @@ mod tests {
             lay.head + 2,
             lay.head + 4,
             128 * 4 + 1,
+            300 * 4 + 2,
         ];
         for &i in &probe {
             let orig = net.params[i];
@@ -592,6 +677,7 @@ mod tests {
                 vocab: 384,
                 dim: 8,
                 layers: 2,
+                slots: 1,
             },
             1,
         );
