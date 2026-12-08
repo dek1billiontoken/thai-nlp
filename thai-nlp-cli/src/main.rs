@@ -17,6 +17,8 @@ fn print_usage() {
     println!("thai-nlp-cli (Pure Rust, Zero-Dependency)");
     println!("Usage:");
     println!("  thai-nlp-cli tokenize <text | ->                  Normalize, segment, remove stopwords, and POS-tag");
+    println!("  thai-nlp-cli segment [--sep S] < in.txt          Segment stdin line by line, words joined by S (default space)");
+    println!("                                                    e.g. for `thai-embed train` (thai-embed-rs)");
     println!("  thai-nlp-cli sent <text | ->                      Split text into Thai sentences");
     println!("  thai-nlp-cli soundex <word>                       Compute Thai Soundex LK82 code");
     println!("  thai-nlp-cli dialect <text | ->                   Detect regional dialect & normalize to Central Thai");
@@ -482,6 +484,38 @@ fn cmd_pos_eval(model: &str, test: &str) {
     println!("accuracy {:.2}% ({ok}/{total} tokens)", pct(ok, total));
 }
 
+/// Segments stdin line by line (dictionary `newmm`, or the learned model in
+/// `THAI_NLP_SEG_MODEL`) and writes the words joined by `sep`.
+fn cmd_segment(sep: &str) {
+    use std::io::{BufRead, Write};
+    let tokenizer = Tokenizer::new();
+    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
+        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot load segmenter model {}: {e}",
+                path.to_string_lossy()
+            );
+            std::process::exit(3);
+        })
+    });
+    let stdin = io::stdin();
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    for line in stdin.lock().lines() {
+        let line = line.unwrap_or_else(|e| {
+            eprintln!("error: reading stdin: {e}");
+            std::process::exit(3);
+        });
+        let norm = normalize(&line);
+        let words = match &segmenter {
+            Some(seg) => seg.segment_normalized(&norm, false),
+            None => tokenizer.tokenize_normalized(&norm, false),
+        };
+        if writeln!(out, "{}", words.join(sep)).is_err() {
+            std::process::exit(3);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
@@ -492,6 +526,13 @@ fn main() {
             } else {
                 cmd_tokenize(&text);
             }
+        }
+        Some("segment") => {
+            let sep = match (args.get(2).map(String::as_str), args.get(3)) {
+                (Some("--sep"), Some(s)) => s.as_str(),
+                _ => " ",
+            };
+            cmd_segment(sep);
         }
         Some("sent") => {
             let text = args.get(2..).map(read_text_arg).unwrap_or_default();
