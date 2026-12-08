@@ -1,8 +1,10 @@
 //! Core Thai NLP engine written in pure Rust (`std` only).
 
+pub mod bert;
 pub mod dialect;
 pub mod error;
 pub mod eval;
+pub mod json;
 pub mod ner;
 pub mod nn;
 pub mod normalizer;
@@ -15,11 +17,13 @@ pub mod sent_nn;
 pub mod sent_tokenize;
 pub mod soundex;
 pub mod spell;
+pub mod spm;
 pub mod stopwords;
 pub mod tcc;
 pub mod thaidate;
 pub mod tokenizer;
 
+pub use bert::{Bert, BertConfig, BertTrainConfig};
 pub use dialect::{lookup_central, DetectedDialect, DialectAnalyzer, DialectReport, DialectScores};
 pub use error::{Error, Result};
 pub use eval::{evaluate_corpus, evaluate_segmentation, EvalMetrics};
@@ -40,6 +44,7 @@ pub use sent_nn::SentenceNet;
 pub use sent_tokenize::sent_tokenize;
 pub use soundex::{is_similar_sound, lk82};
 pub use spell::{Misspelling, SpellChecker};
+pub use spm::Unigram;
 pub use stopwords::Stopwords;
 pub use tcc::{tcc_boundaries, tcc_iter, TccIter};
 pub use thai_nlp_dict::Dialect;

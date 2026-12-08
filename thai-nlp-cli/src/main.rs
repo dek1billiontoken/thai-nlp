@@ -10,9 +10,9 @@ use std::time::Instant;
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
     parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
-    tcc_iter, thai_digits_to_arabic, thaiword_to_num, ClusterTable, CnnConfig, DetectedDialect,
-    Dialect, DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SentenceNet,
-    SentenceSegmenter, SpellChecker, Stopwords, Tokenizer, TrainConfig,
+    tcc_iter, thai_digits_to_arabic, thaiword_to_num, Bert, ClusterTable, CnnConfig,
+    DetectedDialect, Dialect, DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter,
+    SentenceNet, SentenceSegmenter, SpellChecker, Stopwords, Tokenizer, TrainConfig, Unigram,
 };
 use thai_nlp_dict::Trie;
 
@@ -796,6 +796,98 @@ fn cmd_sent_train(
     );
 }
 
+/// Piece ids a corpus uses under the full vocabulary, plus every
+/// single-character piece (with and without the word marker).
+fn bert_keep_ids(dir: &str, corpus: &str) -> Vec<u32> {
+    let tj = read_file_or_exit(&format!("{dir}/tokenizer.json"));
+    let full = Unigram::from_tokenizer_json(&tj).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(3);
+    });
+    let mut keep = vec![false; full.len()];
+    for i in 0..full.len() as u32 {
+        if let Some(p) = full.piece(i) {
+            let n = p.trim_start_matches('\u{2581}').chars().count();
+            if n <= 1 {
+                keep[i as usize] = true;
+            }
+        }
+    }
+    let text = read_file_or_exit(corpus);
+    for line in text.lines() {
+        for t in full.encode(line) {
+            keep[t.id as usize] = true;
+        }
+    }
+    (0..full.len() as u32)
+        .filter(|&i| keep[i as usize])
+        .collect()
+}
+
+fn cmd_bert_import(dir: &str, out: &str, labels: usize, keep_corpus: Option<&str>) {
+    let keep = keep_corpus.map(|c| bert_keep_ids(dir, c));
+    let model = Bert::from_hf_dir(dir, labels, keep.as_deref(), 1).unwrap_or_else(|e| {
+        eprintln!("error: cannot import {dir}: {e}");
+        process::exit(3);
+    });
+    fs::write(out, model.to_bytes()).unwrap_or_else(|e| {
+        eprintln!("error: cannot write {out}: {e}");
+        process::exit(3);
+    });
+    let c = model.config();
+    eprintln!(
+        "imported {dir}: {} layers, hidden {}, vocabulary {}, {} parameters; saved {out}",
+        c.layers,
+        c.hidden,
+        c.vocab,
+        model.param_count()
+    );
+}
+
+fn load_bert(path: &str) -> Bert {
+    let bytes = fs::read(path).unwrap_or_else(|e| {
+        eprintln!("error: cannot read {path}: {e}");
+        process::exit(3);
+    });
+    Bert::from_bytes(&bytes).map(|m| m.0).unwrap_or_else(|e| {
+        eprintln!("error: bad model {path}: {e}");
+        process::exit(3);
+    })
+}
+
+/// Tokens, ids and the first hidden dimensions of `text`, as JSON (for checking an import).
+fn cmd_bert_hidden(path: &str, text: &str) {
+    let m = load_bert(path);
+    let toks = m.tokenize(text);
+    let ids: Vec<u32> = toks.iter().map(|t| t.id).collect();
+    let input = m.wrap(&ids);
+    let hid = m.hidden_states(&input);
+    let h = m.config().hidden;
+    let pieces: Vec<&str> = input
+        .iter()
+        .map(|&i| m.vocab().piece(i).unwrap_or("?"))
+        .collect();
+    let rows: Vec<String> = hid
+        .chunks(h)
+        .map(|r| {
+            format!(
+                "[{}]",
+                r.iter()
+                    .take(8)
+                    .map(|v| format!("{v:.6}"))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        })
+        .collect();
+    let mean_abs = hid.iter().map(|v| v.abs()).sum::<f32>() / hid.len().max(1) as f32;
+    println!(
+        "{{\"tokens\":{},\"hidden_first8\":[{}],\"mean_abs\":{mean_abs}}}",
+        json_str_array(&pieces),
+        rows.join(",")
+    );
+}
+
 fn cmd_sent_train_nn(
     train: &str,
     out: &str,
@@ -1120,6 +1212,22 @@ fn main() {
                     .unwrap_or(0.0);
                 cmd_sent_train(train, out, epochs, buckets, flag("--clusters"), threshold);
             }
+            _ => print_usage(),
+        },
+        Some("bert-import") => match (args.get(2), args.get(3)) {
+            (Some(dir), Some(out)) => {
+                let opt = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                };
+                let labels = opt("--labels").and_then(|v| v.parse().ok()).unwrap_or(1);
+                cmd_bert_import(dir, out, labels, opt("--keep").map(String::as_str));
+            }
+            _ => print_usage(),
+        },
+        Some("bert-hidden") => match (args.get(2), args.get(3)) {
+            (Some(model), Some(text)) => cmd_bert_hidden(model, text),
             _ => print_usage(),
         },
         Some("sent-train-nn") => match (args.get(2), args.get(3)) {

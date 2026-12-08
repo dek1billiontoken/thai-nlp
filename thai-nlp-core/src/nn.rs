@@ -144,7 +144,7 @@ struct Trace {
     logits: Vec<f32>,
 }
 
-fn dot(a: &[f32], b: &[f32]) -> f32 {
+pub(crate) fn dot(a: &[f32], b: &[f32]) -> f32 {
     let mut acc = [0.0f32; 8];
     let n = a.len().min(b.len());
     let (ca, ra) = a[..n].as_chunks::<8>();
@@ -161,7 +161,7 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
     s
 }
 
-fn axpy(y: &mut [f32], a: f32, x: &[f32]) {
+pub(crate) fn axpy(y: &mut [f32], a: f32, x: &[f32]) {
     for (yi, xi) in y.iter_mut().zip(x) {
         *yi += a * xi;
     }
@@ -169,11 +169,11 @@ fn axpy(y: &mut [f32], a: f32, x: &[f32]) {
 
 /// Left operand of [`gemm`]: element (m, p) is `a[off + m * rs + p * cs]`.
 #[derive(Clone, Copy)]
-struct MatA<'a> {
-    a: &'a [f32],
-    off: usize,
-    rs: usize,
-    cs: usize,
+pub(crate) struct MatA<'a> {
+    pub(crate) a: &'a [f32],
+    pub(crate) off: usize,
+    pub(crate) rs: usize,
+    pub(crate) cs: usize,
 }
 
 /// Rows and columns of one register block.
@@ -183,7 +183,7 @@ const NR: usize = 16;
 /// `c[m * ldc + n] += Σ_p A(m, p) · b[p * ldb + n]` for m < `m`, n < `n`, p < `k`.
 /// Register-blocked; on x86-64 with AVX2 and FMA the same code is compiled
 /// for those instructions and chosen at run time.
-fn gemm(
+pub(crate) fn gemm(
     c: &mut [f32],
     ldc: usize,
     (m, n, k): (usize, usize, usize),
@@ -308,9 +308,9 @@ fn padded(x: &[f32], d: usize, pad: usize) -> Vec<f32> {
     out
 }
 
-struct Rng(u64);
+pub(crate) struct Rng(pub(crate) u64);
 impl Rng {
-    fn next(&mut self) -> u64 {
+    pub(crate) fn next(&mut self) -> u64 {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
@@ -319,7 +319,7 @@ impl Rng {
     fn uniform(&mut self) -> f32 {
         (self.next() >> 40) as f32 / (1u64 << 24) as f32
     }
-    fn normal(&mut self) -> f32 {
+    pub(crate) fn normal(&mut self) -> f32 {
         let u1 = self.uniform().max(1e-7);
         let u2 = self.uniform();
         (-2.0 * u1.ln()).sqrt() * (std::f32::consts::TAU * u2).cos()
