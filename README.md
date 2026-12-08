@@ -67,8 +67,27 @@ thai-nlp pos-eval pos.model test.conllu
 THAI_NLP_SEG_MODEL=seg.model THAI_NLP_POS_MODEL=pos.model thai-nlp tokenize "..."
 ```
 
-A learned segmenter trained only on UD Thai-PUD (CC BY-SA, commercial use allowed) is on
-Hugging Face: [JonusNattapong/thai-nlp-segmenter-pud](https://huggingface.co/JonusNattapong/thai-nlp-segmenter-pud).
+A learned segmenter trained only on openly licensed corpora (UD Thai-TUD, UD Thai-PUD,
+VISTEC-TP-TH-2021; CC BY-SA, commercial use allowed) is on Hugging Face:
+[JonusNattapong/thai-nlp-segmenter](https://huggingface.co/JonusNattapong/thai-nlp-segmenter).
+It has three **styles**, one per corpus convention: `tud` (default), `pud` and `vistec` (social
+media); pick one with `--style` or `THAI_NLP_SEG_STYLE`:
+
+```bash
+THAI_NLP_SEG_MODEL=segmenter.model thai-nlp segment --style vistec < posts.txt
+# train your own: one style per corpus
+thai-nlp seg-train "tud=tud.conllu,pud=pud.conllu,vistec=vistec.conllu" seg.model 10 22
+```
+
+| test set (word F1, unseen text) | newmm | PUD-only model | multi-style model |
+|---|---:|---:|---:|
+| UD Thai-PUD, 5-fold CV (`pud`) | 0.678 | 0.937 | **0.954** |
+| UD Thai-TUD test (`tud`) | 0.693 | 0.814 | **0.906** |
+| VISTEC-TP-TH-2021 test (`vistec`) | 0.743 | 0.791 | **0.929** |
+| wisesight1000 (`tud`, other domain) | 0.738 | 0.806 | **0.841** |
+| BEST-2010 held-out (`tud`, other convention) | 0.690 | 0.823 | **0.850** |
+
+Steps in `bench/README.md` ("Multi-style segmenter").
 
 ## Workspace Architecture
 

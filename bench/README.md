@@ -94,3 +94,40 @@ The fairest comparison: every learned engine trained on BEST, none saw PUD.
 
 BEST-2010 is CC BY-NC-SA 3.0 and PUD is CC BY-SA 3.0, so no trained model is
 shipped with this MIT repository; `seg-train` makes one in under a minute.
+
+## Multi-style segmenter (open data only)
+
+Corpora split words differently (BEST: `ทำ|ให้`, `ต่าง|ๆ`; PUD: `การเปลี่ยน`; VISTEC keeps
+social-media phrases whole), so mixing them in one plain model makes each worse on its own
+test set. `seg-train "a=a.conllu,b=b.conllu"` gives every feature a shared and a per-corpus
+(style) weight; the model then follows the chosen style and still learns from all the data.
+
+```bash
+# TUD (CC BY-SA 4.0): github.com/nlp-chula/TUD, TUD/{train,dev,test}.conllu
+# VISTEC-TP-TH-2021 (CC BY-SA 3.0): github.com/mrpeerat/OSKut, VISTEC-TP-TH-2021/{train,test}/*_proprocessed.txt
+# wisesight1000 (CC0): huggingface.co/datasets/pythainlp/wisesight1000
+python3 bench/segment/conv.py VISTEC-TP-TH-2021_train_proprocessed.txt vistec-train.conllu
+python3 bench/segment/conv.py VISTEC-TP-TH-2021_test_proprocessed.txt vistec-test.conllu
+python3 bench/segment/conv.py wisesight-1000-samples-tokenised.label.gz ws1000.conllu
+cat tud-train.conllu tud-dev.conllu > tudtd.conllu
+thai-nlp seg-train "tud=tudtd.conllu,pud=th_pud-ud-test.conllu,vistec=vistec-train.conllu" seg.model 10 22
+THAI_NLP_SEG_STYLE=tud python3 bench/segment/score.py thai-nlp seg.model tud-test.conllu ws1000.conllu
+```
+
+Word F1 on text not used for training (PUD: 5 folds of 200 sentences, the other 800 plus TUD
+and VISTEC as training data; train ~1 min, 2.3M weights, 18.7 MB):
+
+| test set | style `tud` | style `pud` | style `vistec` | PUD-only model | TUD+PUD plain | newmm |
+|---|---:|---:|---:|---:|---:|---:|
+| PUD 5-fold CV | | **0.954** | | 0.937 | 0.876 | 0.678 |
+| TUD test (363) | **0.906** | 0.838 | 0.800 | 0.814 | 0.903 | 0.693 |
+| VISTEC test (10,000) | 0.838 | 0.865 | **0.929** | 0.791 | 0.791 | 0.743 |
+| wisesight1000 (993) | **0.841** | 0.836 | 0.827 | 0.806 | 0.828 | 0.738 |
+| BEST held-out (15,630) | **0.850** | 0.843 | 0.805 | 0.823 | 0.852 | 0.690 |
+
+Tried and dropped: adding VISTEC to a plain model (TUD test 0.903 -> 0.826), oversampling PUD
+(trades PUD for BEST), more epochs or buckets (±0.005), and branching-entropy features from
+200 MB of Thai Wikipedia (+0.003 on BEST for a 6 MB larger model). Segmenting takes ~1.6x the
+time of a single-style model (twice the features). "TUD+PUD plain": PUD row from the same 5
+folds, other rows trained on TUD train plus all of PUD.
+
