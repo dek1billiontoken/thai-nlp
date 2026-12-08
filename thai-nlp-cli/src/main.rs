@@ -9,7 +9,7 @@ use std::time::Instant;
 
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
-    parse_conllu_words, parse_ner_tsv, parse_thai_date, sent_tokenize, tcc_iter,
+    parse_conllu_words, parse_ner_tsv, parse_thai_date, romanize_words, sent_tokenize, tcc_iter,
     thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
     DialectAnalyzer, NerTagger, PosTagger, Segmenter, SpellChecker, Stopwords, Tokenizer,
 };
@@ -45,6 +45,7 @@ fn print_usage() {
     );
     println!("  pos-train <train.conllu> <out.model> [epochs]     Train the POS tagger on CoNLL-U");
     println!("  pos-eval <model> <test.conllu>     POS tagging accuracy on CoNLL-U");
+    println!("  romanize <text | ->                Romanize (RTGS, Royal Institute) word by word");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
     println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
@@ -902,6 +903,19 @@ fn main() {
         Some("dialect") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_dialect(&opts);
+        }
+        Some("romanize") => {
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            let text = resolve_input(&opts).unwrap_or_else(|e| {
+                eprintln!("error: {e}");
+                process::exit(1);
+            });
+            let tokenizer = Tokenizer::new();
+            for line in text.lines() {
+                let norm = normalize(line);
+                let words = tokenizer.tokenize_normalized(norm.as_ref(), false);
+                println!("{}", romanize_words(&words));
+            }
         }
         Some("ner") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
