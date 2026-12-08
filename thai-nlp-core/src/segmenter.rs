@@ -23,6 +23,10 @@ use crate::tokenizer::Tokenizer;
 const FNV_OFFSET: u64 = 0xcbf2_9ce4_8422_2325;
 const FNV_PRIME: u64 = 0x0100_0000_01b3;
 const MAGIC: &[u8; 8] = b"TNLPSEG1";
+/// Optional model section listing the segmentation styles.
+const STYLE_TAG: &[u8; 4] = b"STY1";
+/// Most styles one model can hold.
+pub const MAX_STYLES: usize = 16;
 
 /// Default number of hashed feature buckets (2^20).
 pub const DEFAULT_SEG_BUCKETS: usize = 1 << 20;
@@ -216,6 +220,11 @@ pub struct Segmenter {
     weights: Vec<f32>,
     mask: usize,
     tokenizer: Tokenizer,
+    /// Segmentation styles (corpus conventions) the model was trained on;
+    /// empty for a single-style model.
+    styles: Vec<String>,
+    /// Style used by `segment` (index into `styles`).
+    style: usize,
 }
 
 impl Default for Segmenter {
@@ -241,10 +250,52 @@ impl Segmenter {
             weights: vec![0.0; size],
             mask: size - 1,
             tokenizer,
+            styles: Vec::new(),
+            style: 0,
         }
     }
 
-    fn features(&self, ctx: &Ctx, i: usize, since: usize, out: &mut Vec<usize>) {
+    /// Style names, in training order; empty for a single-style model.
+    #[must_use]
+    pub fn styles(&self) -> &[String] {
+        &self.styles
+    }
+
+    /// Name of the style `segment` follows, if the model has styles.
+    #[must_use]
+    pub fn style(&self) -> Option<&str> {
+        self.styles.get(self.style).map(String::as_str)
+    }
+
+    /// Selects the style `segment` follows.
+    ///
+    /// # Errors
+    /// [`Error::InvalidInput`] when the model has no style of that name.
+    pub fn set_style(&mut self, name: &str) -> Result<()> {
+        match self.styles.iter().position(|s| s == name) {
+            Some(i) => {
+                self.style = i;
+                Ok(())
+            }
+            None => Err(Error::InvalidInput(format!(
+                "segmenter has no style {name:?} (styles: {})",
+                if self.styles.is_empty() {
+                    "none".to_string()
+                } else {
+                    self.styles.join(", ")
+                }
+            ))),
+        }
+    }
+
+    fn features(
+        &self,
+        ctx: &Ctx,
+        i: usize,
+        since: usize,
+        style: Option<usize>,
+        out: &mut Vec<usize>,
+    ) {
         out.clear();
         let ii = i as isize;
         let mut push = |parts: &[&[u8]]| {
@@ -312,6 +363,20 @@ impl Segmenter {
         if let Some(w) = ctx.longest_word_at(i) {
             push(&[b"dw", w]);
         }
+        // Style-specific copy of every feature (feature augmentation): the
+        // shared copy learns what the corpora agree on, the style copy where
+        // that corpus's word convention differs.
+        if let Some(st) = style {
+            let base = out.len();
+            for k in 0..base {
+                let Some(&f) = out.get(k) else { continue };
+                let h = fnv(
+                    fnv(FNV_OFFSET, &[b's', st as u8]),
+                    &(f as u64).to_le_bytes(),
+                );
+                out.push((h as usize) & self.mask);
+            }
+        }
     }
 
     fn score(&self, feats: &[usize]) -> f32 {
@@ -321,7 +386,12 @@ impl Segmenter {
     /// Walks the boundaries of `ctx` left to right; `decide` gets the
     /// features and model score of each model-decided boundary and returns the
     /// decision to keep. Returns boundary flags (before char i).
-    fn walk(&self, ctx: &Ctx, mut decide: impl FnMut(usize, &[usize], f32) -> bool) -> Vec<bool> {
+    fn walk(
+        &self,
+        ctx: &Ctx,
+        style: Option<usize>,
+        mut decide: impl FnMut(usize, &[usize], f32) -> bool,
+    ) -> Vec<bool> {
         let n = ctx.chars.len();
         let mut bounds = vec![false; n + 1];
         if let Some(b) = bounds.first_mut() {
@@ -330,13 +400,13 @@ impl Segmenter {
         if let Some(b) = bounds.get_mut(n) {
             *b = true;
         }
-        let mut feats = Vec::with_capacity(48);
+        let mut feats = Vec::with_capacity(96);
         let mut last = 0usize;
         for i in 1..n {
             let is_b = match ctx.fixed(i) {
                 Some(b) => b,
                 None => {
-                    self.features(ctx, i, i - last, &mut feats);
+                    self.features(ctx, i, i - last, style, &mut feats);
                     let s = self.score(&feats);
                     decide(i, &feats, s)
                 }
@@ -355,9 +425,62 @@ impl Segmenter {
     /// concatenation is the sentence text; whitespace may be its own word).
     /// Deterministic: same corpus and epochs give the same model.
     pub fn train<S: AsRef<str>>(&mut self, corpus: &[Vec<S>], epochs: usize) {
-        let ctxs: Vec<(Ctx, Vec<bool>)> = corpus
+        let tagged: Vec<(usize, &[S])> = corpus.iter().map(|w| (0, w.as_slice())).collect();
+        self.styles.clear();
+        self.style = 0;
+        self.train_inner(&tagged, false, epochs);
+    }
+
+    /// Trains one model on several corpora that follow different word
+    /// conventions (styles), e.g. `[("tud", tud), ("pud", pud)]`. Every
+    /// feature gets a shared and a per-style weight, so each style is
+    /// learned from all the data without the conventions fighting. The first
+    /// style is the default for [`segment`](Self::segment); change it with
+    /// [`set_style`](Self::set_style).
+    ///
+    /// # Errors
+    /// [`Error::InvalidInput`] for no style, more than [`MAX_STYLES`], an
+    /// empty or repeated name, or a name longer than 255 bytes.
+    pub fn train_styles<S: AsRef<str>>(
+        &mut self,
+        corpora: &[(&str, &[Vec<S>])],
+        epochs: usize,
+    ) -> Result<()> {
+        if corpora.is_empty() || corpora.len() > MAX_STYLES {
+            return Err(Error::InvalidInput(format!(
+                "need 1 to {MAX_STYLES} styles, got {}",
+                corpora.len()
+            )));
+        }
+        let mut names: Vec<String> = Vec::new();
+        for (name, _) in corpora {
+            if name.is_empty() || name.len() > 255 || names.iter().any(|n| n == name) {
+                return Err(Error::InvalidInput(format!(
+                    "bad or repeated style name {name:?}"
+                )));
+            }
+            names.push((*name).to_string());
+        }
+        let tagged: Vec<(usize, &[S])> = corpora
             .iter()
-            .filter_map(|words| {
+            .enumerate()
+            .flat_map(|(k, (_, c))| c.iter().map(move |w| (k, w.as_slice())))
+            .collect();
+        self.styles = names;
+        self.style = 0;
+        self.train_inner(&tagged, true, epochs);
+        Ok(())
+    }
+
+    fn train_inner<S: AsRef<str>>(
+        &mut self,
+        corpus: &[(usize, &[S])],
+        styled: bool,
+        epochs: usize,
+    ) {
+        let ctxs: Vec<(Ctx, Vec<bool>, Option<usize>)> = corpus
+            .iter()
+            .filter_map(|&(style, words)| {
                 let text: String = words.iter().map(AsRef::as_ref).collect();
                 if text.is_empty() {
                     return None;
@@ -374,7 +497,7 @@ impl Segmenter {
                 if let Some(g) = gold.get_mut(ci) {
                     *g = true;
                 }
-                Some((ctx, gold))
+                Some((ctx, gold, styled.then_some(style)))
             })
             .collect();
         let size = self.weights.len();
@@ -394,12 +517,12 @@ impl Segmenter {
                 order.swap(i, (rng as usize) % (i + 1));
             }
             for &k in &order {
-                let Some((ctx, gold)) = ctxs.get(k) else {
+                let Some((ctx, gold, style)) = ctxs.get(k) else {
                     continue;
                 };
                 // Collect updates, applied after the walk uses current weights.
                 let mut updates: Vec<(Vec<usize>, f32)> = Vec::new();
-                self.walk(ctx, |i, feats, s| {
+                self.walk(ctx, *style, |i, feats, s| {
                     step = step.saturating_add(1);
                     let want = gold.get(i).copied().unwrap_or(false);
                     let got = s > 0.0;
@@ -444,7 +567,8 @@ impl Segmenter {
             return Vec::new();
         }
         let ctx = Ctx::new(text, &self.tokenizer);
-        let bounds = self.walk(&ctx, |_, _, s| s > 0.0);
+        let style = (!self.styles.is_empty()).then_some(self.style);
+        let bounds = self.walk(&ctx, style, |_, _, s| s > 0.0);
         let mut out = Vec::new();
         let mut start = 0usize;
         for (i, &b) in bounds.iter().enumerate().skip(1) {
@@ -497,6 +621,14 @@ impl Segmenter {
             out.extend_from_slice(&i.to_le_bytes());
             out.extend_from_slice(&w.to_le_bytes());
         }
+        if !self.styles.is_empty() {
+            out.extend_from_slice(STYLE_TAG);
+            out.push(u8::try_from(self.styles.len()).unwrap_or(0));
+            for name in &self.styles {
+                out.push(u8::try_from(name.len()).unwrap_or(0));
+                out.extend_from_slice(name.as_bytes());
+            }
+        }
         out
     }
 
@@ -521,9 +653,15 @@ impl Segmenter {
             return Err(bad("bad bucket count"));
         }
         let count = u32_at(12)? as usize;
-        if bytes.len() != 16 + count * 8 {
-            return Err(bad("length mismatch"));
-        }
+        let end = count
+            .checked_mul(8)
+            .and_then(|b| b.checked_add(16))
+            .filter(|&e| e <= bytes.len())
+            .ok_or_else(|| bad("length mismatch"))?;
+        let styles = match bytes.get(end..) {
+            Some([]) | None => Vec::new(),
+            Some(rest) => parse_styles(rest).ok_or_else(|| bad("bad style section"))?,
+        };
         let mut weights = vec![0.0f32; size];
         for k in 0..count {
             let o = 16 + k * 8;
@@ -537,6 +675,8 @@ impl Segmenter {
             weights,
             mask: size - 1,
             tokenizer,
+            styles,
+            style: 0,
         })
     }
 
@@ -563,6 +703,26 @@ impl Segmenter {
     pub fn load_from_file<P: AsRef<Path>>(path: P) -> Result<Self> {
         Self::from_bytes(&fs::read(path).map_err(Error::Io)?)
     }
+}
+
+/// Style names from a model's `STY1` section; `None` when malformed.
+fn parse_styles(bytes: &[u8]) -> Option<Vec<String>> {
+    let rest = bytes.strip_prefix(STYLE_TAG.as_slice())?;
+    let (&n, mut rest) = rest.split_first()?;
+    if n == 0 || usize::from(n) > MAX_STYLES {
+        return None;
+    }
+    let mut names = Vec::with_capacity(usize::from(n));
+    for _ in 0..n {
+        let (&len, tail) = rest.split_first()?;
+        let name = std::str::from_utf8(tail.get(..usize::from(len))?).ok()?;
+        if name.is_empty() || names.iter().any(|x: &String| x == name) {
+            return None;
+        }
+        names.push(name.to_string());
+        rest = tail.get(usize::from(len)..)?;
+    }
+    rest.is_empty().then_some(names)
 }
 
 /// Reads gold word segmentation from CoNLL-U: each sentence's FORMs, with a
@@ -666,6 +826,31 @@ mod tests {
         let mut cut = bytes.clone();
         cut.pop();
         assert!(Segmenter::from_bytes(&cut).is_err());
+    }
+
+    #[test]
+    fn styles_follow_their_own_corpus_and_roundtrip() {
+        let tok = Tokenizer::with_dict(Trie::from_words(["การ", "เปลี่ยน", "ไป", "ใช้"]));
+        let joined = vec![vec!["การเปลี่ยน", "ไป", "ใช้"]; 3];
+        let split = vec![vec!["การ", "เปลี่ยน", "ไป", "ใช้"]; 3];
+        let mut seg = Segmenter::with_tokenizer(tok.clone(), 1 << 14);
+        seg.train_styles(&[("a", joined.as_slice()), ("b", split.as_slice())], 10)
+            .expect("styles");
+        assert_eq!(seg.styles(), ["a", "b"]);
+        assert_eq!(seg.segment_normalized("การเปลี่ยนไปใช้", false)[0], "การเปลี่ยน");
+        seg.set_style("b").expect("b");
+        assert_eq!(seg.segment_normalized("การเปลี่ยนไปใช้", false)[0], "การ");
+        assert!(seg.set_style("c").is_err());
+        let back = Segmenter::from_bytes_with(&seg.to_bytes(), tok).expect("roundtrip");
+        assert_eq!(back.styles(), seg.styles());
+        assert_eq!(back.style(), Some("a"));
+        let mut cut = seg.to_bytes();
+        cut.pop();
+        assert!(Segmenter::from_bytes(&cut).is_err());
+        assert!(seg
+            .clone()
+            .train_styles(&[("a", joined.as_slice()), ("a", split.as_slice())], 1)
+            .is_err());
     }
 
     #[test]

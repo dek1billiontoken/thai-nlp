@@ -36,7 +36,7 @@ fn print_usage() {
     println!(
         "  bench-corpus <dict> <text> [iters] Benchmark newmm on external dictionary & text file"
     );
-    println!("  segment [--sep S] < in.txt         Segment stdin line by line, words joined by S (default space),");
+    println!("  segment [--sep S] [--style N] < in.txt  Segment stdin line by line, words joined by S (default space),");
     println!("                                     e.g. for `thai-embed train` (thai-embed-rs)");
     println!("  spell <text | ->                   Report unknown words with suggestions");
     println!("  num <number | thai words>          Number <-> Thai words (21 <-> ยี่สิบเอ็ด)");
@@ -50,7 +50,8 @@ fn print_usage() {
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
     println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
-    println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter");
+    println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter;");
+    println!("                                     name=a.conllu,name2=b.conllu trains one style per corpus");
     println!();
     println!("OPTIONS (for tokenize, sent, dialect):");
     println!("  --json                             Output machine-readable JSON (ideal for jq / pipelines)");
@@ -66,6 +67,7 @@ fn print_usage() {
     println!("  THAI_NLP_POS_MODEL=<file>          Trained POS model for `tokenize`");
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
+    println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -206,15 +208,7 @@ fn cmd_tokenize(opts: &CmdOptions) {
     };
 
     let norm = normalize(&text);
-    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
-        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
-            eprintln!(
-                "error: cannot load segmenter model {}: {e}",
-                path.to_string_lossy()
-            );
-            std::process::exit(3);
-        })
-    });
+    let segmenter = load_segmenter(None);
     let tokens = match &segmenter {
         Some(seg) => seg.segment_normalized(norm.as_ref(), false),
         None => tokenizer.tokenize_normalized(norm.as_ref(), false),
@@ -658,22 +652,57 @@ fn pct(ok: usize, total: usize) -> f64 {
 }
 
 fn cmd_seg_train(train: &str, out: &str, epochs: usize, buckets_log2: u32) {
-    let corpus = parse_conllu_words(&read_file_or_exit(train)).unwrap_or_else(|e| {
-        eprintln!("error: {train}: {e}");
-        std::process::exit(3);
-    });
+    let read = |path: &str| {
+        parse_conllu_words(&read_file_or_exit(path)).unwrap_or_else(|e| {
+            eprintln!("error: {path}: {e}");
+            std::process::exit(3);
+        })
+    };
     let start = Instant::now();
     let mut seg = Segmenter::with_tokenizer(Tokenizer::new(), 1usize << buckets_log2.clamp(10, 26));
-    seg.train(&corpus, epochs);
+    // `name=a.conllu,name2=b.conllu`: one style per corpus.
+    let corpus: Vec<Vec<String>>;
+    if train.contains('=') {
+        let mut named: Vec<(String, Vec<Vec<String>>)> = Vec::new();
+        for part in train.split(',') {
+            let Some((name, path)) = part.split_once('=') else {
+                eprintln!("error: expected name=file.conllu, got {part:?}");
+                std::process::exit(2);
+            };
+            let words = read(path);
+            if let Some((_, c)) = named.iter_mut().find(|(n, _)| n == name) {
+                c.extend(words);
+            } else {
+                named.push((name.to_string(), words));
+            }
+        }
+        let refs: Vec<(&str, &[Vec<String>])> = named
+            .iter()
+            .map(|(n, c)| (n.as_str(), c.as_slice()))
+            .collect();
+        if let Err(e) = seg.train_styles(&refs, epochs) {
+            eprintln!("error: {e}");
+            std::process::exit(2);
+        }
+        corpus = named.into_iter().flat_map(|(_, c)| c).collect();
+    } else {
+        corpus = read(train);
+        seg.train(&corpus, epochs);
+    }
     if let Err(e) = seg.save_to_file(out) {
         eprintln!("error: cannot write {out}: {e}");
         std::process::exit(3);
     }
     println!(
-        "trained on {} sentences, {epochs} epochs in {:.1}s; {} weights; saved {out}",
+        "trained on {} sentences, {epochs} epochs in {:.1}s; {} weights{}; saved {out}",
         corpus.len(),
         start.elapsed().as_secs_f64(),
-        seg.feature_count()
+        seg.feature_count(),
+        if seg.styles().is_empty() {
+            String::new()
+        } else {
+            format!("; styles {}", seg.styles().join(", "))
+        }
     );
 }
 
@@ -690,20 +719,37 @@ fn cmd_pos_eval(model: &str, test: &str) {
     println!("accuracy {:.2}% ({ok}/{total} tokens)", pct(ok, total));
 }
 
+/// The learned segmenter in `THAI_NLP_SEG_MODEL`, if set, following `style`
+/// (else `THAI_NLP_SEG_STYLE`, else the model's first style).
+fn load_segmenter(style: Option<&str>) -> Option<Segmenter> {
+    let path = env::var_os("THAI_NLP_SEG_MODEL")?;
+    let mut seg = Segmenter::load_from_file(&path).unwrap_or_else(|e| {
+        eprintln!(
+            "error: cannot load segmenter model {}: {e}",
+            path.to_string_lossy()
+        );
+        std::process::exit(3);
+    });
+    let style = style.map(str::to_owned).or_else(|| {
+        env::var("THAI_NLP_SEG_STYLE")
+            .ok()
+            .filter(|s| !s.is_empty())
+    });
+    if let Some(style) = style {
+        if let Err(e) = seg.set_style(&style) {
+            eprintln!("error: {e}");
+            std::process::exit(2);
+        }
+    }
+    Some(seg)
+}
+
 /// Segments stdin line by line (dictionary `newmm`, or the learned model in
 /// `THAI_NLP_SEG_MODEL`) and writes the words joined by `sep`.
-fn cmd_segment(sep: &str) {
+fn cmd_segment(sep: &str, style: Option<&str>) {
     use std::io::{BufRead, Write};
     let tokenizer = Tokenizer::new();
-    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
-        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
-            eprintln!(
-                "error: cannot load segmenter model {}: {e}",
-                path.to_string_lossy()
-            );
-            std::process::exit(3);
-        })
-    });
+    let segmenter = load_segmenter(style);
     let stdin = io::stdin();
     let mut out = io::BufWriter::new(io::stdout().lock());
     for line in stdin.lock().lines() {
@@ -857,11 +903,13 @@ fn main() {
             cmd_tokenize(&opts);
         }
         Some("segment") => {
-            let sep = match (args.get(2).map(String::as_str), args.get(3)) {
-                (Some("--sep"), Some(s)) => s.as_str(),
-                _ => " ",
+            let flag = |name: &str| {
+                args.iter()
+                    .position(|a| a == name)
+                    .and_then(|i| args.get(i + 1))
+                    .map(String::as_str)
             };
-            cmd_segment(sep);
+            cmd_segment(flag("--sep").unwrap_or(" "), flag("--style"));
         }
         Some("sent") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
