@@ -4,3 +4,8 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+
+[features]
+default = ["full-dict"]
+# Embed the ~62k-word Central Thai list (adds ~1.5 MB). Without it, the ~2k starter list.
+full-dict = []

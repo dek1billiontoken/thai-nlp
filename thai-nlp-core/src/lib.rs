@@ -4,21 +4,32 @@ pub mod dialect;
 pub mod error;
 pub mod eval;
 pub mod normalizer;
+pub mod numbers;
 pub mod pos_tagger;
+pub mod segmenter;
 pub mod sent_tokenize;
 pub mod soundex;
+pub mod spell;
 pub mod stopwords;
 pub mod tcc;
+pub mod thaidate;
 pub mod tokenizer;
 
 pub use dialect::{lookup_central, DetectedDialect, DialectAnalyzer, DialectReport, DialectScores};
 pub use error::{Error, Result};
 pub use eval::{evaluate_corpus, evaluate_segmentation, EvalMetrics};
 pub use normalizer::normalize;
-pub use pos_tagger::{PosTag, PosTagger};
+pub use numbers::{
+    arabic_digits_to_thai, bahttext, int_to_thaiword, num_to_thaiword, thai_digits_to_arabic,
+    thaiword_to_num,
+};
+pub use pos_tagger::{parse_conllu, PosTag, PosTagger};
+pub use segmenter::{parse_conllu_words, Segmenter};
 pub use sent_tokenize::sent_tokenize;
 pub use soundex::{is_similar_sound, lk82};
+pub use spell::{Misspelling, SpellChecker};
 pub use stopwords::Stopwords;
 pub use tcc::{tcc_boundaries, tcc_iter, TccIter};
 pub use thai_nlp_dict::Dialect;
+pub use thaidate::{be_to_ce, ce_to_be, format_thai_date, parse_thai_date};
 pub use tokenizer::Tokenizer;

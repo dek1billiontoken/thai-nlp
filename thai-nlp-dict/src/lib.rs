@@ -4,8 +4,22 @@ pub mod trie;
 
 pub use trie::{PrefixMatchIter, Trie};
 
-/// Built-in starter Central Thai word list embedded at compile time.
-pub const DEFAULT_WORDS_TH: &str = include_str!("../data/words_th.txt");
+/// Small starter Central Thai word list (~2k words).
+pub const STARTER_WORDS_TH: &str = include_str!("../data/words_th_starter.txt");
+
+/// Full Central Thai word list (~62k words, PyThaiNLP `words_th.txt`, CC0-1.0,
+/// merged with the starter list). Embedded when the `full-dict` feature is on (default).
+#[cfg(feature = "full-dict")]
+pub const FULL_WORDS_TH: &str = include_str!("../data/words_th_full.txt");
+
+/// Central Thai word list used by [`default_thai_dict`]: the full list with the
+/// `full-dict` feature, else the starter list.
+#[cfg(feature = "full-dict")]
+pub const DEFAULT_WORDS_TH: &str = FULL_WORDS_TH;
+/// Central Thai word list used by [`default_thai_dict`]: the full list with the
+/// `full-dict` feature, else the starter list.
+#[cfg(not(feature = "full-dict"))]
+pub const DEFAULT_WORDS_TH: &str = STARTER_WORDS_TH;
 
 /// Built-in Isan (Northeastern Thai) dialect word list.
 pub const WORDS_ISAN: &str = include_str!("../data/words_isan.txt");
@@ -83,6 +97,15 @@ mod tests {
         assert!(dict.len() > 500);
         assert!(dict.contains("ภาษาไทย"));
         assert!(dict.contains("กรุงเทพมหานคร"));
+    }
+
+    #[cfg(feature = "full-dict")]
+    #[test]
+    fn full_dict_is_default() {
+        let dict = default_thai_dict();
+        assert!(dict.len() > 60_000);
+        assert!(dict.contains("นายกรัฐมนตรี"));
+        assert!(dict.contains("ประกาศ"));
     }
 
     #[test]

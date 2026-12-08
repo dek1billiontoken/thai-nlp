@@ -219,7 +219,7 @@ impl Trie {
             }
         }
 
-        self.nodes.get(node_idx).map_or(false, |node| node.is_word)
+        self.nodes.get(node_idx).is_some_and(|node| node.is_word)
     }
 
     /// Returns a zero-copy iterator yielding `(byte_end, word_slice)` for all
@@ -252,6 +252,71 @@ impl Trie {
     pub fn node_count(&self) -> usize {
         self.nodes.len()
     }
+
+    /// Dictionary words within Levenshtein distance `max_dist` of `word`
+    /// (counted in `char`s), sorted by distance then word.
+    ///
+    /// Walks the trie once, keeping one edit-distance row per node and pruning
+    /// a branch as soon as its row minimum exceeds `max_dist`.
+    #[must_use]
+    pub fn fuzzy_search(&self, word: &str, max_dist: usize) -> Vec<(String, usize)> {
+        let target: Vec<char> = word.chars().collect();
+        let first_row: Vec<usize> = (0..=target.len()).collect();
+        let mut out = Vec::new();
+        let mut prefix = String::new();
+        if let Some(root) = self.nodes.first() {
+            for &(ch, child) in &root.children {
+                self.fuzzy_walk(
+                    child as usize,
+                    ch,
+                    &target,
+                    &first_row,
+                    max_dist,
+                    &mut prefix,
+                    &mut out,
+                );
+            }
+        }
+        out.sort_by(|a, b| a.1.cmp(&b.1).then_with(|| a.0.cmp(&b.0)));
+        out
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn fuzzy_walk(
+        &self,
+        node_idx: usize,
+        ch: char,
+        target: &[char],
+        prev_row: &[usize],
+        max_dist: usize,
+        prefix: &mut String,
+        out: &mut Vec<(String, usize)>,
+    ) {
+        let Some(node) = self.nodes.get(node_idx) else {
+            return;
+        };
+        let mut row = Vec::with_capacity(prev_row.len());
+        row.push(prev_row.first().copied().unwrap_or(0) + 1);
+        for (i, &tc) in target.iter().enumerate() {
+            let insert = row.get(i).copied().unwrap_or(usize::MAX - 1) + 1;
+            let delete = prev_row.get(i + 1).copied().unwrap_or(usize::MAX - 1) + 1;
+            let replace =
+                prev_row.get(i).copied().unwrap_or(usize::MAX - 1) + usize::from(tc != ch);
+            row.push(insert.min(delete).min(replace));
+        }
+        prefix.push(ch);
+        if let Some(&dist) = row.last() {
+            if node.is_word && dist <= max_dist {
+                out.push((prefix.clone(), dist));
+            }
+        }
+        if row.iter().copied().min().unwrap_or(usize::MAX) <= max_dist {
+            for &(next_ch, child) in &node.children {
+                self.fuzzy_walk(child as usize, next_ch, target, &row, max_dist, prefix, out);
+            }
+        }
+        prefix.pop();
+    }
 }
 
 /// Zero-copy iterator over all dictionary words matching a prefix of a `&str`.
@@ -282,7 +347,7 @@ impl<'a> Iterator for PrefixMatchIter<'a> {
             match next {
                 Some(idx) => {
                     self.node_idx = idx;
-                    if self.trie.nodes.get(idx).map_or(false, |n| n.is_word) {
+                    if self.trie.nodes.get(idx).is_some_and(|n| n.is_word) {
                         let byte_end = byte_idx + ch.len_utf8();
                         if let Some(slice) = self.text.get(..byte_end) {
                             return Some((byte_end, slice));
@@ -344,5 +409,17 @@ mod tests {
         assert_eq!(trie.len(), 2);
         assert!(trie.contains("สวัสดี"));
         assert!(trie.contains("ครับ"));
+    }
+
+    #[test]
+    fn fuzzy_search_finds_close_words() {
+        let trie = Trie::from_words(["สวัสดี", "สวัสดิ์", "ครับ", "คราบ", "ไทย"]);
+        let hits = trie.fuzzy_search("สวัสดื", 1);
+        assert_eq!(hits, vec![("สวัสดี".to_string(), 1)]);
+        let hits = trie.fuzzy_search("ครับ", 1);
+        assert_eq!(hits.first(), Some(&("ครับ".to_string(), 0)));
+        assert!(hits.contains(&("คราบ".to_string(), 1)));
+        assert!(trie.fuzzy_search("ไทย", 0).len() == 1);
+        assert!(trie.fuzzy_search("zzzz", 1).is_empty());
     }
 }

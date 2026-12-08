@@ -43,9 +43,7 @@ fn ends_with_protected_dot(text: &str, dot_end: usize) -> bool {
     }
 
     // Protect URLs containing dots (check current whitespace-delimited token)
-    let token_start = prefix
-        .rfind(char::is_whitespace)
-        .map_or(0, |idx| idx + 1);
+    let token_start = prefix.rfind(char::is_whitespace).map_or(0, |idx| idx + 1);
     if let Some(tok) = prefix.get(token_start..) {
         if tok.starts_with("http://") || tok.starts_with("https://") || tok.starts_with("www.") {
             return true;
@@ -129,7 +127,7 @@ pub fn sent_tokenize(text: &str) -> Vec<&str> {
             // Split on `.` only if followed by whitespace or end-of-string
             let followed_by_boundary = chars
                 .peek()
-                .map_or(true, |&(_, next_ch)| next_ch.is_whitespace());
+                .is_none_or(|&(_, next_ch)| next_ch.is_whitespace());
             if followed_by_boundary {
                 if let Some(seg) = text.get(start..next_idx).map(str::trim) {
                     if !seg.is_empty() {
@@ -155,10 +153,8 @@ pub fn sent_tokenize(text: &str) -> Vec<&str> {
                 }
             }
 
-            let should_split = space_count >= 2
-                || text
-                    .get(start..idx)
-                    .map_or(false, ends_with_ending_particle);
+            let should_split =
+                space_count >= 2 || text.get(start..idx).is_some_and(ends_with_ending_particle);
 
             if should_split {
                 if let Some(seg) = text.get(start..idx).map(str::trim) {
@@ -195,12 +191,7 @@ mod tests {
         let text = "สวัสดีครับ วันนี้อากาศดีมาก  พรุ่งนี้ฝนจะตกไหม\nขอบคุณค่ะ";
         assert_eq!(
             sent_tokenize(text),
-            vec![
-                "สวัสดีครับ",
-                "วันนี้อากาศดีมาก",
-                "พรุ่งนี้ฝนจะตกไหม",
-                "ขอบคุณค่ะ",
-            ]
+            vec!["สวัสดีครับ", "วันนี้อากาศดีมาก", "พรุ่งนี้ฝนจะตกไหม", "ขอบคุณค่ะ",]
         );
     }
 

@@ -311,8 +311,13 @@ impl Tokenizer {
                     if scan_non_thai_token(tail).is_some() {
                         break;
                     }
+                    // Stop only where a dictionary word starts AND the text after it can
+                    // carry on (end, non-Thai, or another dictionary word); otherwise a dict
+                    // word inside an unknown word (ฟ|รุ้ง|ฟริ้ง) would split it.
                     let has_dict_match = self.dict.prefix_matches(tail).any(|(m_len, _)| {
-                        valid_tcc.get(oov_end + m_len) == Some(&true)
+                        let after = oov_end + m_len;
+                        valid_tcc.get(after) == Some(&true)
+                            && self.can_resume(text, after, &valid_tcc)
                     });
                     if has_dict_match {
                         break;
@@ -361,6 +366,20 @@ impl Tokenizer {
         tokens
     }
 
+    /// True when segmentation can resume cleanly at `pos`: end of text, a non-Thai
+    /// token, or a dictionary word ending on a TCC boundary.
+    fn can_resume(&self, text: &str, pos: usize, valid_tcc: &[bool]) -> bool {
+        let Some(rest) = text.get(pos..) else {
+            return false;
+        };
+        if rest.is_empty() || scan_non_thai_token(rest).is_some() {
+            return true;
+        }
+        self.dict
+            .prefix_matches(rest)
+            .any(|(m_len, _)| valid_tcc.get(pos + m_len) == Some(&true))
+    }
+
     fn advance_tcc(&self, text: &str, pos: usize, tcc_next: &[usize]) -> usize {
         if let Some(&next) = tcc_next.get(pos) {
             if next > pos {
@@ -391,7 +410,7 @@ mod tests {
         let tok = Tokenizer::new();
         assert_eq!(
             tok.tokenize("ฉันกินข้าวที่บ้าน", false),
-            vec!["ฉัน", "กิน", "ข้าว", "ที่บ้าน"]
+            vec!["ฉัน", "กินข้าว", "ที่บ้าน"]
         );
         assert_eq!(tok.tokenize("ตากลม", false), vec!["ตากลม"]);
         assert_eq!(

@@ -8,8 +8,10 @@ use std::process;
 use std::time::Instant;
 
 use thai_nlp_core::{
-    evaluate_corpus, lk82, normalize, sent_tokenize, tcc_iter, DetectedDialect, Dialect,
-    DialectAnalyzer, PosTagger, Stopwords, Tokenizer,
+    bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
+    parse_conllu_words, parse_thai_date, sent_tokenize, tcc_iter, thai_digits_to_arabic,
+    thaiword_to_num, DetectedDialect, Dialect, DialectAnalyzer, PosTagger, Segmenter, SpellChecker,
+    Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
@@ -22,21 +24,42 @@ fn print_usage() {
     println!("  thai-nlp <COMMAND> [OPTIONS] [TEXT | -]");
     println!();
     println!("COMMANDS:");
-    println!("  tokenize <text | ->                Normalize, segment, filter stopwords, and POS-tag");
+    println!(
+        "  tokenize <text | ->                Normalize, segment, filter stopwords, and POS-tag"
+    );
     println!("  sent <text | ->                    Split text into Thai sentences");
     println!("  soundex <word>                     Compute Thai Soundex LK82 code");
     println!("  dialect <text | ->                 Detect regional dialect (Isan/Northern/Southern) & translate");
     println!("  eval                               Run F1-Score segmentation evaluation");
     println!("  bench                              Run built-in std::time::Instant benchmark");
-    println!("  bench-corpus <dict> <text> [iters] Benchmark newmm on external dictionary & text file");
+    println!(
+        "  bench-corpus <dict> <text> [iters] Benchmark newmm on external dictionary & text file"
+    );
+    println!("  segment [--sep S] < in.txt         Segment stdin line by line, words joined by S (default space),");
+    println!("                                     e.g. for `thai-embed train` (thai-embed-rs)");
+    println!("  spell <text | ->                   Report unknown words with suggestions");
+    println!("  num <number | thai words>          Number <-> Thai words (21 <-> ยี่สิบเอ็ด)");
+    println!("  baht <amount>                      Baht amount in words (1250.50)");
+    println!(
+        "  date <thai date>                   Parse a Thai date (8 ธ.ค. 2569) and print it in full"
+    );
+    println!("  pos-train <train.conllu> <out.model> [epochs]     Train the POS tagger on CoNLL-U");
+    println!("  pos-eval <model> <test.conllu>     POS tagging accuracy on CoNLL-U");
+    println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter");
     println!();
     println!("OPTIONS (for tokenize, sent, dialect):");
     println!("  --json                             Output machine-readable JSON (ideal for jq / pipelines)");
     println!("  --file <path>                      Read input text from a UTF-8 file");
     println!("  --dict <path>                      Load custom dictionary file (1 word per line, tokenize)");
-    println!("  --dialect                          Include Isan/Northern/Southern words in tokenizer");
+    println!(
+        "  --dialect                          Include Isan/Northern/Southern words in tokenizer"
+    );
     println!("  -V, --version                      Print version");
     println!("  -h, --help                         Print this help message");
+    println!();
+    println!("ENVIRONMENT:");
+    println!("  THAI_NLP_POS_MODEL=<file>          Trained POS model for `tokenize`");
+    println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -160,10 +183,34 @@ fn cmd_tokenize(opts: &CmdOptions) {
     };
 
     let stopwords = Stopwords::default_thai();
-    let tagger = PosTagger::default_thai();
+    let tagger = match env::var_os("THAI_NLP_POS_MODEL") {
+        Some(path) => match PosTagger::load_from_file(&path) {
+            Ok(t) => t,
+            Err(e) => {
+                eprintln!(
+                    "error: cannot load POS model {}: {e}",
+                    path.to_string_lossy()
+                );
+                std::process::exit(3);
+            }
+        },
+        None => PosTagger::default_thai(),
+    };
 
     let norm = normalize(&text);
-    let tokens = tokenizer.tokenize_normalized(norm.as_ref(), false);
+    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
+        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot load segmenter model {}: {e}",
+                path.to_string_lossy()
+            );
+            std::process::exit(3);
+        })
+    });
+    let tokens = match &segmenter {
+        Some(seg) => seg.segment_normalized(norm.as_ref(), false),
+        None => tokenizer.tokenize_normalized(norm.as_ref(), false),
+    };
     let content_tokens = stopwords.filter(tokens.iter().copied());
     let tags = tagger.tag(&tokens);
 
@@ -299,7 +346,15 @@ fn cmd_eval() {
         ),
         (
             "ดูที่ https://rust-lang.org ราคา 1,250.50 บาท 🚀",
-            vec!["ดู", "ที่", "https://rust-lang.org", "ราคา", "1,250.50", "บาท", "🚀"],
+            vec![
+                "ดู",
+                "ที่",
+                "https://rust-lang.org",
+                "ราคา",
+                "1,250.50",
+                "บาท",
+                "🚀",
+            ],
         ),
         (
             "เเม่น้ำ\u{200B}ก\u{0E4D}\u{0E48}\u{0E32}สวยมาก",
@@ -409,8 +464,7 @@ fn cmd_bench() {
     let sample = base_paragraph.repeat(4);
     let dirty_sample = format!("เเม่น้ำ\u{200B}ก\u{0E4D}\u{0E48}\u{0E32} {sample}");
     let dialect_sample =
-        "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ โหม๋เราไปหลาด หรอยจังฮู้ "
-            .repeat(6);
+        "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ โหม๋เราไปหลาด หรอยจังฮู้ ".repeat(6);
     let normalized_tokens = tokenizer.tokenize_normalized(&sample, false);
 
     let iters = 1_000;
@@ -438,7 +492,10 @@ fn cmd_bench() {
     })
     .print();
 
-    run_bench("tcc_iter", sample.len(), iters, || tcc_iter(&sample).count()).print();
+    run_bench("tcc_iter", sample.len(), iters, || {
+        tcc_iter(&sample).count()
+    })
+    .print();
 
     run_bench("newmm(tokenize)", sample.len(), iters, || {
         tokenizer.tokenize_normalized(&sample, false).len()
@@ -521,6 +578,142 @@ fn cmd_bench_corpus(dict_path: &str, text_path: &str, iters: usize, dump_path: O
     );
 }
 
+fn cmd_spell(text: &str) {
+    let tokenizer = Tokenizer::new();
+    let checker = SpellChecker::new();
+    let found = checker.check_text(&tokenizer, text, 5);
+    if found.is_empty() {
+        println!("No unknown words.");
+        return;
+    }
+    for m in &found {
+        let sugg = if m.suggestions.is_empty() {
+            String::from("(no suggestion)")
+        } else {
+            m.suggestions.join(", ")
+        };
+        println!("{} @{} -> {sugg}", m.word, m.offset);
+    }
+    std::process::exit(1);
+}
+
+fn cmd_num(input: &str) {
+    let ascii: String = thai_digits_to_arabic(input)
+        .chars()
+        .filter(|&c| c != ',')
+        .collect();
+    if let Ok(n) = ascii.trim().parse::<u64>() {
+        println!("{}", num_to_thaiword(n));
+    } else if let Some(n) = thaiword_to_num(input) {
+        println!("{n}");
+    } else {
+        eprintln!("error: not a number or Thai number words: {input}");
+        std::process::exit(3);
+    }
+}
+
+fn read_file_or_exit(path: &str) -> String {
+    fs::read_to_string(path).unwrap_or_else(|e| {
+        eprintln!("error: cannot read {path}: {e}");
+        std::process::exit(3);
+    })
+}
+
+fn cmd_pos_train(train: &str, out: &str, epochs: usize) {
+    let corpus = parse_conllu(&read_file_or_exit(train)).unwrap_or_else(|e| {
+        eprintln!("error: {train}: {e}");
+        std::process::exit(3);
+    });
+    let tokens: usize = corpus.iter().map(Vec::len).sum();
+    let start = Instant::now();
+    let mut tagger = PosTagger::new();
+    tagger.train_owned(&corpus, epochs);
+    let (ok, total) = tagger.accuracy(&corpus);
+    if let Err(e) = tagger.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} sentences / {tokens} tokens, {epochs} epochs in {:.1}s; train accuracy {:.2}%; saved {out}",
+        corpus.len(),
+        start.elapsed().as_secs_f64(),
+        pct(ok, total)
+    );
+}
+
+fn pct(ok: usize, total: usize) -> f64 {
+    if total == 0 {
+        0.0
+    } else {
+        ok as f64 * 100.0 / total as f64
+    }
+}
+
+fn cmd_seg_train(train: &str, out: &str, epochs: usize, buckets_log2: u32) {
+    let corpus = parse_conllu_words(&read_file_or_exit(train)).unwrap_or_else(|e| {
+        eprintln!("error: {train}: {e}");
+        std::process::exit(3);
+    });
+    let start = Instant::now();
+    let mut seg = Segmenter::with_tokenizer(Tokenizer::new(), 1usize << buckets_log2.clamp(10, 26));
+    seg.train(&corpus, epochs);
+    if let Err(e) = seg.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} sentences, {epochs} epochs in {:.1}s; {} weights; saved {out}",
+        corpus.len(),
+        start.elapsed().as_secs_f64(),
+        seg.feature_count()
+    );
+}
+
+fn cmd_pos_eval(model: &str, test: &str) {
+    let tagger = PosTagger::load_from_file(model).unwrap_or_else(|e| {
+        eprintln!("error: cannot load {model}: {e}");
+        std::process::exit(3);
+    });
+    let corpus = parse_conllu(&read_file_or_exit(test)).unwrap_or_else(|e| {
+        eprintln!("error: {test}: {e}");
+        std::process::exit(3);
+    });
+    let (ok, total) = tagger.accuracy(&corpus);
+    println!("accuracy {:.2}% ({ok}/{total} tokens)", pct(ok, total));
+}
+
+/// Segments stdin line by line (dictionary `newmm`, or the learned model in
+/// `THAI_NLP_SEG_MODEL`) and writes the words joined by `sep`.
+fn cmd_segment(sep: &str) {
+    use std::io::{BufRead, Write};
+    let tokenizer = Tokenizer::new();
+    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
+        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot load segmenter model {}: {e}",
+                path.to_string_lossy()
+            );
+            std::process::exit(3);
+        })
+    });
+    let stdin = io::stdin();
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    for line in stdin.lock().lines() {
+        let line = line.unwrap_or_else(|e| {
+            eprintln!("error: reading stdin: {e}");
+            std::process::exit(3);
+        });
+        let norm = normalize(&line);
+        let words = match &segmenter {
+            Some(seg) => seg.segment_normalized(&norm, false),
+            None => tokenizer.tokenize_normalized(&norm, false),
+        };
+        if writeln!(out, "{}", words.join(sep)).is_err() {
+            std::process::exit(3);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
@@ -529,6 +722,13 @@ fn main() {
         Some("tokenize") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_tokenize(&opts);
+        }
+        Some("segment") => {
+            let sep = match (args.get(2).map(String::as_str), args.get(3)) {
+                (Some("--sep"), Some(s)) => s.as_str(),
+                _ => " ",
+            };
+            cmd_segment(sep);
         }
         Some("sent") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
@@ -542,6 +742,60 @@ fn main() {
                 println!("{} -> {}", word, lk82(word));
             }
         }
+        Some("spell") => {
+            let opts = parse_options(args.get(2..).unwrap_or(&[]));
+            let text = resolve_input(&opts).unwrap_or_else(|e| {
+                eprintln!("error: {e}");
+                process::exit(1);
+            });
+            if text.is_empty() {
+                print_usage();
+            } else {
+                cmd_spell(&text);
+            }
+        }
+        Some("num") => cmd_num(&args.get(2..).map(|a| a.join(" ")).unwrap_or_default()),
+        Some("baht") => {
+            let amount = args.get(2..).map(|a| a.join("")).unwrap_or_default();
+            match bahttext(&amount) {
+                Some(t) => println!("{t}"),
+                None => {
+                    eprintln!("error: not a non-negative amount: {amount}");
+                    std::process::exit(3);
+                }
+            }
+        }
+        Some("date") => {
+            let text = args.get(2..).map(|a| a.join(" ")).unwrap_or_default();
+            match parse_thai_date(&text).and_then(|(y, m, d)| {
+                format_thai_date(y, m, d).map(|f| format!("{f} ({y:04}-{m:02}-{d:02})"))
+            }) {
+                Some(out) => println!("{out}"),
+                None => {
+                    eprintln!("error: no valid Thai date in: {text}");
+                    std::process::exit(3);
+                }
+            }
+        }
+        Some("pos-train") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
+                cmd_pos_train(train, out, epochs);
+            }
+            _ => print_usage(),
+        },
+        Some("seg-train") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
+                let buckets = args.get(5).and_then(|b| b.parse().ok()).unwrap_or(20);
+                cmd_seg_train(train, out, epochs, buckets);
+            }
+            _ => print_usage(),
+        },
+        Some("pos-eval") => match (args.get(2), args.get(3)) {
+            (Some(model), Some(test)) => cmd_pos_eval(model, test),
+            _ => print_usage(),
+        },
         Some("dialect") => {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_dialect(&opts);

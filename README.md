@@ -48,13 +48,73 @@ thai-nlp eval
 thai-nlp bench
 ```
 
+### More commands
+
+```bash
+thai-nlp spell "ผมชอบโทรศัพมาก"        # โทรศัพ @15 -> โทรศัพท์, ...
+thai-nlp num 2011021                   # สองล้านหนึ่งหมื่นหนึ่งพันยี่สิบเอ็ด
+thai-nlp baht 1,250.50                 # หนึ่งพันสองร้อยห้าสิบบาทห้าสิบสตางค์
+thai-nlp date "วันที่ 8 ธ.ค. 2569"       # วันอังคารที่ 8 ธันวาคม พ.ศ. 2569 (2026-12-08)
+
+# Segment a file line by line (e.g. for thai-embed-rs: thai-embed train seg.txt m.temb --unit word)
+thai-nlp segment < raw.txt > seg.txt
+
+# Train / evaluate models on CoNLL-U and use them
+thai-nlp seg-train train.conllu seg.model 10
+thai-nlp pos-train train.conllu pos.model 10
+thai-nlp pos-eval pos.model test.conllu
+THAI_NLP_SEG_MODEL=seg.model THAI_NLP_POS_MODEL=pos.model thai-nlp tokenize "..."
+```
+
+A learned segmenter trained only on UD Thai-PUD (CC BY-SA, commercial use allowed) is on
+Hugging Face: [JonusNattapong/thai-nlp-segmenter-pud](https://huggingface.co/JonusNattapong/thai-nlp-segmenter-pud).
+
 ## Workspace Architecture
 
-- **`thai-nlp-dict`**: Flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary search), embedded starter Thai lexicon (`1,952` words), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and `Trie::from_file`.
-- **`thai-nlp-core`**: Zero-panic, UTF-8 safe NLP modules (`normalizer`, `tcc`, `tokenizer`, `dialect`, `stopwords`, `sent_tokenize`, `soundex`, `pos_tagger` with zero-alloc FNV-1a feature hashing & binary save/load, and `eval`).
-- **`thai-nlp-cli`**: Standalone `thai-nlp` binary (~510 KB) with `--json`, `--file`, `--dict`, `--dialect`, and `stdin` support.
+- **`thai-nlp-dict`**: Compact flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary child search) with an embedded full Central Thai dictionary (`62,122` words: PyThaiNLP `words_th.txt`, CC0-1.0, merged with our starter list; the `full-dict` feature, on by default — turn it off for the `1,952`-word starter list), `Trie::fuzzy_search` (Levenshtein, pruned trie walk), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and external dictionary loading (`Trie::from_file`).
+- **`thai-nlp-core`**: Core NLP modules with zero panics (`.unwrap()`/`.expect()`-free library code) and UTF-8 safety:
+  - `normalizer`: Zero-copy (`Cow<'a, str>`) Thai Unicode normalizer (`เ+เ -> แ`, `นิคหิต+า -> ำ`, canonical vowel/tone reordering, zero-width stripping).
+  - `tcc`: Zero-copy Thai Character Cluster (TCC) state machine (`TccIter`).
+  - `tokenizer`: `newmm` word segmenter (DAG + BFS under TCC constraints) with OOV fallback (an unknown word is not split at a dictionary word inside it, e.g. `ฟรุ้งฟริ้ง`), `Tokenizer::with_dialects(...)`, and zero-regex FSM for URLs, numbers, English, and emoji.
+  - `dialect`: Regional Thai dialect detector (`DetectedDialect`: Central / Isan / Northern / Southern) and $O(\log m)$ binary-search dialect-to-Central-Thai normalizer.
+  - `stopwords`: `include_str!` + sorted-slice $O(\log m)$ binary search stopwords filter.
+  - `sent_tokenize`: Zero-copy rule-based Thai sentence segmentation protecting abbreviations (`พ.ศ.`, `ดร.`), decimals, and URLs.
+  - `soundex`: Thai Soundex **LK82** phonetic encoder.
+  - `pos_tagger`: Pure Rust **Averaged Perceptron** POS tagger using zero-allocation FNV-1a 64-bit feature hashing and compact binary model serialization (`save_to_file` / `load_from_file`), CoNLL-U training (`parse_conllu`, UD UPOS mapped to the 12-tag set) and accuracy scoring. The built-in model is a small demo; train a real one with `pos-train` (on UD Thai-PUD, 800/200 sentence split: **90.7%** held-out token accuracy). No trained model is shipped because the public Thai corpora are share-alike or non-commercial.
+  - `segmenter`: learned word segmenter (character-level Averaged Perceptron over TCC boundaries, dictionary + `newmm` features, hard rules for non-Thai spans), sparse binary model, CoNLL-U gold reader (`parse_conllu_words`).
+  - `spell`: `SpellChecker` — unknown-word detection in running text with ranked suggestions (`โทรศัพ` → `โทรศัพท์`), joining split misspellings with their neighbours.
+  - `numbers`: Thai ↔ Arabic digits, `num_to_thaiword` / `thaiword_to_num` (`ยี่สิบเอ็ด`, `หนึ่งล้านเอ็ด`), `bahttext` (cheque-style amounts from text, no float rounding).
+  - `thaidate`: พ.ศ. ↔ ค.ศ., Thai month/weekday names, `format_thai_date`, `parse_thai_date` (`วันที่ 8 ธ.ค. 2569`, Thai digits, 2-digit years).
+  - `eval`: Span-level Precision, Recall, and F1-Score evaluator.
+- **`thai-nlp-cli`**: Zero-dependency CLI tool with `stdin` pipe support (`-`) for tokenization, sentence splitting, Soundex, regional dialect analysis, F1 evaluation, and `std::time::Instant` benchmarks.
 
-## Head-to-Head Benchmark Summary
+
+## Accuracy and speed vs other engines (reproducible)
+
+UD Thai-PUD (1,000 sentences, 22k words), same machine; full table and steps in `bench/README.md`:
+
+| engine | word F1 | boundary F1 | throughput | load | peak RSS |
+|---|---:|---:|---:|---:|---:|
+| **thai-nlp** | 0.678 | 0.872 | **21.5 MB/s** | **17 ms** | **19 MB** |
+| nlpo3 | 0.679 | 0.874 | 9.7 MB/s | 88 ms | 84 MB |
+| PyThaiNLP newmm | 0.679 | 0.874 | 2.35 MB/s | 347 ms | 90 MB |
+| PyThaiNLP AttaCut (neural) | **0.850** | **0.946** | 0.13 MB/s | 1,170 ms | |
+
+thai-nlp matches newmm's accuracy at ~9x its speed; a neural segmenter is far more accurate on this corpus.
+
+**Learned segmenter** (`Segmenter`, `thai-nlp-cli seg-train`): a character-level Averaged Perceptron with dictionary and `newmm` features, trained in under a minute. Held-out results (`bench/README.md`):
+
+| test | thai-nlp-learned | AttaCut | DeepCut | newmm |
+|---|---:|---:|---:|---:|
+| BEST-2010 held-out files, word F1 | 0.969 | 0.961 | **0.976**¹ | 0.686 |
+| UD Thai-PUD, trained on BEST (cross-corpus), word F1 | **0.860** | 0.850 | 0.849 | 0.679 |
+| speed (chars/s) | **~1.9M** | ~65k | ~1k | ~0.9M |
+
+¹ DeepCut on a 1-in-10 sample of the held-out lines (it runs at ~1.3k chars/s); on that sample thai-nlp-learned scores 0.969 and AttaCut 0.960.
+
+So it beats AttaCut on both corpora and runs about 29x faster than it. DeepCut is still more accurate on BEST, its own training corpus, but it is about 1,360x slower and loses on text from outside BEST (PUD). BEST is CC BY-NC-SA and PUD is CC BY-SA, so no model ships with the repo: run `seg-train`, then set `THAI_NLP_SEG_MODEL=<file>` to make `tokenize` use it.
+
+## Earlier benchmark (corpus not in the repo)
 
 Measured on the same CPU and same `6,904`-byte (`2,424`-char) Thai corpus using the same `62,106`-word dictionary (`words_th.txt`):
 
@@ -67,4 +127,4 @@ Measured on the same CPU and same `6,904`-byte (`2,424`-char) Thai corpus using 
 
 ## License
 
-MIT
+MIT. `thai-nlp-dict/data/words_th_full.txt` includes PyThaiNLP's word list (CC0-1.0); see `thai-nlp-dict/data/LICENSE-words_th.md`.
