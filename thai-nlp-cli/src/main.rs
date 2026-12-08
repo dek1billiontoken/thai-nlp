@@ -55,6 +55,10 @@ fn print_usage() {
         "  sent-train-nn <docs.tsv> <out.model> [--epochs 5] [--dim 64] [--layers 7] [--lr 0.002]"
     );
     println!("                [--pos-weight 1] [--threshold 0] [--max-len 1024] [--chars-only]");
+    println!("                [--partial paras.tsv]  (documents as tab-separated paragraphs whose");
+    println!(
+        "                                     sentence ends are known only at paragraph ends)"
+    );
     println!("                                     Train the neural sentence model (character CNN; reads");
     println!(
         "                                     dictionary word boundaries unless --chars-only)"
@@ -788,13 +792,17 @@ fn cmd_sent_train_nn(
     train: &str,
     out: &str,
     shape: CnnConfig,
+    partial: Option<&str>,
     dict_features: bool,
     tc: TrainConfig,
     threshold: f32,
 ) {
     let docs = parse_sentence_docs(&read_file_or_exit(train));
+    let partial = partial
+        .map(|p| parse_sentence_docs(&read_file_or_exit(p)))
+        .unwrap_or_default();
     let start = Instant::now();
-    let mut model = SentenceNet::train(&docs, shape, dict_features, tc, |line| {
+    let mut model = SentenceNet::train(&docs, &partial, shape, dict_features, tc, |line| {
         eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
     });
     model.set_threshold(threshold);
@@ -1138,7 +1146,12 @@ fn main() {
                 }
                 let threshold = flag("--threshold").unwrap_or(0.0) as f32;
                 let dict_features = !args.iter().any(|a| a == "--chars-only");
-                cmd_sent_train_nn(train, out, shape, dict_features, tc, threshold);
+                let partial = args
+                    .iter()
+                    .position(|a| a == "--partial")
+                    .and_then(|i| args.get(i + 1))
+                    .map(String::as_str);
+                cmd_sent_train_nn(train, out, shape, partial, dict_features, tc, threshold);
             }
             _ => print_usage(),
         },

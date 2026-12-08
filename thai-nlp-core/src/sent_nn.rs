@@ -85,13 +85,96 @@ fn sample<S: AsRef<str>>(sents: &[S]) -> (Vec<char>, Vec<u8>) {
     (chars, labels)
 }
 
+/// Punctuation dropped from the speech-like variant of a partial document.
+fn is_punct(c: char) -> bool {
+    c.is_ascii_punctuation()
+        || matches!(
+            c,
+            '\u{2010}'..='\u{2027}' | '\u{0E2F}' | '\u{0E4F}' | '\u{0E5A}' | '\u{0E5B}'
+        )
+        || matches!(c, '«' | '»' | '\u{3000}'..='\u{303F}')
+}
+
+/// Removes the characters `drop` matches; a dropped character's label moves
+/// to the kept character before it (1 over 2 over 0).
+fn drop_chars(chars: &[char], labels: &[u8], drop: impl Fn(char) -> bool) -> (Vec<char>, Vec<u8>) {
+    let rank = |l: u8| match l {
+        1 => 2,
+        2 => 1,
+        _ => 0,
+    };
+    let mut c2 = Vec::with_capacity(chars.len());
+    let mut l2: Vec<u8> = Vec::with_capacity(chars.len());
+    for (&c, &l) in chars.iter().zip(labels) {
+        if drop(c) {
+            if let Some(prev) = l2.last_mut() {
+                if rank(l) > rank(*prev) {
+                    *prev = l;
+                }
+            }
+        } else {
+            c2.push(c);
+            l2.push(l);
+        }
+    }
+    (c2, l2)
+}
+
+/// Characters and labels of a document whose sentence ends are known only
+/// at paragraph ends (Wikipedia paragraphs, for example): 1 on the last
+/// character of every paragraph but the last, 2 (unknown) on a character
+/// followed by whitespace inside a paragraph, 0 elsewhere. `variant` 1 drops
+/// whitespace, 2 also punctuation (speech-recognition style).
+fn sample_partial<S: AsRef<str>>(paras: &[S], variant: usize) -> (Vec<char>, Vec<u8>) {
+    let mut chars = Vec::new();
+    let mut labels = Vec::new();
+    let paras: Vec<&str> = paras
+        .iter()
+        .map(|p| p.as_ref().trim())
+        .filter(|p| !p.is_empty())
+        .collect();
+    for (k, p) in paras.iter().enumerate() {
+        let cs: Vec<char> = p.chars().collect();
+        for (i, &c) in cs.iter().enumerate() {
+            chars.push(c);
+            let l = if c.is_whitespace() {
+                0
+            } else if i + 1 == cs.len() {
+                if k + 1 == paras.len() {
+                    2
+                } else {
+                    1
+                }
+            } else if cs.get(i + 1).is_some_and(|n| n.is_whitespace()) {
+                2
+            } else {
+                0
+            };
+            labels.push(l);
+        }
+        if k + 1 < paras.len() {
+            chars.push(' ');
+            labels.push(0);
+        }
+    }
+    match variant {
+        1 => drop_chars(&chars, &labels, char::is_whitespace),
+        2 => drop_chars(&chars, &labels, |c| c.is_whitespace() || is_punct(c)),
+        _ => (chars, labels),
+    }
+}
+
 impl SentenceNet {
     /// Trains a new network on documents given as their sentences
-    /// (see [`parse_sentence_docs`](crate::parse_sentence_docs)). With
-    /// `dict_features` every character also reads the dictionary evidence
-    /// around it (the shape's `vocab` and `slots` are then set to match).
+    /// (see [`parse_sentence_docs`](crate::parse_sentence_docs)) and on
+    /// `partial` documents given as paragraphs, whose sentence ends are known
+    /// only at paragraph ends (each in turn as written, without whitespace,
+    /// and without whitespace or punctuation). With `dict_features` every
+    /// character also reads the dictionary evidence around it (the shape's
+    /// `vocab` and `slots` are then set to match).
     pub fn train<S: AsRef<str> + Sync>(
         docs: &[Vec<S>],
+        partial: &[Vec<S>],
         shape: CnnConfig,
         dict_features: bool,
         cfg: TrainConfig,
@@ -104,15 +187,29 @@ impl SentenceNet {
             ..shape
         };
         let threads = cfg.threads.max(1);
-        let per = docs.len().div_ceil(threads).max(1);
+        // (document, is partial, index)
+        let all: Vec<(&[S], bool, usize)> = docs
+            .iter()
+            .map(|d| (d.as_slice(), false))
+            .chain(partial.iter().map(|d| (d.as_slice(), true)))
+            .enumerate()
+            .map(|(i, (d, p))| (d, p, i))
+            .collect();
+        let per = all.len().div_ceil(threads).max(1);
         let samples: Vec<(Vec<u32>, Vec<u8>)> = thread::scope(|sc| {
-            let hs: Vec<_> = docs
+            let hs: Vec<_> = all
                 .chunks(per)
                 .map(|part| {
                     let tok = tok.as_ref();
                     sc.spawn(move || {
                         part.iter()
-                            .map(|d| sample(d))
+                            .map(|&(d, p, i)| {
+                                if p {
+                                    sample_partial(d, i % 3)
+                                } else {
+                                    sample(d)
+                                }
+                            })
                             .filter(|s| !s.0.is_empty())
                             .map(|(c, l)| (text_ids(&c.iter().collect::<String>(), tok), l))
                             .collect::<Vec<_>>()
@@ -254,6 +351,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn labels_partial_documents() {
+        let (c, l) = sample_partial(&["ab, c", "d e"], 0);
+        assert_eq!(c.iter().collect::<String>(), "ab, c d e");
+        assert_eq!(l, vec![0, 0, 2, 0, 1, 0, 2, 0, 2]);
+        let (c, l) = sample_partial(&["ab, c", "d e"], 1);
+        assert_eq!(c.iter().collect::<String>(), "ab,cde");
+        assert_eq!(l, vec![0, 0, 2, 1, 2, 2]);
+        let (c, l) = sample_partial(&["ab, c.", "d e"], 2);
+        assert_eq!(c.iter().collect::<String>(), "abcde");
+        assert_eq!(l, vec![0, 2, 1, 2, 2]);
+    }
+
+    #[test]
     fn labels_sentence_ends_and_roundtrips() {
         let (c, l) = sample(&["ab c ", "de"]);
         assert_eq!(c.iter().collect::<String>(), "ab c de");
@@ -272,7 +382,7 @@ mod tests {
                 layers: 1,
                 ..CnnConfig::default()
             };
-            let mut m = SentenceNet::train(&docs, shape, feats, tc, |_| {});
+            let mut m = SentenceNet::train(&docs, &docs, shape, feats, tc, |_| {});
             assert_eq!(m.network().config().slots, if feats { 4 } else { 1 });
             m.set_threshold(-1.5);
             let back = SentenceNet::from_bytes(&m.to_bytes()).expect("roundtrip");
