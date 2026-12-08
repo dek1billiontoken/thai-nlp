@@ -6,6 +6,7 @@ pub mod eval;
 pub mod normalizer;
 pub mod numbers;
 pub mod pos_tagger;
+pub mod segmenter;
 pub mod sent_tokenize;
 pub mod soundex;
 pub mod spell;
@@ -23,6 +24,7 @@ pub use numbers::{
     thaiword_to_num,
 };
 pub use pos_tagger::{parse_conllu, PosTag, PosTagger};
+pub use segmenter::{parse_conllu_words, Segmenter};
 pub use sent_tokenize::sent_tokenize;
 pub use soundex::{is_similar_sound, lk82};
 pub use spell::{Misspelling, SpellChecker};

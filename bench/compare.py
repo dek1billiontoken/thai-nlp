@@ -10,7 +10,10 @@ Metrics (whitespace ignored, computed over non-space characters):
 Speed: segmentation time only (dictionary/model load reported separately),
 over the corpus repeated --repeat times.
 
-usage: compare.py GOLD.conllu [--repeat N] [--engines a,b,...]
+usage: compare.py GOLD.conllu [--repeat N] [--engines a,b,...] [--model SEG.model]
+
+thai-nlp-learned needs --model, trained with  on
+sentences that are NOT in GOLD.
 """
 import argparse
 import os
@@ -73,13 +76,14 @@ def score(gold_sents, pred_sents):
     return prf(tp_b, np_b, ng_b), prf(tp_w, np_w, ng_w), mismatch
 
 
-def run_thai_nlp(texts, repeat):
+def run_thai_nlp(texts, repeat, model=None):
     exe = os.path.join(ROOT, "target", "release", "examples", "segment")
     if not os.path.exists(exe):
         subprocess.run(["cargo", "build", "--release", "-q", "-p", "thai-nlp-core",
                         "--example", "segment"], cwd=ROOT, check=True)
     data = "\n".join(texts * repeat) + "\n"
-    r = subprocess.run([exe], input=data, capture_output=True, text=True, check=True)
+    cmd = [exe] + (["--model", model] if model else [])
+    r = subprocess.run(cmd, input=data, capture_output=True, text=True, check=True)
     stats = dict(kv.split("=") for kv in r.stderr.split())
     preds = [l.split("|") for l in r.stdout.split("\n")[: len(texts)]]
     return preds, float(stats["load_ms"]), float(stats["seg_ms"])
@@ -124,6 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("gold")
     ap.add_argument("--repeat", type=int, default=5)
+    ap.add_argument("--model", help="learned segmenter model for thai-nlp-learned")
     ap.add_argument("--engines", default="thai-nlp," + ",".join(engines()))
     a = ap.parse_args()
     gold = read_conllu(a.gold)
@@ -140,6 +145,10 @@ def main():
         try:
             if name == "thai-nlp":
                 preds, load, seg = run_thai_nlp(texts, a.repeat)
+            elif name == "thai-nlp-learned":
+                if not a.model:
+                    raise RuntimeError("needs --model")
+                preds, load, seg = run_thai_nlp(texts, a.repeat, a.model)
             else:
                 preds, load, seg = run_python(table[name], texts, a.repeat)
         except Exception as e:  # engine not installed

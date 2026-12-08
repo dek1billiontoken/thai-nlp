@@ -8,8 +8,8 @@ use std::time::Instant;
 
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
-    parse_thai_date, sent_tokenize, tcc_iter, thai_digits_to_arabic, thaiword_to_num,
-    DialectAnalyzer, PosTagger, SpellChecker, Stopwords, Tokenizer,
+    parse_conllu_words, parse_thai_date, sent_tokenize, tcc_iter, thai_digits_to_arabic,
+    thaiword_to_num, DialectAnalyzer, PosTagger, Segmenter, SpellChecker, Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
@@ -33,9 +33,11 @@ fn print_usage() {
     println!("  thai-nlp-cli baht <amount>                        Baht amount in words (1250.50)");
     println!("  thai-nlp-cli date <thai date>                     Parse a Thai date (8 ธ.ค. 2569) and print it in full");
     println!("  thai-nlp-cli pos-train <train.conllu> <out.model> [epochs]  Train the POS tagger on CoNLL-U");
+    println!("  thai-nlp-cli seg-train <train.conllu> <out.model> [epochs]  Train the learned word segmenter");
     println!("  thai-nlp-cli pos-eval <model> <test.conllu>       POS tagging accuracy on CoNLL-U");
     println!();
     println!("  THAI_NLP_POS_MODEL=<file> makes `tokenize` use a trained POS model.");
+    println!("  THAI_NLP_SEG_MODEL=<file> makes `tokenize` use a learned segmenter (seg-train).");
     println!("  thai-nlp-cli bench-corpus <dict> <text> [iters]   Benchmark newmm on external dict & text file");
 }
 
@@ -68,7 +70,19 @@ fn cmd_tokenize(text: &str) {
     };
 
     let norm = normalize(text);
-    let tokens = tokenizer.tokenize_normalized(norm.as_ref(), false);
+    let segmenter = env::var_os("THAI_NLP_SEG_MODEL").map(|path| {
+        Segmenter::load_from_file(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot load segmenter model {}: {e}",
+                path.to_string_lossy()
+            );
+            std::process::exit(3);
+        })
+    });
+    let tokens = match &segmenter {
+        Some(seg) => seg.segment_normalized(norm.as_ref(), false),
+        None => tokenizer.tokenize_normalized(norm.as_ref(), false),
+    };
     let content_tokens = stopwords.filter(tokens.iter().copied());
     let tags = tagger.tag(&tokens);
 
@@ -435,6 +449,26 @@ fn pct(ok: usize, total: usize) -> f64 {
     }
 }
 
+fn cmd_seg_train(train: &str, out: &str, epochs: usize) {
+    let corpus = parse_conllu_words(&read_file_or_exit(train)).unwrap_or_else(|e| {
+        eprintln!("error: {train}: {e}");
+        std::process::exit(3);
+    });
+    let start = Instant::now();
+    let mut seg = Segmenter::new();
+    seg.train(&corpus, epochs);
+    if let Err(e) = seg.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} sentences, {epochs} epochs in {:.1}s; {} weights; saved {out}",
+        corpus.len(),
+        start.elapsed().as_secs_f64(),
+        seg.feature_count()
+    );
+}
+
 fn cmd_pos_eval(model: &str, test: &str) {
     let tagger = PosTagger::load_from_file(model).unwrap_or_else(|e| {
         eprintln!("error: cannot load {model}: {e}");
@@ -512,6 +546,13 @@ fn main() {
             (Some(train), Some(out)) => {
                 let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
                 cmd_pos_train(train, out, epochs);
+            }
+            _ => print_usage(),
+        },
+        Some("seg-train") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
+                cmd_seg_train(train, out, epochs);
             }
             _ => print_usage(),
         },

@@ -14,6 +14,7 @@ A **100% Pure Rust (`std` only)** Thai Natural Language Processing engine built 
   - `sent_tokenize`: Zero-copy rule-based Thai sentence segmentation protecting abbreviations (`พ.ศ.`, `ดร.`), decimals, and URLs.
   - `soundex`: Thai Soundex **LK82** phonetic encoder.
   - `pos_tagger`: Pure Rust **Averaged Perceptron** POS tagger using zero-allocation FNV-1a 64-bit feature hashing and compact binary model serialization (`save_to_file` / `load_from_file`), CoNLL-U training (`parse_conllu`, UD UPOS mapped to the 12-tag set) and accuracy scoring. The built-in model is a small demo; train a real one with `pos-train` (on UD Thai-PUD, 800/200 sentence split: **90.7%** held-out token accuracy). No trained model is shipped because the public Thai corpora are share-alike or non-commercial.
+  - `segmenter`: learned word segmenter (character-level Averaged Perceptron over TCC boundaries, dictionary + `newmm` features, hard rules for non-Thai spans), sparse binary model, CoNLL-U gold reader (`parse_conllu_words`).
   - `spell`: `SpellChecker` — unknown-word detection in running text with ranked suggestions (`โทรศัพ` → `โทรศัพท์`), joining split misspellings with their neighbours.
   - `numbers`: Thai ↔ Arabic digits, `num_to_thaiword` / `thaiword_to_num` (`ยี่สิบเอ็ด`, `หนึ่งล้านเอ็ด`), `bahttext` (cheque-style amounts from text, no float rounding).
   - `thaidate`: พ.ศ. ↔ ค.ศ., Thai month/weekday names, `format_thai_date`, `parse_thai_date` (`วันที่ 8 ธ.ค. 2569`, Thai digits, 2-digit years).
@@ -73,6 +74,16 @@ UD Thai-PUD (1,000 sentences, 22k words), same machine; full table and steps in 
 | PyThaiNLP AttaCut (neural) | **0.850** | **0.946** | 0.13 MB/s | 1,170 ms | |
 
 thai-nlp matches newmm's accuracy at ~9x its speed; a neural segmenter is far more accurate on this corpus.
+
+**Learned segmenter** (`Segmenter`, `thai-nlp-cli seg-train`): a character-level Averaged Perceptron with dictionary and `newmm` features. Trained on 800 PUD sentences, tested on the other 200:
+
+| engine | word F1 | boundary F1 | throughput |
+|---|---:|---:|---:|
+| **thai-nlp-learned** | **0.909** (5-fold CV mean 0.923) | **0.967** | 7.4 MB/s |
+| PyThaiNLP AttaCut | 0.841 | 0.942 | 0.16 MB/s |
+| thai-nlp (dictionary) | 0.656 | 0.860 | 18.6 MB/s |
+
+AttaCut was trained on BEST-2010, not PUD, so this compares a model trained on the test corpus's conventions with one that was not; see `bench/README.md`. No model is shipped (PUD is CC BY-SA): `seg-train` trains one in ~0.2 s, and `THAI_NLP_SEG_MODEL=<file>` makes `tokenize` use it.
 
 ## Earlier benchmark (corpus not in the repo)
 
