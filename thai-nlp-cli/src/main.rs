@@ -1,23 +1,38 @@
-//! Zero-dependency CLI for Thai NLP tokenization, evaluation, and `std::time::Instant` benchmarks.
+//! Zero-dependency CLI for Thai NLP tokenization, regional dialect analysis,
+//! evaluation, and `std::time::Instant` benchmarks.
 
 use std::env;
 use std::fs;
+use std::io::{self, Read};
 use std::time::Instant;
 
 use thai_nlp_core::{
-    evaluate_corpus, lk82, normalize, sent_tokenize, tcc_iter, PosTagger, Stopwords, Tokenizer,
+    evaluate_corpus, lk82, normalize, sent_tokenize, tcc_iter, DialectAnalyzer, PosTagger,
+    Stopwords, Tokenizer,
 };
 use thai_nlp_dict::Trie;
 
 fn print_usage() {
     println!("thai-nlp-cli (Pure Rust, Zero-Dependency)");
     println!("Usage:");
-    println!("  thai-nlp-cli tokenize <text>                      Normalize, segment, remove stopwords, and POS-tag");
-    println!("  thai-nlp-cli sent <text>                          Split text into Thai sentences");
+    println!("  thai-nlp-cli tokenize <text | ->                  Normalize, segment, remove stopwords, and POS-tag");
+    println!("  thai-nlp-cli sent <text | ->                      Split text into Thai sentences");
     println!("  thai-nlp-cli soundex <word>                       Compute Thai Soundex LK82 code");
+    println!("  thai-nlp-cli dialect <text | ->                   Detect regional dialect & normalize to Central Thai");
     println!("  thai-nlp-cli eval                                 Run F1-Score segmentation evaluation");
     println!("  thai-nlp-cli bench                                Run built-in std::time::Instant benchmark");
     println!("  thai-nlp-cli bench-corpus <dict> <text> [iters]   Benchmark newmm on external dict & text file");
+}
+
+fn read_text_arg(args: &[String]) -> String {
+    let joined = args.join(" ");
+    if joined.trim() == "-" {
+        let mut buf = String::new();
+        let _ = io::stdin().read_to_string(&mut buf);
+        buf.trim().to_owned()
+    } else {
+        joined
+    }
 }
 
 fn cmd_tokenize(text: &str) {
@@ -40,6 +55,32 @@ fn cmd_tokenize(text: &str) {
         .map(|(w, t)| format!("{w}/{t}"))
         .collect();
     println!("POS Tags   : {}", tagged.join(" "));
+}
+
+fn cmd_dialect(text: &str) {
+    let analyzer = DialectAnalyzer::new();
+    let (report, central) = analyzer.to_central_auto(text);
+    let tokens = analyzer.tokenizer().tokenize(text, false);
+
+    println!(
+        "Detected : {} (Isan={}, Northern={}, Southern={})",
+        report.detected, report.scores.isan, report.scores.northern, report.scores.southern
+    );
+    println!("Tokens   : {}", tokens.join(" | "));
+    let markers: Vec<String> = report
+        .matched_markers
+        .iter()
+        .map(|(w, d)| format!("{w}({})", d.thai_name()))
+        .collect();
+    println!(
+        "Markers  : {}",
+        if markers.is_empty() {
+            String::from("-")
+        } else {
+            markers.join(", ")
+        }
+    );
+    println!("Central  : {central}");
 }
 
 fn cmd_eval() {
@@ -164,11 +205,13 @@ fn cmd_bench() {
     let tokenizer = Tokenizer::new();
     let stopwords = Stopwords::default_thai();
     let tagger = PosTagger::default_thai();
+    let dialect = DialectAnalyzer::new();
 
     let base_paragraph = "เราพัฒนาระบบประมวลผลภาษาไทยแบบ Zero-Dependency ด้วยภาษา Rust ที่ทำงานเร็วและปลอดภัยต่อหน่วยความจำ \
         วันนี้วันหยุดอากาศดีมากครับ การเดินทางในกรุงเทพมหานครสะดวกแล้ว ดูข้อมูลเพิ่มเติมที่ https://rust-lang.org ราคา 1,250.50 บาท 🚀 ";
     let sample = base_paragraph.repeat(4);
     let dirty_sample = format!("เเม่น้ำ\u{200B}ก\u{0E4D}\u{0E48}\u{0E32} {sample}");
+    let dialect_sample = "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ โหม๋เราไปหลาด หรอยจังฮู้ ".repeat(6);
     let normalized_tokens = tokenizer.tokenize_normalized(&sample, false);
 
     let iters = 1_000;
@@ -203,6 +246,11 @@ fn cmd_bench() {
 
     run_bench("newmm(tokenize)", sample.len(), iters, || {
         tokenizer.tokenize_normalized(&sample, false).len()
+    })
+    .print();
+
+    run_bench("dialect.detect", dialect_sample.len(), iters, || {
+        dialect.detect(&dialect_sample).matched_markers.len()
     })
     .print();
 
@@ -281,7 +329,7 @@ fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("tokenize") => {
-            let text = args.get(2..).map(|s| s.join(" ")).unwrap_or_default();
+            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
             if text.is_empty() {
                 print_usage();
             } else {
@@ -289,7 +337,7 @@ fn main() {
             }
         }
         Some("sent") => {
-            let text = args.get(2..).map(|s| s.join(" ")).unwrap_or_default();
+            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
             for (i, s) in sent_tokenize(&text).iter().enumerate() {
                 println!("[{}] {s}", i + 1);
             }
@@ -297,6 +345,14 @@ fn main() {
         Some("soundex") => {
             let word = args.get(2).map(String::as_str).unwrap_or("");
             println!("{} -> {}", word, lk82(word));
+        }
+        Some("dialect") => {
+            let text = args.get(2..).map(read_text_arg).unwrap_or_default();
+            if text.is_empty() {
+                print_usage();
+            } else {
+                cmd_dialect(&text);
+            }
         }
         Some("eval") => cmd_eval(),
         Some("bench") => cmd_bench(),

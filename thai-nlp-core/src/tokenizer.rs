@@ -3,7 +3,7 @@
 
 use std::collections::VecDeque;
 
-use thai_nlp_dict::{default_thai_dict, Trie};
+use thai_nlp_dict::{default_thai_dict, thai_dict_with_dialects, Dialect, Trie};
 
 use crate::normalizer::normalize;
 use crate::tcc::tcc_iter;
@@ -168,6 +168,14 @@ impl Tokenizer {
     pub fn new() -> Self {
         Self {
             dict: default_thai_dict(),
+        }
+    }
+
+    /// Creates a `Tokenizer` loaded with Central Thai plus the selected regional dialects.
+    #[must_use]
+    pub fn with_dialects(dialects: &[Dialect]) -> Self {
+        Self {
+            dict: thai_dict_with_dialects(dialects),
         }
     }
 
