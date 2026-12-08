@@ -10,9 +10,9 @@ use std::time::Instant;
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
     parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
-    tcc_iter, thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
-    DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SentenceSegmenter, SpellChecker,
-    Stopwords, Tokenizer,
+    tcc_iter, thai_digits_to_arabic, thaiword_to_num, ClusterTable, CnnConfig, DetectedDialect,
+    Dialect, DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SentenceNet,
+    SentenceSegmenter, SpellChecker, Stopwords, Tokenizer, TrainConfig,
 };
 use thai_nlp_dict::Trie;
 
@@ -51,6 +51,10 @@ fn print_usage() {
     println!(
         "                                     one document per line, sentences separated by tabs"
     );
+    println!(
+        "  sent-train-nn <docs.tsv> <out.model> [--epochs 5] [--dim 64] [--layers 7] [--lr 0.002]"
+    );
+    println!("                [--pos-weight 1] [--threshold 0]  Train the neural (character CNN) sentence model");
     println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
@@ -261,26 +265,36 @@ fn cmd_sent(opts: &CmdOptions) {
         }
     };
 
-    let model = env::var_os("THAI_NLP_SENT_MODEL").map(|path| {
-        SentenceSegmenter::load_from_file(&path).unwrap_or_else(|e| {
-            eprintln!(
-                "error: cannot load sentence model {}: {e}",
-                path.to_string_lossy()
-            );
-            process::exit(3);
-        })
-    });
-    let model = model.map(|mut m| {
-        if let Some(t) = env::var("THAI_NLP_SENT_THRESHOLD")
-            .ok()
-            .and_then(|t| t.parse().ok())
-        {
-            m.set_threshold(t);
+    let threshold = env::var("THAI_NLP_SENT_THRESHOLD")
+        .ok()
+        .and_then(|t| t.parse().ok());
+    let sentences = match env::var_os("THAI_NLP_SENT_MODEL") {
+        Some(path) => {
+            let bytes = fs::read(&path).unwrap_or_else(|e| {
+                eprintln!(
+                    "error: cannot read sentence model {}: {e}",
+                    path.to_string_lossy()
+                );
+                process::exit(3);
+            });
+            let fail = |e: thai_nlp_core::Error| -> ! {
+                eprintln!("error: bad sentence model {}: {e}", path.to_string_lossy());
+                process::exit(3);
+            };
+            if SentenceNet::is_model(&bytes) {
+                let mut m = SentenceNet::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+                if let Some(t) = threshold {
+                    m.set_threshold(t);
+                }
+                m.split(&text)
+            } else {
+                let mut m = SentenceSegmenter::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+                if let Some(t) = threshold {
+                    m.set_threshold(t);
+                }
+                m.split(&text)
+            }
         }
-        m
-    });
-    let sentences = match &model {
-        Some(m) => m.split(&text),
         None => sent_tokenize(&text),
     };
     if opts.json {
@@ -766,6 +780,25 @@ fn cmd_sent_train(
     );
 }
 
+fn cmd_sent_train_nn(train: &str, out: &str, shape: CnnConfig, tc: TrainConfig, threshold: f32) {
+    let docs = parse_sentence_docs(&read_file_or_exit(train));
+    let start = Instant::now();
+    let mut model = SentenceNet::train(&docs, shape, tc, |line| {
+        eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
+    });
+    model.set_threshold(threshold);
+    if let Err(e) = model.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} documents in {:.1}s; {} parameters; saved {out}",
+        docs.len(),
+        start.elapsed().as_secs_f64(),
+        model.network().param_count()
+    );
+}
+
 fn cmd_pos_eval(model: &str, test: &str) {
     let tagger = PosTagger::load_from_file(model).unwrap_or_else(|e| {
         eprintln!("error: cannot load {model}: {e}");
@@ -1058,6 +1091,39 @@ fn main() {
                     .and_then(|t| t.parse().ok())
                     .unwrap_or(0.0);
                 cmd_sent_train(train, out, epochs, buckets, flag("--clusters"), threshold);
+            }
+            _ => print_usage(),
+        },
+        Some("sent-train-nn") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let flag = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                        .and_then(|v| v.parse::<f64>().ok())
+                };
+                let mut tc = TrainConfig::default();
+                let mut shape = CnnConfig::default();
+                if let Some(v) = flag("--epochs") {
+                    tc.epochs = v as usize;
+                }
+                if let Some(v) = flag("--lr") {
+                    tc.learning_rate = v as f32;
+                }
+                if let Some(v) = flag("--pos-weight") {
+                    tc.pos_weight = v as f32;
+                }
+                if let Some(v) = flag("--threads") {
+                    tc.threads = v as usize;
+                }
+                if let Some(v) = flag("--dim") {
+                    shape.dim = v as usize;
+                }
+                if let Some(v) = flag("--layers") {
+                    shape.layers = v as usize;
+                }
+                let threshold = flag("--threshold").unwrap_or(0.0) as f32;
+                cmd_sent_train_nn(train, out, shape, tc, threshold);
             }
             _ => print_usage(),
         },
