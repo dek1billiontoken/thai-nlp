@@ -1,26 +1,29 @@
 # thai-nlp (Pure Rust, Zero-Dependency)
 
-A **100% Pure Rust (`std` only)** Thai Natural Language Processing engine built with **zero external crates** — designed for minimal binary size (~507 KB release binary), fast compilation, memory safety, high-throughput CPU execution, and **Thai Regional Dialect** support (Isan, Northern, Southern).
+A **100% Pure Rust (`std` only)** Thai Natural Language Processing engine built with **zero external crates** — designed for minimal binary size (~2.1 MB release binary with the full 62k-word dictionary; ~0.5 MB with `--no-default-features` on `thai-nlp-dict`), fast compilation, memory safety, high-throughput CPU execution, and **Thai Regional Dialect** support (Isan, Northern, Southern).
 
 ## Workspace Architecture
 
-- **`thai-nlp-dict`**: Compact flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary child search) with embedded starter Central Thai dictionary (`1,952` words), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and external dictionary loading (`Trie::from_file`).
+- **`thai-nlp-dict`**: Compact flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary child search) with an embedded full Central Thai dictionary (`62,122` words: PyThaiNLP `words_th.txt`, CC0-1.0, merged with our starter list; the `full-dict` feature, on by default — turn it off for the `1,952`-word starter list), `Trie::fuzzy_search` (Levenshtein, pruned trie walk), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and external dictionary loading (`Trie::from_file`).
 - **`thai-nlp-core`**: Core NLP modules with zero panics (`.unwrap()`/`.expect()`-free library code) and UTF-8 safety:
   - `normalizer`: Zero-copy (`Cow<'a, str>`) Thai Unicode normalizer (`เ+เ -> แ`, `นิคหิต+า -> ำ`, canonical vowel/tone reordering, zero-width stripping).
   - `tcc`: Zero-copy Thai Character Cluster (TCC) state machine (`TccIter`).
-  - `tokenizer`: `newmm` word segmenter (DAG + BFS under TCC constraints) with OOV fallback, `Tokenizer::with_dialects(...)`, and zero-regex FSM for URLs, numbers, English, and emoji.
+  - `tokenizer`: `newmm` word segmenter (DAG + BFS under TCC constraints) with OOV fallback (an unknown word is not split at a dictionary word inside it, e.g. `ฟรุ้งฟริ้ง`), `Tokenizer::with_dialects(...)`, and zero-regex FSM for URLs, numbers, English, and emoji.
   - `dialect`: Regional Thai dialect detector (`DetectedDialect`: Central / Isan / Northern / Southern) and $O(\log m)$ binary-search dialect-to-Central-Thai normalizer.
   - `stopwords`: `include_str!` + sorted-slice $O(\log m)$ binary search stopwords filter.
   - `sent_tokenize`: Zero-copy rule-based Thai sentence segmentation protecting abbreviations (`พ.ศ.`, `ดร.`), decimals, and URLs.
   - `soundex`: Thai Soundex **LK82** phonetic encoder.
-  - `pos_tagger`: Pure Rust **Averaged Perceptron** POS tagger using zero-allocation FNV-1a 64-bit feature hashing and compact binary model serialization (`save_to_file` / `load_from_file`).
+  - `pos_tagger`: Pure Rust **Averaged Perceptron** POS tagger using zero-allocation FNV-1a 64-bit feature hashing and compact binary model serialization (`save_to_file` / `load_from_file`), CoNLL-U training (`parse_conllu`, UD UPOS mapped to the 12-tag set) and accuracy scoring. The built-in model is a small demo; train a real one with `pos-train` (on UD Thai-PUD, 800/200 sentence split: **90.7%** held-out token accuracy). No trained model is shipped because the public Thai corpora are share-alike or non-commercial.
+  - `spell`: `SpellChecker` — unknown-word detection in running text with ranked suggestions (`โทรศัพ` → `โทรศัพท์`), joining split misspellings with their neighbours.
+  - `numbers`: Thai ↔ Arabic digits, `num_to_thaiword` / `thaiword_to_num` (`ยี่สิบเอ็ด`, `หนึ่งล้านเอ็ด`), `bahttext` (cheque-style amounts from text, no float rounding).
+  - `thaidate`: พ.ศ. ↔ ค.ศ., Thai month/weekday names, `format_thai_date`, `parse_thai_date` (`วันที่ 8 ธ.ค. 2569`, Thai digits, 2-digit years).
   - `eval`: Span-level Precision, Recall, and F1-Score evaluator.
 - **`thai-nlp-cli`**: Zero-dependency CLI tool with `stdin` pipe support (`-`) for tokenization, sentence splitting, Soundex, regional dialect analysis, F1 evaluation, and `std::time::Instant` benchmarks.
 
 ## Quick Start
 
 ```bash
-# Run all unit tests (44 tests)
+# Run all unit tests
 cargo test --workspace
 
 # Build optimized release binary (~507 KB)
@@ -40,6 +43,18 @@ echo "สวัสดีครับ วันนี้อากาศดีม�
 ./target/release/thai-nlp-cli dialect "ข่อยบ่ฮู้ว่าเจ้าเฮ็ดหยัง แซ่บหลายเด้อ"
 ./target/release/thai-nlp-cli dialect "เปิ้นไปแอ่วกาด กิ๋นข้าวลำแต้ๆ เน้อ"
 ./target/release/thai-nlp-cli dialect "โหม๋เราไปหลาด หรอยจังฮู้ อย่าขี้หกต๊ะ"
+
+# Spelling, numbers, baht, dates
+./target/release/thai-nlp-cli spell "ผมชอบโทรศัพมาก"       # โทรศัพ @15 -> โทรศัพท์, ...
+./target/release/thai-nlp-cli num 2011021                  # สองล้านหนึ่งหมื่นหนึ่งพันยี่สิบเอ็ด
+./target/release/thai-nlp-cli num ยี่สิบเอ็ดล้าน              # 21000000
+./target/release/thai-nlp-cli baht 1,250.50                # หนึ่งพันสองร้อยห้าสิบบาทห้าสิบสตางค์
+./target/release/thai-nlp-cli date "วันที่ 8 ธ.ค. 2569"      # วันอังคารที่ 8 ธันวาคม พ.ศ. 2569 (2026-12-08)
+
+# Train / evaluate a POS model on CoNLL-U and use it
+./target/release/thai-nlp-cli pos-train train.conllu thai.model 10
+./target/release/thai-nlp-cli pos-eval thai.model test.conllu
+THAI_NLP_POS_MODEL=thai.model ./target/release/thai-nlp-cli tokenize "..."
 
 # F1 evaluation & custom benchmark
 ./target/release/thai-nlp-cli eval
@@ -69,4 +84,4 @@ Input: `โหม๋เราไปหลาด หรอยจังฮู้ �
 
 ## License
 
-MIT
+MIT. `thai-nlp-dict/data/words_th_full.txt` includes PyThaiNLP's word list (CC0-1.0); see `thai-nlp-dict/data/LICENSE-words_th.md`.

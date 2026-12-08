@@ -85,6 +85,27 @@ impl PosTag {
         }
     }
 
+    /// Maps a Universal Dependencies UPOS tag to this tag set
+    /// (`AUX`→VERB, `CCONJ`/`SCONJ`→CONJ, `SYM`/`X`→PUNCT, `INTJ`→PART).
+    #[must_use]
+    pub fn from_upos(upos: &str) -> Option<Self> {
+        Some(match upos {
+            "NOUN" => Self::Noun,
+            "VERB" | "AUX" => Self::Verb,
+            "ADJ" => Self::Adj,
+            "ADV" => Self::Adv,
+            "PRON" => Self::Pron,
+            "ADP" => Self::Adp,
+            "CCONJ" | "SCONJ" | "CONJ" => Self::Conj,
+            "DET" => Self::Det,
+            "NUM" => Self::Num,
+            "PART" | "INTJ" => Self::Part,
+            "PROPN" => Self::Propn,
+            "PUNCT" | "SYM" | "X" => Self::Punct,
+            _ => return None,
+        })
+    }
+
     #[inline]
     const fn index(self) -> usize {
         self as usize
@@ -475,16 +496,22 @@ impl PosTagger {
     /// Deserializes a `PosTagger` from the compact binary format produced by [`Self::to_bytes`].
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
         if bytes.len() < 14 {
-            return Err(Error::InvalidInput(String::from("truncated POS model header")));
+            return Err(Error::InvalidInput(String::from(
+                "truncated POS model header",
+            )));
         }
         if bytes.get(0..4) != Some(MODEL_MAGIC.as_slice()) {
             return Err(Error::InvalidInput(String::from("invalid POS model magic")));
         }
         if bytes.get(4) != Some(&MODEL_VERSION) {
-            return Err(Error::InvalidInput(String::from("unsupported POS model version")));
+            return Err(Error::InvalidInput(String::from(
+                "unsupported POS model version",
+            )));
         }
         if bytes.get(5) != Some(&(TAG_COUNT as u8)) {
-            return Err(Error::InvalidInput(String::from("incompatible POS tag count")));
+            return Err(Error::InvalidInput(String::from(
+                "incompatible POS tag count",
+            )));
         }
 
         let buckets = read_u32_le(bytes, 6)? as usize;
@@ -496,7 +523,9 @@ impl PosTagger {
             .checked_add(non_zero.saturating_mul(4 + TAG_COUNT * 4))
             .ok_or_else(|| Error::InvalidInput(String::from("model size overflow")))?;
         if bytes.len() != expected_len {
-            return Err(Error::InvalidInput(String::from("corrupted POS model payload")));
+            return Err(Error::InvalidInput(String::from(
+                "corrupted POS model payload",
+            )));
         }
 
         let mut weights = vec![[0.0f32; TAG_COUNT]; buckets];
@@ -532,6 +561,79 @@ impl PosTagger {
     }
 }
 
+/// Parses CoNLL-U text (FORM in column 2, UPOS in column 4) into tagged
+/// sentences. Comment lines, multi-word token ranges (`1-2`) and empty nodes
+/// (`1.1`) are skipped; a token with an unknown UPOS is an error.
+///
+/// # Errors
+/// [`Error::InvalidInput`] naming the line of a malformed row or unknown tag.
+pub fn parse_conllu(text: &str) -> Result<Vec<Vec<(String, PosTag)>>> {
+    let mut sentences = Vec::new();
+    let mut current = Vec::new();
+    for (lineno, line) in text.lines().enumerate() {
+        let line = line.trim_end_matches('\r');
+        if line.trim().is_empty() {
+            if !current.is_empty() {
+                sentences.push(std::mem::take(&mut current));
+            }
+            continue;
+        }
+        if line.starts_with('#') {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        let (Some(id), Some(form), Some(upos)) = (cols.first(), cols.get(1), cols.get(3)) else {
+            return Err(Error::InvalidInput(format!(
+                "CoNLL-U line {}: expected at least 4 tab-separated columns",
+                lineno + 1
+            )));
+        };
+        if id.contains('-') || id.contains('.') {
+            continue;
+        }
+        let tag = PosTag::from_upos(upos).ok_or_else(|| {
+            Error::InvalidInput(format!(
+                "CoNLL-U line {}: unknown UPOS {upos:?}",
+                lineno + 1
+            ))
+        })?;
+        current.push(((*form).to_string(), tag));
+    }
+    if !current.is_empty() {
+        sentences.push(current);
+    }
+    Ok(sentences)
+}
+
+impl PosTagger {
+    /// Trains on owned sentences such as [`parse_conllu`] returns.
+    pub fn train_owned(&mut self, corpus: &[Vec<(String, PosTag)>], epochs: usize) {
+        let borrowed: Vec<Vec<(&str, PosTag)>> = corpus
+            .iter()
+            .map(|s| s.iter().map(|(w, t)| (w.as_str(), *t)).collect())
+            .collect();
+        self.train(&borrowed, epochs);
+    }
+
+    /// Token-level tagging accuracy on gold sentences: `(correct, total)`.
+    #[must_use]
+    pub fn accuracy(&self, gold: &[Vec<(String, PosTag)>]) -> (usize, usize) {
+        let mut correct = 0usize;
+        let mut total = 0usize;
+        for sent in gold {
+            let words: Vec<&str> = sent.iter().map(|(w, _)| w.as_str()).collect();
+            let predicted = self.tag(&words);
+            for ((_, want), got) in sent.iter().zip(predicted) {
+                total += 1;
+                if *want == got {
+                    correct += 1;
+                }
+            }
+        }
+        (correct, total)
+    }
+}
+
 fn read_u32_le(bytes: &[u8], offset: usize) -> Result<u32> {
     let slice = bytes
         .get(offset..offset + 4)
@@ -550,52 +652,127 @@ fn built_in_training_corpus() -> Vec<Vec<(&'static str, PosTag)>> {
     use PosTag::*;
     vec![
         vec![
-            ("ฉัน", Pron), ("กิน", Verb), ("ข้าว", Noun), ("ที่", Adp), ("บ้าน", Noun),
+            ("ฉัน", Pron),
+            ("กิน", Verb),
+            ("ข้าว", Noun),
+            ("ที่", Adp),
+            ("บ้าน", Noun),
         ],
         vec![
-            ("เขา", Pron), ("อ่าน", Verb), ("หนังสือ", Noun), ("และ", Conj), ("เขียน", Verb), ("โปรแกรม", Noun),
+            ("เขา", Pron),
+            ("อ่าน", Verb),
+            ("หนังสือ", Noun),
+            ("และ", Conj),
+            ("เขียน", Verb),
+            ("โปรแกรม", Noun),
         ],
         vec![
-            ("เรา", Pron), ("พัฒนา", Verb), ("ระบบ", Noun), ("ภาษาไทย", Noun), ("ด้วย", Adp), ("Rust", Propn),
+            ("เรา", Pron),
+            ("พัฒนา", Verb),
+            ("ระบบ", Noun),
+            ("ภาษาไทย", Noun),
+            ("ด้วย", Adp),
+            ("Rust", Propn),
         ],
         vec![
-            ("วันนี้", Noun), ("อากาศ", Noun), ("ดี", Adj), ("มาก", Adv), ("ครับ", Part),
+            ("วันนี้", Noun),
+            ("อากาศ", Noun),
+            ("ดี", Adj),
+            ("มาก", Adv),
+            ("ครับ", Part),
         ],
         vec![
-            ("เธอ", Pron), ("ซื้อ", Verb), ("กาแฟ", Noun), ("สอง", Num), ("แก้ว", Noun), ("ค่ะ", Part),
+            ("เธอ", Pron),
+            ("ซื้อ", Verb),
+            ("กาแฟ", Noun),
+            ("สอง", Num),
+            ("แก้ว", Noun),
+            ("ค่ะ", Part),
         ],
         vec![
-            ("นักเรียน", Noun), ("ไป", Verb), ("โรงเรียน", Noun), ("ทุกวัน", Adv),
+            ("นักเรียน", Noun),
+            ("ไป", Verb),
+            ("โรงเรียน", Noun),
+            ("ทุกวัน", Adv),
         ],
         vec![
-            ("โปรแกรม", Noun), ("นี้", Det), ("ทำงาน", Verb), ("เร็ว", Adj), ("มาก", Adv),
+            ("โปรแกรม", Noun),
+            ("นี้", Det),
+            ("ทำงาน", Verb),
+            ("เร็ว", Adj),
+            ("มาก", Adv),
         ],
         vec![
-            ("การเดินทาง", Noun), ("ใน", Adp), ("กรุงเทพมหานคร", Propn), ("สะดวก", Adj), ("แล้ว", Adv),
+            ("การเดินทาง", Noun),
+            ("ใน", Adp),
+            ("กรุงเทพมหานคร", Propn),
+            ("สะดวก", Adj),
+            ("แล้ว", Adv),
         ],
         vec![
-            ("ความเร็ว", Noun), ("ของ", Adp), ("ระบบ", Noun), ("ใหม่", Adj), ("สูง", Adj), ("มาก", Adv),
+            ("ความเร็ว", Noun),
+            ("ของ", Adp),
+            ("ระบบ", Noun),
+            ("ใหม่", Adj),
+            ("สูง", Adj),
+            ("มาก", Adv),
         ],
         vec![
-            ("คุณ", Pron), ("ต้องการ", Verb), ("ทดสอบ", Verb), ("ข้อมูล", Noun), ("ไหม", Part),
+            ("คุณ", Pron),
+            ("ต้องการ", Verb),
+            ("ทดสอบ", Verb),
+            ("ข้อมูล", Noun),
+            ("ไหม", Part),
         ],
         vec![
-            ("แม่", Noun), ("ทำอาหาร", Verb), ("อร่อย", Adj), ("แต่", Conj), ("พ่อ", Noun), ("ชอบ", Verb), ("กิน", Verb), ("ผลไม้", Noun),
+            ("แม่", Noun),
+            ("ทำอาหาร", Verb),
+            ("อร่อย", Adj),
+            ("แต่", Conj),
+            ("พ่อ", Noun),
+            ("ชอบ", Verb),
+            ("กิน", Verb),
+            ("ผลไม้", Noun),
         ],
         vec![
-            ("วิศวกร", Noun), ("ออกแบบ", Verb), ("โครงสร้าง", Noun), ("ข้อมูล", Noun), ("เพื่อ", Adp), ("ความเร็ว", Noun),
+            ("วิศวกร", Noun),
+            ("ออกแบบ", Verb),
+            ("โครงสร้าง", Noun),
+            ("ข้อมูล", Noun),
+            ("เพื่อ", Adp),
+            ("ความเร็ว", Noun),
         ],
         vec![
-            ("ราคา", Noun), ("สินค้า", Noun), ("1,250.50", Num), ("บาท", Noun), ("!", Punct),
+            ("ราคา", Noun),
+            ("สินค้า", Noun),
+            ("1,250.50", Num),
+            ("บาท", Noun),
+            ("!", Punct),
         ],
         vec![
-            ("พวก", Noun), ("เรา", Pron), ("ช่วย", Verb), ("กัน", Adv), ("ตรวจสอบ", Verb), ("งาน", Noun), ("นะ", Part),
+            ("พวก", Noun),
+            ("เรา", Pron),
+            ("ช่วย", Verb),
+            ("กัน", Adv),
+            ("ตรวจสอบ", Verb),
+            ("งาน", Noun),
+            ("นะ", Part),
         ],
         vec![
-            ("หนังสือ", Noun), ("เล่ม", Noun), ("นั้น", Det), ("น่าสนใจ", Adj), ("หรือ", Conj), ("ไม่", Adv),
+            ("หนังสือ", Noun),
+            ("เล่ม", Noun),
+            ("นั้น", Det),
+            ("น่าสนใจ", Adj),
+            ("หรือ", Conj),
+            ("ไม่", Adv),
         ],
         vec![
-            ("ฝน", Noun), ("ตก", Verb), ("หนัก", Adv), ("เพราะ", Conj), ("พายุ", Noun), ("เข้า", Verb),
+            ("ฝน", Noun),
+            ("ตก", Verb),
+            ("หนัก", Adv),
+            ("เพราะ", Conj),
+            ("พายุ", Noun),
+            ("เข้า", Verb),
         ],
     ]
 }
@@ -655,13 +832,36 @@ mod tests {
     fn custom_training_converges_on_new_domain() {
         let mut tagger = PosTagger::new();
         let corpus = vec![
-            vec![("ระบบ", PosTag::Noun), ("รัน", PosTag::Verb), ("เร็ว", PosTag::Adj)],
-            vec![("โค้ด", PosTag::Noun), ("รัน", PosTag::Verb), ("ดี", PosTag::Adj)],
+            vec![
+                ("ระบบ", PosTag::Noun),
+                ("รัน", PosTag::Verb),
+                ("เร็ว", PosTag::Adj),
+            ],
+            vec![
+                ("โค้ด", PosTag::Noun),
+                ("รัน", PosTag::Verb),
+                ("ดี", PosTag::Adj),
+            ],
         ];
         tagger.train(&corpus, 5);
         assert_eq!(
             tagger.tag(&["ระบบ", "รัน", "ดี"]),
             vec![PosTag::Noun, PosTag::Verb, PosTag::Adj]
         );
+    }
+
+    #[test]
+    fn conllu_parse_train_and_score() {
+        let conllu = "# sent_id = 1\n1\tฉัน\t_\tPRON\t_\t_\t0\t_\t_\t_\n2\tกิน\t_\tVERB\t_\t_\t0\t_\t_\t_\n3-4\tx\t_\t_\t_\t_\t_\t_\t_\t_\n3\tข้าว\t_\tNOUN\t_\t_\t0\t_\t_\t_\n\n1\tเขา\t_\tPRON\t_\t_\t0\t_\t_\t_\n2\tวิ่ง\t_\tVERB\t_\t_\t0\t_\t_\t_\n";
+        let corpus = parse_conllu(conllu).expect("valid conllu");
+        assert_eq!(corpus.len(), 2);
+        assert_eq!(corpus[0].len(), 3);
+        let mut tagger = PosTagger::new();
+        tagger.train_owned(&corpus, 5);
+        let (ok, total) = tagger.accuracy(&corpus);
+        assert_eq!(total, 5);
+        assert_eq!(ok, 5);
+        assert!(parse_conllu("1\tก\t_\tBOGUS\n").is_err());
+        assert!(parse_conllu("broken line\n").is_err());
     }
 }

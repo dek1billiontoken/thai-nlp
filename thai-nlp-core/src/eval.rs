@@ -25,13 +25,21 @@ impl EvalMetrics {
     #[must_use]
     pub fn from_counts(true_positives: usize, predicted_count: usize, gold_count: usize) -> Self {
         let precision = if predicted_count == 0 {
-            if gold_count == 0 { 1.0 } else { 0.0 }
+            if gold_count == 0 {
+                1.0
+            } else {
+                0.0
+            }
         } else {
             true_positives as f64 / predicted_count as f64
         };
 
         let recall = if gold_count == 0 {
-            if predicted_count == 0 { 1.0 } else { 0.0 }
+            if predicted_count == 0 {
+                1.0
+            } else {
+                0.0
+            }
         } else {
             true_positives as f64 / gold_count as f64
         };

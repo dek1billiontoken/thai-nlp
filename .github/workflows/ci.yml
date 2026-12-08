@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Toolchain
+        run: rustup update stable && rustup default stable && rustup component add rustfmt clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - name: Starter dictionary build (no full-dict)
+        run: cargo test -p thai-nlp-dict --no-default-features
+      - name: CLI smoke test
+        shell: bash
+        run: |
+          cargo build --release -p thai-nlp-cli
+          bin=target/release/thai-nlp-cli
+          $bin tokenize "นายกรัฐมนตรีประกาศนโยบายเศรษฐกิจใหม่" | grep -q "นายกรัฐมนตรี | ประกาศ"
+          test "$($bin baht 100)" = "หนึ่งร้อยบาทถ้วน"
+          test "$($bin num 21)" = "ยี่สิบเอ็ด"
