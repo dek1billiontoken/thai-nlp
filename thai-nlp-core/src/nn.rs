@@ -93,7 +93,7 @@ impl Default for TrainConfig {
 
 /// Character CNN parameters, all in one flat vector:
 /// embeddings (vocab × dim), then per layer weights (KERNEL × dim × dim,
-/// `[k][out][in]`) and bias (dim), then head weights (dim) and bias (1).
+/// `[k][in][out]`) and bias (dim), then head weights (dim) and bias (1).
 #[derive(Debug, Clone)]
 pub struct CharCnn {
     cfg: CnnConfig,
@@ -165,6 +165,147 @@ fn axpy(y: &mut [f32], a: f32, x: &[f32]) {
     for (yi, xi) in y.iter_mut().zip(x) {
         *yi += a * xi;
     }
+}
+
+/// Left operand of [`gemm`]: element (m, p) is `a[off + m * rs + p * cs]`.
+#[derive(Clone, Copy)]
+struct MatA<'a> {
+    a: &'a [f32],
+    off: usize,
+    rs: usize,
+    cs: usize,
+}
+
+/// Rows and columns of one register block.
+const MR: usize = 4;
+const NR: usize = 16;
+
+/// `c[m * ldc + n] += Σ_p A(m, p) · b[p * ldb + n]` for m < `m`, n < `n`, p < `k`.
+/// Register-blocked; on x86-64 with AVX2 and FMA the same code is compiled
+/// for those instructions and chosen at run time.
+fn gemm(
+    c: &mut [f32],
+    ldc: usize,
+    (m, n, k): (usize, usize, usize),
+    a: MatA,
+    b: &[f32],
+    ldb: usize,
+) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") {
+            // SAFETY: the CPU supports the features `gemm_avx2` is compiled for.
+            unsafe { gemm_avx2(c, ldc, (m, n, k), a, b, ldb) };
+            return;
+        }
+    }
+    gemm_body::<false>(c, ldc, (m, n, k), a, b, ldb);
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+fn gemm_avx2(
+    c: &mut [f32],
+    ldc: usize,
+    mnk: (usize, usize, usize),
+    a: MatA,
+    b: &[f32],
+    ldb: usize,
+) {
+    gemm_body::<true>(c, ldc, mnk, a, b, ldb);
+}
+
+#[inline(always)]
+fn madd<const FMA: bool>(x: f32, y: f32, acc: f32) -> f32 {
+    if FMA {
+        x.mul_add(y, acc)
+    } else {
+        x * y + acc
+    }
+}
+
+#[inline(always)]
+fn gemm_body<const FMA: bool>(
+    c: &mut [f32],
+    ldc: usize,
+    (m, n, k): (usize, usize, usize),
+    a: MatA,
+    b: &[f32],
+    ldb: usize,
+) {
+    let at = |r: usize, p: usize| a.a.get(a.off + r * a.rs + p * a.cs).copied().unwrap_or(0.0);
+    let mut i = 0;
+    while i + MR <= m {
+        let mut j = 0;
+        while j + NR <= n {
+            let mut acc = [[0.0f32; NR]; MR];
+            for p in 0..k {
+                let Some(brow) = b.get(p * ldb + j..).and_then(|r| r.first_chunk::<NR>()) else {
+                    continue;
+                };
+                for (r, accr) in acc.iter_mut().enumerate() {
+                    let av = at(i + r, p);
+                    for (q, x) in accr.iter_mut().enumerate() {
+                        *x = madd::<FMA>(av, brow[q], *x);
+                    }
+                }
+            }
+            for (r, accr) in acc.iter().enumerate() {
+                if let Some(row) = c.get_mut((i + r) * ldc + j..(i + r) * ldc + j + NR) {
+                    for (y, x) in row.iter_mut().zip(accr) {
+                        *y += x;
+                    }
+                }
+            }
+            j += NR;
+        }
+        // remaining columns
+        for r in i..i + MR {
+            gemm_scalar(c, ldc, r, j..n, k, a, b, ldb);
+        }
+        i += MR;
+    }
+    for r in i..m {
+        gemm_scalar(c, ldc, r, 0..n, k, a, b, ldb);
+    }
+}
+
+/// One row of [`gemm`] over the columns `cols`, without blocking.
+#[allow(clippy::too_many_arguments)]
+#[inline(always)]
+fn gemm_scalar(
+    c: &mut [f32],
+    ldc: usize,
+    r: usize,
+    cols: std::ops::Range<usize>,
+    k: usize,
+    a: MatA,
+    b: &[f32],
+    ldb: usize,
+) {
+    if cols.is_empty() {
+        return;
+    }
+    for p in 0..k {
+        let av = a.a.get(a.off + r * a.rs + p * a.cs).copied().unwrap_or(0.0);
+        if av == 0.0 {
+            continue;
+        }
+        let (Some(row), Some(brow)) = (
+            c.get_mut(r * ldc + cols.start..r * ldc + cols.end),
+            b.get(p * ldb + cols.start..p * ldb + cols.end),
+        ) else {
+            continue;
+        };
+        axpy(row, av, brow);
+    }
+}
+
+/// `x` (T × d) with `pad` zero rows before and after.
+fn padded(x: &[f32], d: usize, pad: usize) -> Vec<f32> {
+    let mut out = vec![0.0f32; x.len() + 2 * pad * d];
+    out[pad * d..pad * d + x.len()].copy_from_slice(x);
+    out
 }
 
 struct Rng(u64);
@@ -262,21 +403,26 @@ impl CharCnn {
             let b = &self.params[lay.b(l)..lay.b(l) + d];
             let xin = &xs[l];
             let mut z = vec![0.0f32; t_len * d];
-            for t in 0..t_len {
-                let zt = &mut z[t * d..(t + 1) * d];
+            for zt in z.chunks_mut(d) {
                 zt.copy_from_slice(b);
-                for k in 0..KERNEL {
-                    let off = k as isize - 1;
-                    let src = t as isize + off * dil as isize;
-                    if src < 0 || src as usize >= t_len {
-                        continue;
-                    }
-                    let xr = &xin[src as usize * d..(src as usize + 1) * d];
-                    let wk = &w[k * d * d..(k + 1) * d * d];
-                    for (o, zo) in zt.iter_mut().enumerate() {
-                        *zo += dot(&wk[o * d..(o + 1) * d], xr);
-                    }
-                }
+            }
+            // z[t] += Σ_k x[t + (k - 1) · dil] · W_k, W_k stored [in][out]
+            let xp = padded(xin, d, dil);
+            for k in 0..KERNEL {
+                let a = MatA {
+                    a: &xp,
+                    off: k * dil * d,
+                    rs: d,
+                    cs: 1,
+                };
+                gemm(
+                    &mut z,
+                    d,
+                    (t_len, d, d),
+                    a,
+                    &w[k * d * d..(k + 1) * d * d],
+                    d,
+                );
             }
             let mut next = xin.clone();
             for (n, &zv) in next.iter_mut().zip(&z) {
@@ -370,29 +516,47 @@ impl CharCnn {
                 }
             }
             let (wo, bo) = (lay.w(l), lay.b(l));
-            for t in 0..t_len {
-                let dzt = &dz[t * d..(t + 1) * d];
+            for dzt in dz.chunks(d) {
                 axpy(&mut grad[bo..bo + d], 1.0, dzt);
             }
+            let xp = padded(xin, d, dil);
+            let mut dxp = vec![0.0f32; xp.len()];
+            let mut wt = vec![0.0f32; d * d];
             for k in 0..KERNEL {
-                let off = k as isize - 1;
                 let wk_off = wo + k * d * d;
-                for t in 0..t_len {
-                    let src = t as isize + off * dil as isize;
-                    if src < 0 || src as usize >= t_len {
-                        continue;
-                    }
-                    let s = src as usize;
-                    let dzt = &dz[t * d..(t + 1) * d];
-                    let xr = &xin[s * d..(s + 1) * d];
-                    for (o, &g) in dzt.iter().enumerate() {
-                        if g != 0.0 {
-                            axpy(&mut grad[wk_off + o * d..wk_off + (o + 1) * d], g, xr);
-                            let wrow = &self.params[wk_off + o * d..wk_off + (o + 1) * d];
-                            axpy(&mut dx[s * d..(s + 1) * d], g, wrow);
-                        }
+                // dW_k[i][o] += Σ_t xp[t + k·dil][i] · dz[t][o]
+                let a = MatA {
+                    a: &xp,
+                    off: k * dil * d,
+                    rs: 1,
+                    cs: d,
+                };
+                gemm(
+                    &mut grad[wk_off..wk_off + d * d],
+                    d,
+                    (d, d, t_len),
+                    a,
+                    &dz,
+                    d,
+                );
+                // dxp[t + k·dil][i] += Σ_o dz[t][o] · W_k[i][o]
+                let wk = &self.params[wk_off..wk_off + d * d];
+                for i in 0..d {
+                    for o in 0..d {
+                        wt[o * d + i] = wk[i * d + o];
                     }
                 }
+                let a = MatA {
+                    a: &dz,
+                    off: 0,
+                    rs: d,
+                    cs: 1,
+                };
+                let off = k * dil * d;
+                gemm(&mut dxp[off..off + t_len * d], d, (t_len, d, d), a, &wt, d);
+            }
+            for (g, &v) in dx.iter_mut().zip(&dxp[dil * d..dil * d + t_len * d]) {
+                *g += v;
             }
         }
         for (t, pos) in tr.ids.chunks_exact(self.cfg.slots).enumerate() {
@@ -609,10 +773,42 @@ mod tests {
     use super::*;
 
     #[test]
+    fn gemm_matches_naive() {
+        let mut rng = Rng(7);
+        for (m, n, k) in [(7, 37, 5), (4, 16, 3), (9, 32, 17), (1, 3, 1)] {
+            let a: Vec<f32> = (0..(m + 2) * (k + 2)).map(|_| rng.normal()).collect();
+            let b: Vec<f32> = (0..k * n).map(|_| rng.normal()).collect();
+            // A(r, p) both row-major and transposed
+            for (rs, cs) in [(k + 2, 1), (1, m + 2)] {
+                let ma = MatA {
+                    a: &a,
+                    off: 1,
+                    rs,
+                    cs,
+                };
+                let mut c: Vec<f32> = (0..m * n).map(|i| i as f32).collect();
+                let mut want = c.clone();
+                gemm(&mut c, n, (m, n, k), ma, &b, n);
+                gemm_body::<false>(&mut want, n, (m, n, k), ma, &b, n);
+                for r in 0..m {
+                    for q in 0..n {
+                        let naive: f32 = (r * n + q) as f32
+                            + (0..k)
+                                .map(|p| a[1 + r * rs + p * cs] * b[p * n + q])
+                                .sum::<f32>();
+                        assert!((c[r * n + q] - naive).abs() < 1e-3, "{m}x{n}x{k}");
+                        assert!((want[r * n + q] - naive).abs() < 1e-3);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn gradient_matches_finite_differences() {
         let cfg = CnnConfig {
             vocab: 384,
-            dim: 4,
+            dim: 16,
             layers: 2,
             slots: 2,
         };
@@ -637,8 +833,8 @@ mod tests {
             lay.b(0) + 1,
             lay.head + 2,
             lay.head + 4,
-            128 * 4 + 1,
-            300 * 4 + 2,
+            128 * 16 + 1,
+            300 * 16 + 2,
         ];
         for &i in &probe {
             let orig = net.params[i];
