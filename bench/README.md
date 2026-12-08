@@ -3,7 +3,7 @@
 `compare.py` scores segmenters against a CoNLL-U gold file and times them.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pythainlp nlpo3 attacut
+python3 -m venv .venv && .venv/bin/pip install pythainlp nlpo3 attacut  # deepcut: separate venv (TensorFlow)
 curl -sSfLO https://raw.githubusercontent.com/UniversalDependencies/UD_Thai-PUD/master/th_pud-ud-test.conllu
 .venv/bin/python bench/compare.py th_pud-ud-test.conllu --repeat 5
 ```
@@ -35,35 +35,50 @@ Notes:
 
 ## Learned segmenter (`Segmenter`, `seg-train`)
 
-Character-level Averaged Perceptron that uses the dictionary and `newmm`
-output as features. A model must be tested on sentences it was not trained on.
+Character-level Averaged Perceptron with dictionary and `newmm` features.
+A model is always tested on text it was not trained on.
+
+### 1. BEST-2010 (NECTEC), train on BEST, test on held-out BEST files
+
+BEST's official test answers are not public, so 1 in 10 of the 506 train files
+(by file, so no article is split) is held out: 133,348 train / 15,630 test lines.
+AttaCut and DeepCut were trained on BEST too, possibly including these files,
+which can only favour them.
 
 ```bash
-# 800/200 split (sentence order), then compare on the 200 held-out sentences
-awk 'BEGIN{RS="";ORS="\n\n"} NR<=800{print > "train.conllu"} NR>800{print > "test.conllu"}' th_pud-ud-test.conllu
-cargo run --release -p thai-nlp-cli -- seg-train train.conllu seg.model 10
-.venv/bin/python bench/compare.py test.conllu --model seg.model \
+curl -sSfLo best.parquet https://huggingface.co/api/datasets/nectec/best2009/parquet/best2009/train/0.parquet
+python3 bench/best_to_conllu.py best.parquet   # writes best-train.conllu, best-test.conllu
+cargo run --release -p thai-nlp-cli -- seg-train best-train.conllu best.model 10 22   # ~45 s
+.venv/bin/python bench/compare.py best-test.conllu --model best.model --repeat 1 \
   --engines thai-nlp,thai-nlp-learned,pythainlp-newmm,nlpo3,pythainlp-attacut
 ```
 
-Held-out 200 sentences (x3 for speed):
-
 | engine | boundary F1 | word P | word R | word F1 | load ms | MB/s | chars/s |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **thai-nlp-learned** | **0.9672** | **0.9075** | **0.9109** | **0.9092** | 24 | 7.44 | 2.5M |
-| pythainlp attacut | 0.9424 | 0.8282 | 0.8546 | 0.8412 | 34,994 | 0.16 | 0.056M |
-| thai-nlp (dictionary) | 0.8595 | 0.6831 | 0.6307 | 0.6559 | 18 | 18.6 | 6.4M |
-| pythainlp newmm | 0.8611 | 0.6792 | 0.6305 | 0.6539 | 1,320 | 2.02 | 0.69M |
-| nlpo3 | 0.8598 | 0.6766 | 0.6271 | 0.6509 | 607 | 5.45 | 1.9M |
+| **thai-nlp-learned** | **0.9863** | **0.9649** | **0.9722** | **0.9686** | 33 | 5.5 | 1.9M |
+| pythainlp attacut | 0.9838 | 0.9583 | 0.9644 | 0.9613 | 1,128 | 0.20 | 0.069M |
+| thai-nlp (dictionary) | 0.8776 | 0.7330 | 0.6509 | 0.6895 | 15 | **26.6** | **9.2M** |
+| nlpo3 | 0.8783 | 0.7348 | 0.6485 | 0.6889 | 94 | 11.5 | 4.0M |
+| pythainlp newmm | 0.8777 | 0.7338 | 0.6448 | 0.6864 | 454 | 2.8 | 0.96M |
+| deepcut | (run pending) | | | | | | |
 
-5-fold cross-validation over all 1,000 sentences: thai-nlp-learned word F1
-0.9216 / 0.9274 / 0.9236 / 0.9175 / 0.9243 (mean **0.923**), boundary F1 0.971–0.973.
-Training takes ~0.2 s; the model is ~170 KB.
+### 2. Cross-corpus: trained on BEST, tested on UD Thai-PUD (all 1,000 sentences)
 
-**Read this before quoting the numbers:** the learned model is trained on PUD
-itself (other sentences, same annotation conventions), while AttaCut was
-trained on BEST-2010, whose conventions differ. On BEST-style text AttaCut
-would likely do better than here, and our model trained on PUD would do worse.
-The fair claim is: trained on a corpus's conventions, this segmenter beats
-AttaCut's accuracy at ~45x its speed. No trained model is shipped (PUD is
-CC BY-SA 3.0); train one on your corpus in under a second.
+The fairest comparison: every learned engine trained on BEST, none saw PUD.
+
+| engine | boundary F1 | word P | word R | word F1 | MB/s | chars/s |
+|---|---:|---:|---:|---:|---:|---:|
+| **thai-nlp-learned** | **0.9485** | **0.8445** | **0.8755** | **0.8597** | **5.4** | **1.8M** |
+| pythainlp attacut | 0.9457 | 0.8367 | 0.8635 | 0.8499 | 0.19 | 0.064M |
+| deepcut | 0.9455 | 0.8350 | 0.8641 | 0.8493 | 0.003 | 0.001M |
+| pythainlp newmm | 0.8742 | 0.7065 | 0.6542 | 0.6793 | 2.4 | 0.83M |
+
+### 3. In-domain PUD: train and test on PUD
+
+5-fold cross-validation over the 1,000 PUD sentences: word F1 0.9388 / 0.9315 /
+0.9393 / 0.9361 / 0.9373 (mean **0.937**), boundary F1 0.973–0.978.
+
+### License
+
+BEST-2010 is CC BY-NC-SA 3.0 and PUD is CC BY-SA 3.0, so no trained model is
+shipped with this MIT repository; `seg-train` makes one in under a minute.

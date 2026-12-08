@@ -7,9 +7,10 @@
 //! boundary) and the dictionary `newmm` segmentation itself, so the model
 //! learns where the dictionary is right and where a corpus disagrees with it.
 //!
-//! Hard rules, never learned: boundaries only on TCC boundaries inside Thai
-//! text; outside Thai (whitespace, Latin, numbers, URLs, emoji) the `newmm`
-//! scanner's boundaries are used as is.
+//! Hard rules, never learned: no boundary inside a Thai character cluster, or
+//! inside a Latin/digit run that `newmm` keeps whole. Everything else —
+//! including punctuation, spaces and numbers, where corpora disagree — is
+//! learned, with `newmm`'s decision as a feature.
 
 use std::fs;
 use std::path::Path;
@@ -69,6 +70,10 @@ struct Ctx {
     /// longest dictionary word (chars) starting at i, ending at i
     dict_start: Vec<u8>,
     dict_end: Vec<u8>,
+    /// the text's bytes
+    bytes: Vec<u8>,
+    /// byte end of the longest dictionary word starting at char i (0 = none)
+    dict_start_end: Vec<usize>,
 }
 
 impl Ctx {
@@ -104,6 +109,7 @@ impl Ctx {
             off += t.len();
         }
 
+        let mut dict_start_end = vec![0usize; n + 1];
         let mut dict_start = vec![0u8; n + 1];
         let mut dict_end = vec![0u8; n + 1];
         for i in 0..n {
@@ -127,7 +133,12 @@ impl Ctx {
                 }
                 let wl8 = u8::try_from(wl.min(255)).unwrap_or(255);
                 if let Some(s) = dict_start.get_mut(i) {
-                    *s = (*s).max(wl8);
+                    if wl8 > *s {
+                        *s = wl8;
+                        if let Some(e) = dict_start_end.get_mut(i) {
+                            *e = start_b + blen;
+                        }
+                    }
                 }
                 if let Some(s) = dict_end.get_mut(e) {
                     *s = (*s).max(wl8);
@@ -141,7 +152,19 @@ impl Ctx {
             newmm,
             dict_start,
             dict_end,
+            bytes: text.as_bytes().to_vec(),
+            dict_start_end,
         }
+    }
+
+    fn text_bytes(&self, a: usize, b: usize) -> &[u8] {
+        self.bytes.get(a..b).unwrap_or(&[])
+    }
+
+    fn longest_word_at(&self, i: usize) -> Option<&[u8]> {
+        let end = *self.dict_start_end.get(i)?;
+        let start = *self.offsets.get(i)?;
+        (end > start).then(|| self.text_bytes(start, end))
     }
 
     fn ch(&self, i: isize) -> char {
@@ -157,15 +180,23 @@ impl Ctx {
         let (Some(&a), Some(&b)) = (self.chars.get(i - 1), self.chars.get(i)) else {
             return Some(true);
         };
-        if is_thai(a) && is_thai(b) {
-            if self.tcc.get(i).copied().unwrap_or(false) {
-                None
-            } else {
-                Some(false)
-            }
-        } else {
-            Some(self.newmm.get(i).copied().unwrap_or(true))
+        // Never split inside a Thai character cluster; everything else
+        // (including non-Thai text, where `newmm` is a feature) is learned.
+        if is_thai(a) && is_thai(b) && !self.tcc.get(i).copied().unwrap_or(false) {
+            return Some(false);
         }
+        // Never split inside a non-Thai alphanumeric run that newmm keeps
+        // whole and that is not adjacent to punctuation (URLs, words, numbers
+        // are decided by the model only at punctuation and spaces).
+        if !is_thai(a)
+            && !is_thai(b)
+            && a.is_alphanumeric()
+            && b.is_alphanumeric()
+            && !self.newmm.get(i).copied().unwrap_or(false)
+        {
+            return Some(false);
+        }
+        None
     }
 }
 
@@ -263,6 +294,24 @@ impl Segmenter {
         push(&[b"since", &[s]]);
         push(&[b"sincec", &[s], cs[3]]);
         push(&[b"sincenm", &[s, nm]]);
+        // Longer character context.
+        push(&[b"f5a", cs[0], cs[1], cs[2], cs[3], cs[4]]);
+        push(&[b"f5b", cs[1], cs[2], cs[3], cs[4], cs[5]]);
+        push(&[b"f5c", cs[2], cs[3], cs[4], cs[5], cs[6]]);
+        push(&[b"cl7", &cl]);
+        // The word built so far (since the last boundary, up to 10 chars),
+        // alone and with the next character: a learned lexicon.
+        let from = i.saturating_sub(since.min(10));
+        if let (Some(&a), Some(&b)) = (ctx.offsets.get(from), ctx.offsets.get(i)) {
+            let pw = ctx.text_bytes(a, b);
+            push(&[b"pw", pw]);
+            push(&[b"pwn", pw, cs[3]]);
+            push(&[b"pwnm", pw, &[nm]]);
+        }
+        // The longest dictionary word starting here, by identity.
+        if let Some(w) = ctx.longest_word_at(i) {
+            push(&[b"dw", w]);
+        }
     }
 
     fn score(&self, feats: &[usize]) -> f32 {
@@ -354,7 +403,8 @@ impl Segmenter {
                     if want != got {
                         updates.push((feats.to_vec(), if want { 1.0 } else { -1.0 }));
                     }
-                    // Teacher forcing: the "since last boundary" feature follows gold.
+                    // Teacher forcing: history features follow gold (tried predicted
+                    // history on BEST: no better).
                     want
                 });
                 for (feats, delta) in updates {

@@ -33,7 +33,7 @@ fn print_usage() {
     println!("  thai-nlp-cli baht <amount>                        Baht amount in words (1250.50)");
     println!("  thai-nlp-cli date <thai date>                     Parse a Thai date (8 ธ.ค. 2569) and print it in full");
     println!("  thai-nlp-cli pos-train <train.conllu> <out.model> [epochs]  Train the POS tagger on CoNLL-U");
-    println!("  thai-nlp-cli seg-train <train.conllu> <out.model> [epochs]  Train the learned word segmenter");
+    println!("  thai-nlp-cli seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter");
     println!("  thai-nlp-cli pos-eval <model> <test.conllu>       POS tagging accuracy on CoNLL-U");
     println!();
     println!("  THAI_NLP_POS_MODEL=<file> makes `tokenize` use a trained POS model.");
@@ -449,13 +449,13 @@ fn pct(ok: usize, total: usize) -> f64 {
     }
 }
 
-fn cmd_seg_train(train: &str, out: &str, epochs: usize) {
+fn cmd_seg_train(train: &str, out: &str, epochs: usize, buckets_log2: u32) {
     let corpus = parse_conllu_words(&read_file_or_exit(train)).unwrap_or_else(|e| {
         eprintln!("error: {train}: {e}");
         std::process::exit(3);
     });
     let start = Instant::now();
-    let mut seg = Segmenter::new();
+    let mut seg = Segmenter::with_tokenizer(Tokenizer::new(), 1usize << buckets_log2.clamp(10, 26));
     seg.train(&corpus, epochs);
     if let Err(e) = seg.save_to_file(out) {
         eprintln!("error: cannot write {out}: {e}");
@@ -552,7 +552,8 @@ fn main() {
         Some("seg-train") => match (args.get(2), args.get(3)) {
             (Some(train), Some(out)) => {
                 let epochs = args.get(4).and_then(|e| e.parse().ok()).unwrap_or(10);
-                cmd_seg_train(train, out, epochs);
+                let buckets = args.get(5).and_then(|b| b.parse().ok()).unwrap_or(20);
+                cmd_seg_train(train, out, epochs, buckets);
             }
             _ => print_usage(),
         },

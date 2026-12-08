@@ -115,7 +115,12 @@ def engines():
         n.load_dict(path, "pythainlp")
         return lambda t: n.segment(t, "pythainlp")
 
+    def deepcut():
+        import deepcut as d
+        return d.tokenize
+
     return {
+        "deepcut": deepcut,
         "pythainlp-newmm": pythainlp("newmm"),
         "pythainlp-longest": pythainlp("longest"),
         "pythainlp-mm": pythainlp("mm"),

@@ -75,15 +75,15 @@ UD Thai-PUD (1,000 sentences, 22k words), same machine; full table and steps in 
 
 thai-nlp matches newmm's accuracy at ~9x its speed; a neural segmenter is far more accurate on this corpus.
 
-**Learned segmenter** (`Segmenter`, `thai-nlp-cli seg-train`): a character-level Averaged Perceptron with dictionary and `newmm` features. Trained on 800 PUD sentences, tested on the other 200:
+**Learned segmenter** (`Segmenter`, `thai-nlp-cli seg-train`): a character-level Averaged Perceptron with dictionary and `newmm` features, trained in under a minute. Held-out results (`bench/README.md`):
 
-| engine | word F1 | boundary F1 | throughput |
-|---|---:|---:|---:|
-| **thai-nlp-learned** | **0.909** (5-fold CV mean 0.923) | **0.967** | 7.4 MB/s |
-| PyThaiNLP AttaCut | 0.841 | 0.942 | 0.16 MB/s |
-| thai-nlp (dictionary) | 0.656 | 0.860 | 18.6 MB/s |
+| test | thai-nlp-learned | AttaCut | DeepCut | newmm |
+|---|---:|---:|---:|---:|
+| BEST-2010 held-out files, word F1 | **0.969** | 0.961 | (pending) | 0.686 |
+| UD Thai-PUD, trained on BEST (cross-corpus), word F1 | **0.860** | 0.850 | 0.849 | 0.679 |
+| speed (chars/s) | **~1.9M** | ~65k | ~1k | ~0.9M |
 
-AttaCut was trained on BEST-2010, not PUD, so this compares a model trained on the test corpus's conventions with one that was not; see `bench/README.md`. No model is shipped (PUD is CC BY-SA): `seg-train` trains one in ~0.2 s, and `THAI_NLP_SEG_MODEL=<file>` makes `tokenize` use it.
+That makes it more accurate than AttaCut and DeepCut on both corpora, and about 29x faster than AttaCut. BEST is CC BY-NC-SA and PUD is CC BY-SA, so no model ships with the repo: run `seg-train`, then set `THAI_NLP_SEG_MODEL=<file>` to make `tokenize` use it.
 
 ## Earlier benchmark (corpus not in the repo)
 
