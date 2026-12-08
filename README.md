@@ -92,16 +92,24 @@ Hugging Face: [JonusNattapong/thai-nlp-segmenter-pud](https://huggingface.co/Jon
 
 ## Romanization (RTGS)
 
-`romanize` / `thai-nlp romanize`: rule-based Royal Institute (RTGS) transcription. Exact match
-after removing spaces (`bench/romanize`, run `python bench/romanize/bench.py` with PyThaiNLP installed):
+`romanize` / `thai-nlp romanize`: rule-based Royal Institute (RTGS) transcription, plus an
+optional exception lexicon (`--lexicon words.tsv`, or `THAI_NLP_ROMAN_LEXICON`; TSV `thai<TAB>roman`)
+for words whose reading the spelling does not show (linking vowels such as ราชบุรี *ratchaburi*,
+irregular words, names). The CLI segments text first, looks each word up in the lexicon, and
+splits a compound into two dictionary words when their readings join to the same result.
 
-| set | thai-nlp | PyThaiNLP `royin` |
-|---|---:|---:|
-| 149 common words | **96.6%** | 82.6% |
-| 77 province names (official RTGS) | **72.7%** | 44.2% |
+Exact match after removing spaces:
 
-Most remaining errors are compounds read with a linking vowel (ราชบุรี *ratchaburi*,
-เพชรบุรี *phetchaburi*), which the spelling does not show.
+| set | thai-nlp rules | thai-nlp + lexicon | PyThaiNLP `royin` |
+|---|---:|---:|---:|
+| 149 common words (`bench/romanize`, self-made) | **96.0%** | | 82.6% |
+| 77 province names (official RTGS, self-made list) | **72.7%** | | 44.2% |
+| 3,000 held-out pairs of [thai-romanization-dataset](https://huggingface.co/datasets/pythainlp/thai-romanization-dataset) (mostly names) | 57.3% | **89.6%** | 36.6% |
+
+The held-out pairs are words the lexicon was not built from (split by CRC32 of the word). The
+lexicon is published separately because its source is CC BY-SA 3.0:
+[JonusNattapong/thai-romanization-lexicon](https://huggingface.co/datasets/JonusNattapong/thai-romanization-lexicon).
+Run the small sets with `python bench/romanize/bench.py` (PyThaiNLP installed).
 
 ## Accuracy and speed vs other engines (reproducible)
 

@@ -29,7 +29,7 @@ pub use numbers::{
     thaiword_to_num,
 };
 pub use pos_tagger::{parse_conllu, PosTag, PosTagger};
-pub use romanize::{romanize, romanize_words};
+pub use romanize::{romanize, romanize_words, Romanizer};
 pub use segmenter::{parse_conllu_words, Segmenter};
 pub use sent_tokenize::sent_tokenize;
 pub use soundex::{is_similar_sound, lk82};

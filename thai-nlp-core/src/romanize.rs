@@ -7,7 +7,9 @@
 //! vowel are read as `Ca` / `CoC` by the length of the bare run. Letters under
 //! the thanthakhat (`์`) are silent. Irregular readings (linking vowels in
 //! compounds such as ราชบุรี) are not in the rules; pass the word in a
-//! dictionary of exceptions where they matter.
+//! dictionary of exceptions where they matter ([`Romanizer::with_lexicon`]).
+
+use std::collections::HashMap;
 
 fn is_cons(c: char) -> bool {
     ('\u{0E01}'..='\u{0E2E}').contains(&c) && c != 'ฤ' && c != 'ฦ'
@@ -123,7 +125,13 @@ impl Word {
             Some(c) if is_vowel_sign(c) => true,
             Some('อ') => !self.at(self.skip_tones(m + 1)).is_some_and(is_vowel_sign),
             Some('ฤ') => true,
-            Some('ว') if self.at(m + 1).is_some_and(is_cons) && !self.ua_is_initial(m) => true,
+            Some('ว')
+                if self.at(m + 1).is_some_and(is_cons)
+                    && !self.ua_is_initial(m)
+                    && !(self.at(m + 1) == Some('ร') && self.at(m + 2) == Some('ร')) =>
+            {
+                true
+            }
             Some(c2) if is_cons(c2) => {
                 let c = self.cs[k];
                 (cluster_second(c, c2) || (c == 'ห' && is_sonorant(c2)) || (c == 'อ' && c2 == 'ย'))
@@ -168,7 +176,12 @@ fn drop_silent(cs: &[char]) -> Vec<char> {
         }
         let removed = out.pop();
         let n = out.len();
-        if removed == Some('ร') && n >= 2 && is_cons(out[n - 1]) && is_cons(out[n - 2]) {
+        if removed.is_some_and(is_cons)
+            && n >= 3
+            && is_cons(out[n - 1])
+            && is_cons(out[n - 2])
+            && !is_cons(out[n - 3])
+        {
             out.pop();
         }
     }
@@ -186,8 +199,17 @@ fn romanize_thai_word(word: &str) -> String {
     while i < n {
         let c = w.cs[i];
         if c == 'ฤ' || c == 'ฦ' {
-            out.push_str(if c == 'ฤ' { "rue" } else { "lue" });
             i += 1;
+            let k = w.skip_tones(i);
+            let closed =
+                w.at(k).is_some_and(|f| is_cons(f) && !w.owns_vowel(k)) && w.bare_run(k) == 1;
+            if c == 'ฤ' && closed {
+                out.push_str("ri");
+                out.push_str(final_sound(w.cs[k]));
+                i = k + 1;
+            } else {
+                out.push_str(if c == 'ฤ' { "rue" } else { "lue" });
+            }
             continue;
         }
         let lead = if is_lead(c) {
@@ -196,7 +218,7 @@ fn romanize_thai_word(word: &str) -> String {
         } else {
             None
         };
-        let Some(first) = w.at(i).filter(|&c| is_cons(c)) else {
+        let Some(mut first) = w.at(i).filter(|&c| is_cons(c)) else {
             if lead.is_some() {
                 out.push_str(match lead {
                     Some('แ') => "ae",
@@ -208,6 +230,28 @@ fn romanize_thai_word(word: &str) -> String {
             i += 1;
             continue;
         };
+        // A leading vowel over two consonants that are not a cluster belongs
+        // to the second; the first is read Ca (เจริญ, เฉลิม, เกษม, เสวก).
+        if lead.is_some() {
+            if let Some(s2) = w.at(i + 1).filter(|&c| is_cons(c)) {
+                let silent_r = s2 == 'ร' && matches!(first, 'จ' | 'ศ' | 'ส');
+                let joined = (cluster_second(first, s2) && !silent_r)
+                    || (first == 'ห' && is_sonorant(s2))
+                    || (first == 'อ' && s2 == 'ย');
+                let v = w.at(w.skip_tones(i + 2));
+                let takes_vowel = matches!(v, Some('ิ' | 'ี' | 'ื' | 'อ' | '็'));
+                let c3 = w.skip_tones(i + 2);
+                let closed = !w.owns_vowel(i + 1)
+                    && w.at(c3)
+                        .is_some_and(|c| is_cons(c) && c != 'ร' && !w.owns_vowel(c3));
+                if !joined && (takes_vowel || closed) {
+                    out.push_str(initial(first));
+                    out.push('a');
+                    i += 1;
+                    first = s2;
+                }
+            }
+        }
         let start = i;
 
         // Initial consonant or cluster.
@@ -322,7 +366,11 @@ fn romanize_thai_word(word: &str) -> String {
                 Some('อ') if !w.at(w.skip_tones(j + 1)).is_some_and(is_vowel_sign) => {
                     ("o", j + 1, true)
                 }
-                Some('ว') if !w.owns_vowel(j) && w.at(j + 1).is_some_and(is_cons) => {
+                Some('ว')
+                    if !w.owns_vowel(j)
+                        && w.at(j + 1).is_some_and(is_cons)
+                        && !(w.at(j + 1) == Some('ร') && w.at(j + 2) == Some('ร')) =>
+                {
                     ("ua", j + 1, true)
                 }
                 Some('ร') if w.at(j + 1) == Some('ร') && !w.owns_vowel(j + 1) => {
@@ -371,7 +419,9 @@ fn romanize_thai_word(word: &str) -> String {
                         || (lead == Some('เ') && vowel == "e");
                     match r {
                         1 => true,
-                        2 if at_end => short && w.at(w.skip_tones(k + 1)) == Some('ร'),
+                        2 if at_end => {
+                            short && w.at(w.skip_tones(k + 1)) == Some('ร') && stop_before_r(f)
+                        }
                         2 => true,
                         3 if at_end => short,
                         _ => r % 3 == 1,
@@ -381,7 +431,11 @@ fn romanize_thai_word(word: &str) -> String {
                     out.push_str(final_sound(f));
                     i = k + 1;
                     // A trailing ร after a final is silent (เพชร, สมุทร, จักร).
-                    if w.at(i) == Some('ร') && !w.owns_vowel(i) && w.bare_run(i) == 1 {
+                    if w.at(i) == Some('ร')
+                        && !w.owns_vowel(i)
+                        && w.bare_run(i) == 1
+                        && stop_before_r(f)
+                    {
                         i += 1;
                     }
                 }
@@ -391,9 +445,58 @@ fn romanize_thai_word(word: &str) -> String {
     out
 }
 
+/// Finals followed by a silent ร (เพชร, สมุทร, จักร, บุตร).
+fn stop_before_r(f: char) -> bool {
+    matches!(f, 'ก' | 'ช' | 'ด' | 'ต' | 'ท' | 'ฏ' | 'ฎ')
+}
+
 /// Whether the syllable at `start` was read with an inherent `o` (CoC).
 fn ini_bare(w: &Word, start: usize) -> bool {
     !w.owns_vowel(start)
+}
+
+/// Romanizer with an optional lexicon of words whose reading the rules get
+/// wrong (compounds with linking vowels, names, loanwords).
+#[derive(Debug, Clone, Default)]
+pub struct Romanizer {
+    lexicon: HashMap<String, String>,
+}
+
+impl Romanizer {
+    /// Rules only.
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Reads `thai<TAB>romanization` lines (`#` starts a comment line).
+    pub fn with_lexicon(text: &str) -> Self {
+        let lexicon = text
+            .lines()
+            .filter(|l| !l.starts_with('#'))
+            .filter_map(|l| l.split_once('\t'))
+            .map(|(t, r)| (t.trim().to_string(), r.trim().to_string()))
+            .filter(|(t, r)| !t.is_empty() && !r.is_empty())
+            .collect();
+        Romanizer { lexicon }
+    }
+
+    /// Number of lexicon entries.
+    pub fn lexicon_len(&self) -> usize {
+        self.lexicon.len()
+    }
+
+    /// Romanizes one word: the lexicon entry if there is one, else the rules.
+    pub fn word(&self, word: &str) -> String {
+        match self.lexicon.get(word) {
+            Some(r) => r.clone(),
+            None => romanize(word),
+        }
+    }
+
+    /// Whether `word` is in the lexicon.
+    pub fn knows(&self, word: &str) -> bool {
+        self.lexicon.contains_key(word)
+    }
 }
 
 /// Romanizes `text` (RTGS). Runs of Thai letters are read as one word each;
@@ -487,6 +590,30 @@ mod tests {
             ("อังกฤษ", "angkrit"),
             ("น้ำ", "nam"),
             ("สกลนคร", "sakonnakhon"),
+        ] {
+            assert_eq!(romanize(th), en, "{th}");
+        }
+    }
+
+    #[test]
+    fn lexicon_overrides_rules() {
+        let r = Romanizer::with_lexicon("# comment\nราชบุรี\tratchaburi\n");
+        assert_eq!(r.lexicon_len(), 1);
+        assert_eq!(r.word("ราชบุรี"), "ratchaburi");
+        assert_eq!(r.word("ถนน"), "thanon");
+    }
+
+    #[test]
+    fn leading_vowel_over_two_consonants_and_silent_letters() {
+        for (th, en) in [
+            ("เจริญ", "charoen"),
+            ("เฉลิม", "chaloem"),
+            ("เกษม", "kasem"),
+            ("ฤทธิ์", "rit"),
+            ("กาญจน์", "kan"),
+            ("พงษ์", "phong"),
+            ("วรรณ", "wan"),
+            ("จตุพร", "chatuphon"),
         ] {
             assert_eq!(romanize(th), en, "{th}");
         }
