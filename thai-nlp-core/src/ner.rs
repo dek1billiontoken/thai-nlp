@@ -254,6 +254,14 @@ pub fn parse_ner_tsv(text: &str) -> Result<Vec<Vec<(String, String)>>> {
     Ok(out)
 }
 
+/// Little-endian `f32`s in `bytes` (length a multiple of 4).
+fn f32s(bytes: &[u8]) -> impl Iterator<Item = f32> + '_ {
+    (0..bytes.len() / 4).map(move |i| {
+        let c = &bytes[i * 4..i * 4 + 4];
+        f32::from_le_bytes([c[0], c[1], c[2], c[3]])
+    })
+}
+
 impl NerTagger {
     fn n(&self) -> usize {
         self.tags.len()
@@ -540,9 +548,7 @@ impl NerTagger {
             tags.push(s.to_string());
         }
         let mut trans = Vec::with_capacity((n + 1) * n);
-        for c in take((n + 1) * n * 4)?.chunks_exact(4) {
-            trans.push(f32::from_le_bytes([c[0], c[1], c[2], c[3]]));
-        }
+        trans.extend(f32s(take((n + 1) * n * 4)?));
         let buckets = 1usize << log2;
         let mut weights = vec![0f32; buckets * n];
         let rows = u32_at(take(4)?) as usize;
@@ -554,8 +560,8 @@ impl NerTagger {
             if b >= buckets {
                 return Err(bad("row index out of range"));
             }
-            for (k, c) in take(n * 4)?.chunks_exact(4).enumerate() {
-                weights[b * n + k] = f32::from_le_bytes([c[0], c[1], c[2], c[3]]);
+            for (k, w) in f32s(take(n * 4)?).enumerate() {
+                weights[b * n + k] = w;
             }
         }
         if take(1).is_ok() {
