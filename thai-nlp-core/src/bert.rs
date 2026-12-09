@@ -549,12 +549,25 @@ impl Bert {
             copy(p, o.ln2_g, &n("output.LayerNorm.weight"), None)?;
             copy(p, o.ln2_b, &n("output.LayerNorm.bias"), None)?;
         }
-        // a fresh, small head
-        let mut rng = Rng(seed | 1);
-        for w in &mut p[lay.head_w..lay.head_w + h * cfg.labels] {
-            *w = rng.normal() * 0.02;
+        // a trained token-classification head when the checkpoint has one
+        // with as many labels, else a fresh, small one
+        let trained = st
+            .tensor("classifier.weight")?
+            .is_some_and(|(_, shape)| shape == [cfg.labels, h]);
+        if trained {
+            copy(p, lay.head_w, "classifier.weight", Some((h, cfg.labels)))?;
+            if st.tensor("classifier.bias")?.is_some() {
+                copy(p, lay.head_b, "classifier.bias", None)?;
+            } else {
+                p[lay.head_b..lay.head_b + cfg.labels].fill(0.0);
+            }
+        } else {
+            let mut rng = Rng(seed | 1);
+            for w in &mut p[lay.head_w..lay.head_w + h * cfg.labels] {
+                *w = rng.normal() * 0.02;
+            }
+            p[lay.head_b..lay.head_b + cfg.labels].fill(0.0);
         }
-        p[lay.head_b..lay.head_b + cfg.labels].fill(0.0);
         Ok(m)
     }
 

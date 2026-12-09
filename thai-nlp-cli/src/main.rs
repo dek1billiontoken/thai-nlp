@@ -69,6 +69,13 @@ fn print_usage() {
     println!(
         "                                     tokenizer.json); --keep: only pieces the corpus uses"
     );
+    println!(
+        "                                     [--sentence [--threshold t] [--window n]]: save a"
+    );
+    println!(
+        "                                     checkpoint fine-tuned for sentence ends (classifier"
+    );
+    println!("                                     head) as a sentence model for `sent`");
     println!("  bert-tokenize <model> < lines      Token ids of each line");
     println!("  bert-hidden <model> <text>         Tokens and first hidden dimensions (JSON, for checking)");
     println!(
@@ -851,23 +858,37 @@ fn bert_keep_ids(dir: &str, corpus: &str) -> Vec<u32> {
         .collect()
 }
 
-fn cmd_bert_import(dir: &str, out: &str, labels: usize, keep_corpus: Option<&str>) {
+fn cmd_bert_import(
+    dir: &str,
+    out: &str,
+    labels: usize,
+    keep_corpus: Option<&str>,
+    sentence: Option<(f32, u32)>,
+) {
     let keep = keep_corpus.map(|c| bert_keep_ids(dir, c));
     let model = Bert::from_hf_dir(dir, labels, keep.as_deref(), 1).unwrap_or_else(|e| {
         eprintln!("error: cannot import {dir}: {e}");
         process::exit(3);
     });
-    fs::write(out, model.to_bytes()).unwrap_or_else(|e| {
+    let c = model.config();
+    let params = model.param_count();
+    let bytes = match sentence {
+        // a checkpoint already fine-tuned for sentence ends
+        Some((threshold, window)) => SentenceBert::from_bert(model, threshold, window)
+            .unwrap_or_else(|e| {
+                eprintln!("error: {e}");
+                process::exit(3);
+            })
+            .to_bytes(),
+        None => model.to_bytes(),
+    };
+    fs::write(out, bytes).unwrap_or_else(|e| {
         eprintln!("error: cannot write {out}: {e}");
         process::exit(3);
     });
-    let c = model.config();
     eprintln!(
-        "imported {dir}: {} layers, hidden {}, vocabulary {}, {} parameters; saved {out}",
-        c.layers,
-        c.hidden,
-        c.vocab,
-        model.param_count()
+        "imported {dir}: {} layers, hidden {}, vocabulary {}, {params} parameters; saved {out}",
+        c.layers, c.hidden, c.vocab
     );
 }
 
@@ -1341,7 +1362,21 @@ fn main() {
                         .and_then(|i| args.get(i + 1))
                 };
                 let labels = opt("--labels").and_then(|v| v.parse().ok()).unwrap_or(1);
-                cmd_bert_import(dir, out, labels, opt("--keep").map(String::as_str));
+                let sentence = args.iter().any(|a| a == "--sentence").then(|| {
+                    (
+                        opt("--threshold")
+                            .and_then(|v| v.parse().ok())
+                            .unwrap_or(0.0),
+                        opt("--window").and_then(|v| v.parse().ok()).unwrap_or(0),
+                    )
+                });
+                cmd_bert_import(
+                    dir,
+                    out,
+                    labels,
+                    opt("--keep").map(String::as_str),
+                    sentence,
+                );
             }
             _ => print_usage(),
         },

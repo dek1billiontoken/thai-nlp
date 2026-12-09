@@ -281,6 +281,25 @@ impl SentenceBert {
         model_bytes(&self.bert, self.threshold, self.window)
     }
 
+    /// Wraps a one-logit transformer already fine-tuned for sentence ends
+    /// (for example imported with a trained `classifier` head).
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when `bert` does not have exactly one head logit.
+    pub fn from_bert(bert: Bert, threshold: f32, window: u32) -> Result<Self> {
+        if bert.config().labels != 1 {
+            return Err(Error::InvalidInput(
+                "sentence transformer: needs one head logit".into(),
+            ));
+        }
+        Ok(Self {
+            bert,
+            threshold,
+            window,
+        })
+    }
+
     /// The fine-tuned transformer (to resume training from a checkpoint).
     #[must_use]
     pub fn into_bert(self) -> Bert {
