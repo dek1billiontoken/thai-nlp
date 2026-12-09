@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [wordseg, mteb]
+        suite: [mteb]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euxo pipefail
           python -m pip install huggingface_hub
-          if [ "$SUITE" = mteb ]; then python -m pip install 'mteb>=2.13,<3'; fi
+          if [ "$SUITE" = mteb ]; then python -m pip install 'mteb==2.28.2'; fi
           cat > /tmp/leaderboard.py <<'PY'
           import os, sys, subprocess, json, hashlib, pathlib
           from huggingface_hub import HfApi, hf_hub_download, snapshot_download
@@ -143,6 +143,20 @@ jobs:
                   def encode(self,inputs,**kwargs):
                       texts=(x for batch in inputs for x in batch["text"])
                       return np.asarray([encode_one(x) for x in texts],dtype=np.float32)
+                  def similarity(self, embeddings1, embeddings2):
+                      import torch
+                      import torch.nn.functional as F
+                      a=F.normalize(torch.as_tensor(embeddings1,dtype=torch.float32).atleast_2d(),dim=-1)
+                      b=F.normalize(torch.as_tensor(embeddings2,dtype=torch.float32).atleast_2d(),dim=-1)
+                      return a @ b.T
+                  def similarity_pairwise(self, embeddings1, embeddings2):
+                      import torch
+                      import torch.nn.functional as F
+                      a=F.normalize(torch.as_tensor(embeddings1,dtype=torch.float32).atleast_2d(),dim=-1)
+                      b=F.normalize(torch.as_tensor(embeddings2,dtype=torch.float32).atleast_2d(),dim=-1)
+                      return (a*b).sum(dim=-1)
+              from mteb.models.models_protocols import EncoderProtocol
+              assert isinstance(RustModel(),EncoderProtocol), "EncoderProtocol preflight failed"
               bench=mteb.get_benchmark("MTEB(tha, v1)")
               print("MTEB",mteb.__version__,bench)
               manifest["mteb_version"]=mteb.__version__
@@ -155,6 +169,8 @@ jobs:
               (out/"mteb-result.txt").write_text(str(results))
               if hasattr(results,"to_dataframe"):
                   results.to_dataframe().to_csv(out/"mteb-scores.csv",index=False)
+              if results.exceptions or not results.task_results:
+                  raise RuntimeError(f"Incomplete MTEB: {len(results.task_results)} successful, {len(results.exceptions)} errors")
           PY
           python /tmp/leaderboard.py 2>&1 | tee results/evaluation.log
       - uses: actions/upload-artifact@v4
