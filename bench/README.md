@@ -161,3 +161,38 @@ Without scb the dev score is higher (70.0) but sukity (chat, reviews, other regi
 68.3 to 58.9, so scb stays. Still far below neural models (OpenThai2.0-NLP-Core-Lite 87.8 as written):
 a linear model over `newmm` words cannot tell a clause-final space from a sentence-final one well.
 
+### Transformer models (GPU)
+
+Fine-tuned `intfloat/multilingual-e5-*` encoders with one logit per token (does a sentence end in
+this token?), trained with `bench/sentence/gpu/train.py` on one NVIDIA L4 and run here by the Rust
+encoder. Development sets (9): ALT validation (`make_alt.py`), UD Thai-TUD dev and OPUS-100 validation
+(`make_opus.py`), each as written / no spaces / ASR-like. OPUS-100 test sets are rebuilt from
+`Helsinki-NLP/opus-100` with `make_opus.py`; their SHA-256 match the benchmark's `checksums.json`.
+
+```bash
+# 1. labelled documents: the TUD/ALT/scb documents above (benchmark test sentences removed), Tatoeba,
+#    synthetic documents (gen_synth.py, Qwen3-8B with vLLM), Wikipedia and wisesight paragraphs
+TN_DATA_DIR=work TN_TRAIN_FILES=data/train.tsv,data/tatoeba_docs.tsv TN_SYNTH_FILES=data/synth.jsonl \
+  TN_PARTIAL_FILES=data/wisesight_partial.tsv TN_MODEL=intfloat/multilingual-e5-large \
+  TN_EPOCHS=2 TN_LR=2e-5 TN_OUT=large python bench/sentence/gpu/train.py
+# 2. teacher labels on FineWeb-2 Thai, then the smaller model continues on them
+python bench/sentence/gpu/pseudo_label.py large work/data/pseudo.jsonl 200000 \
+  fineweb-2/data/tha_Thai/train/000_00000.parquet work/data/test_sentences.json
+TN_PSEUDO_FILES=data/pseudo.jsonl TN_MODEL=base-stage1 TN_EPOCHS=1 TN_LR=2e-5 TN_OUT=base ... train.py
+# 3. score on the 12 test sets, then import for Rust
+python bench/sentence/gpu/score.py large sentseg/data/sentences large-test.json
+thai-nlp bert-import large sentence-q8.model --keep corpus.txt --sentence --threshold -0.5 --window 4 --q8
+```
+
+| set | large | base |
+|---|---|---|
+| alt / nospace / asr | 91.9 / 90.0 / 87.0 | 92.0 / 88.3 / 85.1 |
+| pud / nospace / asr | 90.7 / 86.7 / 85.7 | 89.2 / 83.2 / 82.4 |
+| sukity / nospace / asr | 79.8 / 79.5 / 78.8 | 78.8 / 74.2 / 72.6 |
+| opus100 / nospace / asr | 75.1 / 68.2 / 67.3 | 74.8 / 64.0 / 64.6 |
+| mean of 12 | **81.7** | 79.1 |
+
+Development mean: large 83.0 (threshold −0.5), base 80.9 (−1.0). The 8-bit Rust models give the same
+F1 as the PyTorch checkpoints within 0.3 on ALT validation without spaces. An e5-small student trained
+the same way reached only 76.0 on the development sets.
+

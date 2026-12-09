@@ -21,6 +21,8 @@ OUT_REPO = os.environ.get("TN_OUT_REPO", "")
 DATA_DIR = os.environ.get("TN_DATA_DIR", "")  # local copy instead of downloading
 OUT = os.environ.get("TN_OUT", "sent-model")
 WINDOW, MARGIN = 256, 48
+SOFT = os.environ.get("TN_SOFT", "") == "1"  # train on the teacher's probabilities in TN_PSEUDO_FILES
+TEMP = float(os.environ.get("TN_TEMP", "1.0"))
 SEED = 1
 
 import torch
@@ -105,8 +107,9 @@ def partial_text(paras, variant):
 def pseudo_text(d, variant):
     # teacher-labelled web text: ends and unknown are character offsets into d["text"]
     text = d["text"]
+    soft = d.get("soft") if SOFT else None
     if variant != 2:
-        return text, sorted(d["ends"]), None, sorted(d["unknown"])
+        return text, sorted(d["ends"]), None, sorted(d["unknown"]), (sorted((p, z) for p, z in soft) if soft else None)
     cnt, out = [0], []
     for c in text:
         keep = not (c.isspace() or is_punct(c))
@@ -115,9 +118,31 @@ def pseudo_text(d, variant):
         cnt.append(cnt[-1] + keep)
     n = cnt[-1]
     m = lambda xs: sorted({cnt[x] for x in xs} - {0, n})
-    return "".join(out), m(d["ends"]), None, m(d["unknown"])
+    ms = None
+    if soft:
+        best = {}
+        for p, z in soft:
+            q = cnt[p]
+            if 0 < q < n:
+                best[q] = max(best.get(q, -1e9), z)
+        ms = sorted(best.items())
+    return "".join(out), m(d["ends"]), None, m(d["unknown"]), ms
 
-def labels_for(offsets, ends, last, unknown):
+def soft_labels(offsets, soft):
+    # teacher probabilities: a token gets the highest one among the positions it covers
+    pos = [p for p, _ in soft]
+    out = []
+    for s, e in offsets:
+        i = bisect.bisect_right(pos, s)
+        z = -1e9
+        while i < len(pos) and pos[i] <= e:
+            z = max(z, soft[i][1]); i += 1
+        out.append(0.0 if z < -50 else 1.0 / (1.0 + math.exp(-z / TEMP)))
+    return out
+
+def labels_for(offsets, ends, last, unknown, soft=None):
+    if soft is not None:
+        return soft_labels(offsets, soft)
     ranged = isinstance(unknown, list)
     out = []
     for s, e in offsets:
@@ -143,8 +168,8 @@ def windows_of(items):
     for k in range(0, len(items), 2000):
         part = items[k:k + 2000]
         enc = tok([t for t, *_ in part], add_special_tokens=False, return_offsets_mapping=True)
-        for (t, ends, last, unk), ids, offs in zip(part, enc["input_ids"], enc["offset_mapping"]):
-            lab = labels_for(offs, ends, last, unk)
+        for (t, ends, last, unk, *soft), ids, offs in zip(part, enc["input_ids"], enc["offset_mapping"]):
+            lab = labels_for(offs, ends, last, unk, soft[0] if soft else None)
             w = WINDOW - 2
             for i in range(0, len(ids), w):
                 out.append(([BOS] + ids[i:i + w] + [EOS], [-100] + lab[i:i + w] + [-100]))

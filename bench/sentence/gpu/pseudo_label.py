@@ -73,12 +73,14 @@ with open(OUT, "w", encoding="utf-8") as out:
                 for i in range(lo, hi): logits[d][i] = lg[r][i - s + 1]
         for d, text in enumerate(part):
             offs = enc["offset_mapping"][d]; sc = [(-1e30 if s == e else z) for (s, e), z in zip(offs, logits[d])]
-            n = len(sc); ends, unk = [], []
+            n = len(sc); ends, unk, soft = [], [], []
             for i, z in enumerate(sc):
+                if z > -6.0 and offs[i][1] < len(text.rstrip()) and offs[i][0] != offs[i][1]:
+                    soft.append([offs[i][1], round(z, 2)])
                 if z <= LO: continue
                 peak = z > HI and not any(sc[j] >= z for j in range(max(0, i - WIN), i)) and not any(sc[j] > z for j in range(i + 1, min(n, i + WIN + 1)))
                 p = offs[i][1]
                 if p >= len(text.rstrip()): continue
                 (ends if peak else unk).append(p)
-            out.write(json.dumps({"text": text, "ends": ends, "unknown": unk}, ensure_ascii=False) + "\n")
+            out.write(json.dumps({"text": text, "ends": ends, "unknown": unk, "soft": soft}, ensure_ascii=False) + "\n")
         print(f"{k0 + len(part)} labelled ({time.time()-t0:.0f}s)", flush=True)
