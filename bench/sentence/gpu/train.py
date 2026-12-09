@@ -272,7 +272,7 @@ def evaluate(model, thresholds=(-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0), win=4):
     return res
 
 # ---- training ----
-model = AutoModelForTokenClassification.from_pretrained(MODEL, num_labels=1).to(device)
+model = AutoModelForTokenClassification.from_pretrained(MODEL, num_labels=1, dtype=torch.float32).to(device)
 bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
 dtype = torch.bfloat16 if bf16 else torch.float16
 def autocast():
