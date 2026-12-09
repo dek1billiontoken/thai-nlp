@@ -1,0 +1,164 @@
+name: Official leaderboard evaluation
+on:
+  push:
+    branches: [bench/leaderboards-20261209]
+    paths: ['.github/workflows/leaderboard-eval.yml']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [wordseg, mteb]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build Rust adapter
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/dek1billiontoken/thai-embed-rs.git /tmp/embed
+          git -C /tmp/embed checkout 794152573968100b38000b55a583840dafd8a942
+          mkdir -p /tmp/adapter/src results
+          cat > /tmp/adapter/Cargo.toml <<EOF
+          [package]
+          name = "bench-adapter"
+          version = "0.1.0"
+          edition = "2021"
+          [dependencies]
+          thai-nlp-core = {path = "$GITHUB_WORKSPACE/thai-nlp-core"}
+          thai-embed-core = {path = "/tmp/embed/thai-embed-core"}
+          serde_json = "1"
+          EOF
+          cat > /tmp/adapter/src/main.rs <<'EOF'
+          use std::io::{self, BufRead, Write};
+          use thai_nlp_core::Segmenter;
+          use thai_embed_core::ThaiEmbedModel;
+          fn main() -> Result<(), Box<dyn std::error::Error>> {
+              let a: Vec<String> = std::env::args().collect();
+              let mut seg = Segmenter::load_from_file(&a[2]).map_err(|e| format!("{e:?}"))?;
+              seg.set_style("tud").map_err(|e| format!("{e:?}"))?;
+              let model = if a[1] == "embed" {
+                  Some(ThaiEmbedModel::load_from_file(&a[3]).map_err(|e| format!("{e:?}"))?)
+              } else { None };
+              let mut out = io::stdout().lock();
+              for line in io::stdin().lock().lines() {
+                  let text: String = serde_json::from_str(&line?)?;
+                  let words = seg.segment(&text, true);
+                  let v = if let Some(m) = &model {
+                      let words: Vec<_> = words.iter().filter(|w| !w.trim().is_empty()).collect();
+                      serde_json::to_value(m.embed_sentence(&words))?
+                  } else { serde_json::to_value(words)? };
+                  writeln!(out, "{}", v)?;
+                  out.flush()?;
+              }
+              Ok(())
+          }
+          EOF
+          cargo build --release --manifest-path /tmp/adapter/Cargo.toml
+          git rev-parse HEAD > results/nlp-code-revision.txt
+          git -C /tmp/embed rev-parse HEAD > results/embed-code-revision.txt
+      - name: Official evaluation
+        env:
+          SUITE: ${{ matrix.suite }}
+          PYTHONUNBUFFERED: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euxo pipefail
+          python -m pip install huggingface_hub
+          if [ "$SUITE" = mteb ]; then python -m pip install 'mteb>=2.13,<3'; fi
+          cat > /tmp/leaderboard.py <<'PY'
+          import os, sys, subprocess, json, hashlib, pathlib
+          from huggingface_hub import HfApi, hf_hub_download, snapshot_download
+          out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"results"
+          api=HfApi()
+          manifest={"suite":os.environ["SUITE"],"tokenizer_style":"tud"}
+          def record():
+              (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          def download(repo,suffix,preferred=None):
+              rev=api.model_info(repo).sha
+              candidates=sorted(f for f in api.list_repo_files(repo,revision=rev) if f.endswith(suffix))
+              quant=[f for f in candidates if "int8" in f.lower() or "q8" in f.lower()]
+              f=preferred if preferred in candidates else (quant or candidates)[0]
+              path=hf_hub_download(repo,f,revision=rev)
+              h=hashlib.sha256()
+              with open(path,"rb") as stream:
+                  for chunk in iter(lambda:stream.read(1024*1024),b""): h.update(chunk)
+              manifest[repo]={"revision":rev,"file":f,"sha256":h.hexdigest(),"candidates":candidates}
+              record()
+              print("MODEL",repo,rev,f,flush=True)
+              return path
+          seg=download("JonusNattapong/thai-nlp-segmenter",".model","segmenter.model")
+          def adapter(mode,*args):
+              p=subprocess.Popen(["/tmp/adapter/target/release/bench-adapter",mode,seg,*args],
+                                 stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                                 text=True,encoding="utf-8",bufsize=1)
+              def call(text):
+                  p.stdin.write(json.dumps(text,ensure_ascii=False)+"\n")
+                  p.stdin.flush()
+                  line=p.stdout.readline()
+                  if not line: raise RuntimeError(f"Rust adapter stopped: {p.poll()}")
+                  return json.loads(line)
+              return call
+          if os.environ["SUITE"]=="wordseg":
+              repo="iapp/OpenThai2.0-WordSeg-Benchmark"
+              rev=api.dataset_info(repo).sha
+              target=snapshot_download(repo,repo_type="dataset",revision=rev,local_dir="/tmp/wordseg-bench")
+              manifest["dataset_revision"]=rev
+              record()
+              os.chdir(target)
+              if pathlib.Path("requirements.txt").exists():
+                  subprocess.check_call([sys.executable,"-m","pip","install","-r","requirements.txt"])
+              sys.path.insert(0,target)
+              from benchmark import evaluate
+              segment=adapter("seg")
+              print("SMOKE",segment("ฉันกินข้าวที่บ้าน"))
+              result=evaluate(segment,name="thai-nlp-tud")
+              print("RESULT",result)
+              (out/"wordseg-result.txt").write_text(str(result))
+              import shutil
+              for p in pathlib.Path(target).rglob("*"):
+                  if p.is_file() and "thai-nlp" in p.name.lower():
+                      dest=out/"official-output"/p.relative_to(target)
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copy2(p,dest)
+          else:
+              import numpy as np
+              import mteb
+              from mteb.models import ModelMeta
+              emb=download("JonusNattapong/thai-embed-wiki-w100",".temb")
+              encode_one=adapter("embed",emb)
+              probe=np.array(encode_one("ฉันกินข้าวที่บ้าน"),dtype=np.float32)
+              assert probe.ndim==1 and len(probe)>0 and np.isfinite(probe).all()
+              class RustModel:
+                  mteb_model_meta=ModelMeta.create_empty().model_copy(update={
+                      "name":"JonusNattapong/thai-embed-wiki-w100",
+                      "revision":manifest["JonusNattapong/thai-embed-wiki-w100"]["revision"],
+                      "embed_dim":len(probe),"languages":["tha-Thai"],
+                      "similarity_fn_name":"cosine"})
+                  def encode(self,inputs,**kwargs):
+                      texts=(x for batch in inputs for x in batch["text"])
+                      return np.asarray([encode_one(x) for x in texts],dtype=np.float32)
+              bench=mteb.get_benchmark("MTEB(tha, v1)")
+              print("MTEB",mteb.__version__,bench)
+              manifest["mteb_version"]=mteb.__version__
+              record()
+              cache=mteb.ResultCache(cache_path=str(out/"mteb-cache"))
+              results=mteb.evaluate(RustModel(),tasks=bench,cache=cache,
+                                    overwrite_strategy="always",raise_error=False,
+                                    encode_kwargs={"batch_size":128})
+              print("RESULT",results)
+              (out/"mteb-result.txt").write_text(str(results))
+              if hasattr(results,"to_dataframe"):
+                  results.to_dataframe().to_csv(out/"mteb-scores.csv",index=False)
+          PY
+          python /tmp/leaderboard.py 2>&1 | tee results/evaluation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leaderboard-results-${{ matrix.suite }}
+          path: results/
