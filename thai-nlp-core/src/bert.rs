@@ -50,6 +50,11 @@ pub struct BertTrainConfig {
     pub pos_weight: f32,
     pub threads: usize,
     pub seed: u64,
+    /// Optimizer steps already done (resuming from a checkpoint): their
+    /// batches are skipped and the schedule continues from there.
+    pub start_step: usize,
+    /// Call the checkpoint function every this many steps (0: never).
+    pub checkpoint_every: usize,
 }
 
 impl Default for BertTrainConfig {
@@ -64,6 +69,8 @@ impl Default for BertTrainConfig {
             pos_weight: 1.0,
             threads: thread::available_parallelism().map_or(1, |n| n.get()),
             seed: 1,
+            start_step: 0,
+            checkpoint_every: 0,
         }
     }
 }
@@ -921,7 +928,21 @@ impl Bert {
         &mut self,
         samples: &[(Vec<u32>, Vec<u8>)],
         cfg: BertTrainConfig,
+        log: impl FnMut(&str),
+    ) {
+        self.train_with_checkpoints(samples, cfg, log, |_, _| {});
+    }
+
+    /// [`train`](Self::train), calling `checkpoint(step, model)` every
+    /// `cfg.checkpoint_every` steps and at the end. The batch order depends
+    /// only on the seed, so a run resumed with `cfg.start_step` continues
+    /// where the checkpoint was taken (the optimizer moments start afresh).
+    pub fn train_with_checkpoints(
+        &mut self,
+        samples: &[(Vec<u32>, Vec<u8>)],
+        cfg: BertTrainConfig,
         mut log: impl FnMut(&str),
+        mut checkpoint: impl FnMut(usize, &Self),
     ) {
         let n_params = self.params.len();
         let lay = Lay::new(self.cfg);
@@ -967,6 +988,10 @@ impl Bert {
             }
             let (mut ep_loss, mut ep_n) = (0.0f64, 0usize);
             for batch_ids in order.chunks(batch) {
+                if step < cfg.start_step {
+                    step += 1;
+                    continue;
+                }
                 let me = &*self;
                 // forward / backward; threads take the next sequence as they finish
                 let next = std::sync::atomic::AtomicUsize::new(0);
@@ -1031,7 +1056,9 @@ impl Bert {
                     ((total - st) / (total - warm).max(1.0)).max(0.0)
                 };
                 let (b1, b2, eps) = (0.9f32, 0.999f32, 1e-8f32);
-                let (c1, c2) = (1.0 - b1.powi(step as i32), 1.0 - b2.powi(step as i32));
+                // bias correction counts the steps of this run (fresh moments)
+                let local = (step - cfg.start_step) as i32;
+                let (c1, c2) = (1.0 - b1.powi(local), 1.0 - b2.powi(local));
                 let (lr_body, lr_head, wd) = (
                     f * cfg.learning_rate,
                     f * cfg.head_learning_rate,
@@ -1071,6 +1098,9 @@ impl Bert {
                 });
                 ep_loss += f64::from(loss);
                 ep_n += n;
+                if cfg.checkpoint_every > 0 && step.is_multiple_of(cfg.checkpoint_every) {
+                    checkpoint(step, self);
+                }
                 if step.is_multiple_of(50) {
                     log(&format!(
                         "epoch {}/{} step {step}/{total}: loss {:.4} ({:.0}s)",
@@ -1089,6 +1119,7 @@ impl Bert {
                 start.elapsed().as_secs_f64()
             ));
         }
+        checkpoint(step, self);
     }
 
     /// Model bytes: magic, shape, eps, vocabulary, then f32 parameters.

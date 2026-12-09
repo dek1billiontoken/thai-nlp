@@ -77,6 +77,7 @@ fn print_usage() {
     println!(
         "                [--lr 5e-5] [--head-lr 1e-3] [--batch 16] [--threshold 0] [--window 0]"
     );
+    println!("                [--checkpoint ckpt.model [--checkpoint-every 50]]  (resumes when it exists)");
     println!(
         "                                     Fine-tune a transformer for sentence segmentation"
     );
@@ -933,10 +934,29 @@ fn cmd_sent_train_bert(
     train: &str,
     out: &str,
     partial: Option<&str>,
-    tc: BertTrainConfig,
+    mut tc: BertTrainConfig,
     (threshold, window): (f32, u32),
+    ckpt: Option<&str>,
 ) {
-    let bert = load_bert(base);
+    // resume from the checkpoint when it exists
+    let resume = ckpt.and_then(|c| {
+        let bytes = fs::read(c).ok()?;
+        let step: usize = fs::read_to_string(format!("{c}.step"))
+            .ok()?
+            .trim()
+            .parse()
+            .ok()?;
+        let m = SentenceBert::from_bytes(&bytes).ok()?;
+        Some((m.into_bert(), step))
+    });
+    let bert = match resume {
+        Some((b, step)) => {
+            eprintln!("resuming from {} at step {step}", ckpt.unwrap_or_default());
+            tc.start_step = step;
+            b
+        }
+        None => load_bert(base),
+    };
     if bert.config().labels != 1 {
         eprintln!(
             "error: {base} has {} head logits; import it with --labels 1",
@@ -949,9 +969,22 @@ fn cmd_sent_train_bert(
         .map(|p| parse_sentence_docs(&read_file_or_exit(p)))
         .unwrap_or_default();
     let start = Instant::now();
-    let mut model = SentenceBert::train(bert, &docs, &partial, tc, |line| {
-        eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
-    });
+    let mut model = SentenceBert::train(
+        bert,
+        &docs,
+        &partial,
+        tc,
+        |line| eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64()),
+        |step, bytes| {
+            if let Some(c) = ckpt {
+                // write, then rename, so a crash never leaves a torn checkpoint
+                let tmp = format!("{c}.tmp");
+                if fs::write(&tmp, bytes).is_ok() && fs::rename(&tmp, c).is_ok() {
+                    let _ = fs::write(format!("{c}.step"), step.to_string());
+                }
+            }
+        },
+    );
     model.set_threshold(threshold);
     model.set_window(window);
     model.save_to_file(out).unwrap_or_else(|e| {
@@ -1330,6 +1363,10 @@ fn main() {
                 }
                 let threshold = num("--threshold").unwrap_or(0.0) as f32;
                 let window = num("--window").unwrap_or(0.0) as u32;
+                let ckpt = opt("--checkpoint").map(String::as_str);
+                if ckpt.is_some() {
+                    tc.checkpoint_every = num("--checkpoint-every").unwrap_or(50.0) as usize;
+                }
                 cmd_sent_train_bert(
                     base,
                     train,
@@ -1337,6 +1374,7 @@ fn main() {
                     opt("--partial").map(String::as_str),
                     tc,
                     (threshold, window),
+                    ckpt,
                 );
             }
             _ => print_usage(),

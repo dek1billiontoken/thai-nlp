@@ -130,12 +130,16 @@ impl SentenceBert {
     /// Fine-tunes `base` (a one-logit [`Bert`]) on documents given as their
     /// sentences and on `partial` documents given as paragraphs (each used
     /// as written, without whitespace, or without whitespace and punctuation).
+    ///
+    /// With `cfg.checkpoint_every`, `checkpoint(step, model)` receives the
+    /// model so far (threshold 0, window 0).
     pub fn train<S: AsRef<str> + Sync>(
         base: Bert,
         docs: &[Vec<S>],
         partial: &[Vec<S>],
         cfg: BertTrainConfig,
         mut log: impl FnMut(&str),
+        mut checkpoint: impl FnMut(usize, &[u8]),
     ) -> Self {
         let mut samples = Vec::new();
         for d in docs {
@@ -149,7 +153,9 @@ impl SentenceBert {
         let tokens: usize = samples.iter().map(|s| s.0.len()).sum();
         log(&format!("{} windows, {tokens} tokens", samples.len()));
         let mut bert = base;
-        bert.train(&samples, cfg, log);
+        bert.train_with_checkpoints(&samples, cfg, log, |step, b| {
+            checkpoint(step, &model_bytes(b, 0.0, 0));
+        });
         Self {
             bert,
             threshold: 0.0,
@@ -249,11 +255,13 @@ impl SentenceBert {
     /// Model bytes: magic, threshold, window, then the transformer.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = MAGIC.to_vec();
-        out.extend_from_slice(&self.threshold.to_le_bytes());
-        out.extend_from_slice(&self.window.to_le_bytes());
-        out.extend_from_slice(&self.bert.to_bytes());
-        out
+        model_bytes(&self.bert, self.threshold, self.window)
+    }
+
+    /// The fine-tuned transformer (to resume training from a checkpoint).
+    #[must_use]
+    pub fn into_bert(self) -> Bert {
+        self.bert
     }
 
     /// True when `bytes` starts like a [`SentenceBert`] model.
@@ -298,6 +306,15 @@ impl SentenceBert {
     pub fn save_to_file<P: AsRef<Path>>(&self, path: P) -> Result<()> {
         fs::write(path, self.to_bytes()).map_err(Error::Io)
     }
+}
+
+/// [`SentenceBert`] bytes of a transformer with a threshold and window.
+fn model_bytes(bert: &Bert, threshold: f32, window: u32) -> Vec<u8> {
+    let mut out = MAGIC.to_vec();
+    out.extend_from_slice(&threshold.to_le_bytes());
+    out.extend_from_slice(&window.to_le_bytes());
+    out.extend_from_slice(&bert.to_bytes());
+    out
 }
 
 #[cfg(test)]
