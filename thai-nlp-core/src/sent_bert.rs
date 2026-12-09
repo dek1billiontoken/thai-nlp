@@ -5,6 +5,8 @@
 
 use std::fs;
 use std::path::Path;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
 
 use crate::bert::{Bert, BertTrainConfig, IGNORE};
 use crate::error::{Error, Result};
@@ -215,11 +217,44 @@ impl SentenceBert {
         let ids: Vec<u32> = toks.iter().map(|t| t.id).collect();
         let n = ids.len();
         let w = WINDOW.min(self.bert.max_len()) - 2;
-        let mut out = vec![f32::NEG_INFINITY; n];
+        // the windows, each scored on its own thread
+        let mut spans = Vec::new();
         let mut start = 0usize;
         loop {
             let end = (start + w).min(n);
-            let lg = self.bert.logits(&self.bert.wrap(&ids[start..end]));
+            spans.push((start, end));
+            if end == n {
+                break;
+            }
+            start = end - 2 * MARGIN;
+        }
+        let threads = thread::available_parallelism()
+            .map_or(1, |t| t.get())
+            .min(spans.len());
+        let next = AtomicUsize::new(0);
+        let mut scored: Vec<(usize, Vec<f32>)> = thread::scope(|sc| {
+            let workers: Vec<_> = (0..threads)
+                .map(|_| {
+                    sc.spawn(|| {
+                        let mut mine = Vec::new();
+                        loop {
+                            let k = next.fetch_add(1, Ordering::Relaxed);
+                            let Some(&(s, e)) = spans.get(k) else { break };
+                            mine.push((k, self.bert.logits(&self.bert.wrap(&ids[s..e]))));
+                        }
+                        mine
+                    })
+                })
+                .collect();
+            workers
+                .into_iter()
+                .flat_map(|h| h.join().unwrap_or_default())
+                .collect()
+        });
+        scored.sort_by_key(|(k, _)| *k);
+        let mut out = vec![f32::NEG_INFINITY; n];
+        for (k, lg) in scored {
+            let (start, end) = spans[k];
             // keep the part away from the window's edges (all of it at the text's ends)
             let keep_from = if start == 0 { start } else { start + MARGIN };
             let keep_to = if end == n { n } else { end - MARGIN };
@@ -228,10 +263,6 @@ impl SentenceBert {
                     *o = z;
                 }
             }
-            if end == n {
-                break;
-            }
-            start = end - 2 * MARGIN;
         }
         (toks, out)
     }
