@@ -281,6 +281,16 @@ impl SentenceBert {
         model_bytes(&self.bert, self.threshold, self.window)
     }
 
+    /// [`to_bytes`](Self::to_bytes) with 8-bit weights (see [`Bert::to_bytes_q8`]).
+    #[must_use]
+    pub fn to_bytes_q8(&self) -> Vec<u8> {
+        let mut out = MAGIC.to_vec();
+        out.extend_from_slice(&self.threshold.to_le_bytes());
+        out.extend_from_slice(&self.window.to_le_bytes());
+        out.extend_from_slice(&self.bert.to_bytes_q8());
+        out
+    }
+
     /// Wraps a one-logit transformer already fine-tuned for sentence ends
     /// (for example imported with a trained `classifier` head).
     ///

@@ -18,6 +18,10 @@ use crate::nn::{axpy, gemm, MatA, Rng};
 use crate::spm::{Token, Unigram};
 
 const MAGIC: &[u8; 8] = b"TNLPBRT1";
+/// The same layout with 8-bit weights: blocks of [`Q8_BLOCK`] values, each an
+/// f32 scale then one signed byte per value.
+const MAGIC_Q8: &[u8; 8] = b"TNLPBRQ8";
+const Q8_BLOCK: usize = 32;
 /// Label of a token that is not trained on.
 pub const IGNORE: u8 = 255;
 
@@ -1138,8 +1142,38 @@ impl Bert {
     /// Model bytes: magic, shape, eps, vocabulary, then f32 parameters.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
+        let mut out = self.header(MAGIC);
+        for p in &self.params {
+            out.extend_from_slice(&p.to_le_bytes());
+        }
+        out
+    }
+
+    /// [`to_bytes`](Self::to_bytes) with 8-bit weights (about a quarter of
+    /// the size): each block of 32 parameters keeps its largest magnitude as
+    /// the scale. Loading turns them back into f32.
+    #[must_use]
+    pub fn to_bytes_q8(&self) -> Vec<u8> {
+        let mut out = self.header(MAGIC_Q8);
+        for block in self.params.chunks(Q8_BLOCK) {
+            let max = block.iter().fold(0.0f32, |m, &v| m.max(v.abs()));
+            let scale = max / 127.0;
+            out.extend_from_slice(&scale.to_le_bytes());
+            for &v in block {
+                let q = if scale > 0.0 {
+                    (v / scale).round().clamp(-127.0, 127.0) as i8
+                } else {
+                    0
+                };
+                out.push(q.to_le_bytes()[0]);
+            }
+        }
+        out
+    }
+
+    fn header(&self, magic: &[u8; 8]) -> Vec<u8> {
         let c = self.cfg;
-        let mut out = MAGIC.to_vec();
+        let mut out = magic.to_vec();
         for v in [
             c.vocab, c.hidden, c.layers, c.heads, c.inter, c.max_pos, c.labels,
         ] {
@@ -1154,16 +1188,13 @@ impl Bert {
             out.extend_from_slice(b);
             out.extend_from_slice(&s.to_le_bytes());
         }
-        for p in &self.params {
-            out.extend_from_slice(&p.to_le_bytes());
-        }
         out
     }
 
     /// True when `bytes` starts like a [`Bert`] model.
     #[must_use]
     pub fn is_model(bytes: &[u8]) -> bool {
-        bytes.starts_with(MAGIC)
+        bytes.starts_with(MAGIC) || bytes.starts_with(MAGIC_Q8)
     }
 
     /// Parses [`to_bytes`](Self::to_bytes) output at the start of `bytes`;
@@ -1230,17 +1261,37 @@ impl Bert {
         }
         let vocab = Unigram::new(pieces, scores, unk)?;
         let n = Lay::new(cfg).total;
-        let body = bytes.get(at..at + n * 4).ok_or_else(|| bad("truncated"))?;
-        let params: Vec<f32> = body
-            .as_chunks::<4>()
-            .0
-            .iter()
-            .map(|&c| f32::from_le_bytes(c))
-            .collect();
+        let (params, used) = if bytes.starts_with(MAGIC_Q8) {
+            let len = n + n.div_ceil(Q8_BLOCK) * 4;
+            let body = bytes.get(at..at + len).ok_or_else(|| bad("truncated"))?;
+            let mut params = Vec::with_capacity(n);
+            let mut rest = body;
+            while params.len() < n {
+                let k = Q8_BLOCK.min(n - params.len());
+                let (head, tail) = rest.split_at(4 + k);
+                let scale = f32::from_le_bytes([head[0], head[1], head[2], head[3]]);
+                params.extend(
+                    head[4..]
+                        .iter()
+                        .map(|&q| f32::from(i8::from_le_bytes([q])) * scale),
+                );
+                rest = tail;
+            }
+            (params, at + len)
+        } else {
+            let body = bytes.get(at..at + n * 4).ok_or_else(|| bad("truncated"))?;
+            let params: Vec<f32> = body
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .map(|&c| f32::from_le_bytes(c))
+                .collect();
+            (params, at + n * 4)
+        };
         if params.iter().any(|p| !p.is_finite()) {
             return Err(bad("non-finite weight"));
         }
-        Ok((Self::assemble(cfg, eps, params, vocab), at + n * 4))
+        Ok((Self::assemble(cfg, eps, params, vocab), used))
     }
 }
 
@@ -1498,6 +1549,17 @@ mod tests {
         assert_eq!(used, bytes.len());
         assert_eq!(back.logits(&back.wrap(&[6, 5])), m.logits(&m.wrap(&[6, 5])));
         assert!(Bert::from_bytes(&bytes[..bytes.len() - 1]).is_err());
+
+        // 8-bit weights: about a quarter of the size, the same decisions
+        let q = m.to_bytes_q8();
+        let (qm, used) = Bert::from_bytes(&q).expect("q8 roundtrip");
+        assert_eq!(used, q.len());
+        assert!(q.len() * 3 < bytes.len());
+        let (a, b) = (qm.logits(&qm.wrap(&[6, 5, 7, 6])), lg);
+        for (x, y) in a.iter().zip(&b) {
+            assert!((x - y).abs() < 0.05 * y.abs().max(1.0), "{a:?} {b:?}");
+        }
+        assert!(Bert::from_bytes(&q[..q.len() - 1]).is_err());
     }
 
     #[test]

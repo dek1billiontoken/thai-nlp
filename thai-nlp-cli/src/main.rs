@@ -64,7 +64,7 @@ fn print_usage() {
     println!(
         "                                     dictionary word boundaries unless --chars-only)"
     );
-    println!("  bert-import <hf_dir> <out.model> [--labels 1] [--keep corpus.txt]");
+    println!("  bert-import <hf_dir> <out.model> [--labels 1] [--keep corpus.txt] [--q8]");
     println!("                                     Import a Hugging Face BERT / XLM-R checkpoint (safetensors,");
     println!(
         "                                     tokenizer.json); --keep: only pieces the corpus uses"
@@ -76,6 +76,9 @@ fn print_usage() {
         "                                     checkpoint fine-tuned for sentence ends (classifier"
     );
     println!("                                     head) as a sentence model for `sent`");
+    println!(
+        "                                     --q8: 8-bit weights, about a quarter of the size"
+    );
     println!("  bert-tokenize <model> < lines      Token ids of each line");
     println!("  bert-hidden <model> <text>         Tokens and first hidden dimensions (JSON, for checking)");
     println!(
@@ -864,6 +867,7 @@ fn cmd_bert_import(
     labels: usize,
     keep_corpus: Option<&str>,
     sentence: Option<(f32, u32)>,
+    q8: bool,
 ) {
     let keep = keep_corpus.map(|c| bert_keep_ids(dir, c));
     let model = Bert::from_hf_dir(dir, labels, keep.as_deref(), 1).unwrap_or_else(|e| {
@@ -874,12 +878,18 @@ fn cmd_bert_import(
     let params = model.param_count();
     let bytes = match sentence {
         // a checkpoint already fine-tuned for sentence ends
-        Some((threshold, window)) => SentenceBert::from_bert(model, threshold, window)
-            .unwrap_or_else(|e| {
+        Some((threshold, window)) => {
+            let m = SentenceBert::from_bert(model, threshold, window).unwrap_or_else(|e| {
                 eprintln!("error: {e}");
                 process::exit(3);
-            })
-            .to_bytes(),
+            });
+            if q8 {
+                m.to_bytes_q8()
+            } else {
+                m.to_bytes()
+            }
+        }
+        None if q8 => model.to_bytes_q8(),
         None => model.to_bytes(),
     };
     fs::write(out, bytes).unwrap_or_else(|e| {
@@ -1376,6 +1386,7 @@ fn main() {
                     labels,
                     opt("--keep").map(String::as_str),
                     sentence,
+                    args.iter().any(|a| a == "--q8"),
                 );
             }
             _ => print_usage(),
