@@ -184,15 +184,20 @@ python bench/sentence/gpu/score.py large sentseg/data/sentences large-test.json
 thai-nlp bert-import large sentence-q8.model --keep corpus.txt --sentence --threshold -0.5 --window 4 --q8
 ```
 
-| set | large | base |
-|---|---|---|
-| alt / nospace / asr | 91.9 / 90.0 / 87.0 | 92.0 / 88.3 / 85.1 |
-| pud / nospace / asr | 90.7 / 86.7 / 85.7 | 89.2 / 83.2 / 82.4 |
-| sukity / nospace / asr | 79.8 / 79.5 / 78.8 | 78.8 / 74.2 / 72.6 |
-| opus100 / nospace / asr | 75.1 / 68.2 / 67.3 | 74.8 / 64.0 / 64.6 |
-| mean of 12 | **81.7** | 79.1 |
+| set | large | base | small |
+|---|---|---|---|
+| alt / nospace / asr | 91.9 / 90.0 / 87.0 | 92.0 / 88.3 / 85.1 | 90.6 / 85.4 / 83.1 |
+| pud / nospace / asr | 90.7 / 86.7 / 85.7 | 89.2 / 83.2 / 82.4 | 88.1 / 79.0 / 77.5 |
+| sukity / nospace / asr | 79.8 / 79.5 / 78.8 | 78.8 / 74.2 / 72.6 | 78.9 / 72.5 / 70.4 |
+| opus100 / nospace / asr | 75.1 / 68.2 / 67.3 | 74.8 / 64.0 / 64.6 | 73.2 / 64.2 / 64.5 |
+| mean of 12 | **81.7** | 79.1 | 77.3 |
+| 8-bit Rust model | 397 MB | 138 MB | 46 MB |
 
-Development mean: large 83.0 (threshold −0.5), base 80.9 (−1.0). The 8-bit Rust models give the same
-F1 as the PyTorch checkpoints within 0.3 on ALT validation without spaces. An e5-small student trained
-the same way reached only 76.0 on the development sets.
+Development mean: large 83.0 (threshold −0.5), base 80.9 (−1.0), small 79.2 (−1.0). The 8-bit Rust
+models give the same F1 as the PyTorch checkpoints within 0.3 on ALT validation without spaces.
+
+The small model is `multilingual-e5-small`: one epoch on the labelled data plus 200,000 teacher-labelled
+FineWeb-2 documents with hard labels (development 76.0), then two epochs with 500,000 documents and the
+teacher's probabilities as targets (`TN_SOFT=1`, development 78.8 then 79.2). It stays 1.3 below
+OpenThai2.0-NLP-Core-Lite on the test sets, so it is not released.
 
