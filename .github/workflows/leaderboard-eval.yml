@@ -146,14 +146,14 @@ jobs:
                   def similarity(self, embeddings1, embeddings2):
                       import torch
                       import torch.nn.functional as F
-                      a=F.normalize(torch.as_tensor(embeddings1,dtype=torch.float32).atleast_2d(),dim=-1)
-                      b=F.normalize(torch.as_tensor(embeddings2,dtype=torch.float32).atleast_2d(),dim=-1)
+                      a=F.normalize(torch.atleast_2d(torch.as_tensor(embeddings1,dtype=torch.float32)),dim=-1)
+                      b=F.normalize(torch.atleast_2d(torch.as_tensor(embeddings2,dtype=torch.float32)),dim=-1)
                       return a @ b.T
                   def similarity_pairwise(self, embeddings1, embeddings2):
                       import torch
                       import torch.nn.functional as F
-                      a=F.normalize(torch.as_tensor(embeddings1,dtype=torch.float32).atleast_2d(),dim=-1)
-                      b=F.normalize(torch.as_tensor(embeddings2,dtype=torch.float32).atleast_2d(),dim=-1)
+                      a=F.normalize(torch.atleast_2d(torch.as_tensor(embeddings1,dtype=torch.float32)),dim=-1)
+                      b=F.normalize(torch.atleast_2d(torch.as_tensor(embeddings2,dtype=torch.float32)),dim=-1)
                       return (a*b).sum(dim=-1)
               from mteb.models.models_protocols import EncoderProtocol
               assert isinstance(RustModel(),EncoderProtocol), "EncoderProtocol preflight failed"
