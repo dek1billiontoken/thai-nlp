@@ -876,6 +876,14 @@ fn load_bert(path: &str) -> Bert {
         eprintln!("error: cannot read {path}: {e}");
         process::exit(3);
     });
+    if SentenceBert::is_model(&bytes) {
+        return SentenceBert::from_bytes(&bytes)
+            .map(SentenceBert::into_bert)
+            .unwrap_or_else(|e| {
+                eprintln!("error: bad model {path}: {e}");
+                process::exit(3);
+            });
+    }
     Bert::from_bytes(&bytes).map(|m| m.0).unwrap_or_else(|e| {
         eprintln!("error: bad model {path}: {e}");
         process::exit(3);

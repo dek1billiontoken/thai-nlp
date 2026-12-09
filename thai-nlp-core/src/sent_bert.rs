@@ -28,15 +28,37 @@ pub struct SentenceBert {
 
 /// Token ids and labels of a document given as its sentences: 1 on a
 /// token a sentence ends in, [`IGNORE`] on the document's last one.
-fn doc_sample<S: AsRef<str>>(bert: &Bert, sents: &[S]) -> (Vec<u32>, Vec<u8>) {
+/// `variant` 0 joins the sentences as given, 1 trims them and joins them
+/// with one space, 2 drops whitespace and punctuation (speech-like).
+fn doc_sample<S: AsRef<str>>(bert: &Bert, sents: &[S], variant: usize) -> (Vec<u32>, Vec<u8>) {
     let mut text = String::new();
     let mut ends = Vec::new();
     for s in sents {
         let s = s.as_ref();
-        let base = text.len();
-        text.push_str(s);
-        ends.push(base + s.trim_end().len());
+        match variant {
+            1 => {
+                let s = s.trim();
+                if s.is_empty() {
+                    continue;
+                }
+                if !text.is_empty() {
+                    text.push(' ');
+                }
+                text.push_str(s);
+                ends.push(text.len());
+            }
+            2 => {
+                text.extend(s.chars().filter(|&c| !c.is_whitespace() && !is_punct(c)));
+                ends.push(text.len());
+            }
+            _ => {
+                let base = text.len();
+                text.push_str(s);
+                ends.push(base + s.trim_end().len());
+            }
+        }
     }
+    ends.dedup();
     let last = ends.pop();
     label_tokens(&bert.tokenize(&text), &ends, last, &[])
 }
@@ -128,7 +150,8 @@ fn windows(bert: &Bert, ids: &[u32], labels: &[u8]) -> Vec<(Vec<u32>, Vec<u8>)> 
 
 impl SentenceBert {
     /// Fine-tunes `base` (a one-logit [`Bert`]) on documents given as their
-    /// sentences and on `partial` documents given as paragraphs (each used
+    /// sentences (in turn joined as given, with one space, or without
+    /// whitespace and punctuation) and on `partial` documents given as paragraphs (each used
     /// as written, without whitespace, or without whitespace and punctuation).
     ///
     /// With `cfg.checkpoint_every`, `checkpoint(step, model)` receives the
@@ -142,8 +165,8 @@ impl SentenceBert {
         mut checkpoint: impl FnMut(usize, &[u8]),
     ) -> Self {
         let mut samples = Vec::new();
-        for d in docs {
-            let (i, l) = doc_sample(&base, d);
+        for (k, d) in docs.iter().enumerate() {
+            let (i, l) = doc_sample(&base, d, k % 3);
             samples.extend(windows(&base, &i, &l));
         }
         for (k, d) in partial.iter().enumerate() {
@@ -358,7 +381,7 @@ mod tests {
     fn labels_documents_and_paragraphs() {
         let b = base();
         // "ab c." | "ab" → tokens ▁ab ▁ c . ▁ab
-        let (ids, lab) = doc_sample(&b, &["ab c. ", "ab"]);
+        let (ids, lab) = doc_sample(&b, &["ab c. ", "ab"], 0);
         assert_eq!(ids.len(), lab.len());
         let pieces: Vec<&str> = ids
             .iter()
@@ -366,6 +389,18 @@ mod tests {
             .collect();
         assert_eq!(pieces, ["▁ab", "▁", "c", ".", "▁ab"]);
         assert_eq!(lab, [0, 0, 0, 1, IGNORE]);
+        // one space between sentences: "ab c. ab"
+        let (ids, lab) = doc_sample(&b, &["ab c. ", "ab"], 1);
+        assert_eq!(ids.len(), 5);
+        assert_eq!(lab, [0, 0, 0, 1, IGNORE]);
+        // speech-like: "abc" + "ab" = "abcab", the end falls inside a token
+        let (ids, lab) = doc_sample(&b, &["ab c. ", "ab"], 2);
+        let pieces: Vec<&str> = ids
+            .iter()
+            .map(|&i| b.vocab().piece(i).unwrap_or("?"))
+            .collect();
+        assert_eq!(pieces.concat(), "▁abcab");
+        assert_eq!(lab.iter().filter(|&&l| l == 1).count(), 1);
         // paragraphs, no whitespace: "abc." + "ab" = "abc.ab"
         let (ids, lab) = partial_sample(&b, &["ab c.", "ab"], 1);
         let pieces: Vec<&str> = ids
