@@ -203,7 +203,8 @@ above). One more epoch on another 500,000 FineWeb-2 documents and 13,451 synthet
 styles it missed (poems, lyrics, chat, reviews, subtitles), labelled by the large model, raised
 development to 79.7 and test to 77.5 (82.9 / 75.5 / 74.0 at threshold −1.0, chosen on development).
 A six-layer model cut from the base one (every second layer) reached only 76.0 on development after
-one epoch. The best small model stays 1.1 below OpenThai2.0-NLP-Core-Lite, so it is not released.
+one epoch. The small model stays below OpenThai2.0-NLP-Core-Lite; the first student (77.3) is released
+as `JonusNattapong/thai-nlp-sent-small` for its speed (the 77.5 one was not kept).
 
 When continuing from a float16 checkpoint, load it in float32 (`train.py` does): recent transformers
 releases keep the stored dtype, and training in float16 turns the loss into NaN at once. The teacher
