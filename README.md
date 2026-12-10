@@ -112,14 +112,15 @@ were scored:
 | thai-nlp-sent-large (e5-large fine-tune) | 397 MB | **81.7** | **84.4** | **81.1** | **79.7** |
 | thai-nlp-sent-base (e5-base, distilled) | 138 MB | 79.1 | 83.7 | 77.4 | 76.2 |
 | OpenThai2.0-NLP-Core-Lite (their table) | 31 MB | 78.6 | 84.2 | 76.6 | 75.1 |
-| e5-small student (experimental, not released) | 46 MB | 77.5 | 82.9 | 75.5 | 74.0 |
+| thai-nlp-sent-small (e5-small, distilled) | 46 MB | 77.3 | 82.7 | 75.3 | 73.9 |
 | thai-nlp linear model (ALT, PUD, sukity only) | | | 65.2 | 48.0 | 46.0 |
 | thai-nlp rules (`sent_tokenize`; ALT, PUD, sukity only) | | | 13.3 | 4.1 | 0.0 |
 
-The transformer models are the Hugging Face repositories `JonusNattapong/thai-nlp-sent-large` and
-`JonusNattapong/thai-nlp-sent-base` (public, CC BY-SA 4.0): `sentence-q8.model` for this crate, the PyTorch
-checkpoint beside it. On a 4-core CPU the base model splits about 700 Thai characters per second,
-the large one about 160 and the e5-small student about 3,300. Training data is open and commercially usable: UD Thai-TUD train, ALT train,
+The transformer models are the Hugging Face repositories `JonusNattapong/thai-nlp-sent-large`,
+`JonusNattapong/thai-nlp-sent-base` and `JonusNattapong/thai-nlp-sent-small` (public, CC BY-SA 4.0):
+`sentence-q8.model` for this crate, the PyTorch checkpoint beside it. On a 4-core CPU the base model
+splits about 700 Thai characters per second, the large one about 160 and the small one about 3,300;
+the small one trades 1.3 F1 below Core Lite for that speed. Training data is open and commercially usable: UD Thai-TUD train, ALT train,
 scb-mt-en-th-2020, Tatoeba, Thai Wikipedia, wisesight-sentiment, synthetic documents written by
 Qwen3-8B and (base) FineWeb-2 Thai labelled by the large model; documents that share text with the
 benchmark's test sentences were removed. Steps and scripts: `bench/README.md` ("Sentence
