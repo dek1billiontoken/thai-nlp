@@ -1,0 +1,272 @@
+% Build: xelatex report-th.tex (twice). Figures: python figures.py
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Norasi}[Script=Thai]
+\setsansfont{Loma}[Script=Thai]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\linespread{1.12}
+\usepackage{graphicx,booktabs,amsmath,xcolor,caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{fig/th/}}
+\renewcommand{\figurename}{ภาพที่}
+\renewcommand{\tablename}{ตารางที่}
+\renewcommand{\abstractname}{บทคัดย่อ}
+\renewcommand{\refname}{อ้างอิง}
+\newcommand{\best}[1]{\textbf{#1}}
+
+\title{การตัดประโยคภาษาไทยทั้งข้อความที่มีและไม่มีช่องว่าง:\\
+Transformer ที่กลั่นความรู้แล้ว บนรันไทม์ Rust ล้วน}
+\author{ผู้พัฒนา thai-nlp\\
+\small\url{https://github.com/dek1billiontoken/thai-nlp}}
+\date{ธันวาคม 2569}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ภาษาไทยไม่มีเครื่องหมายจบประโยค และข้อความไทยจำนวนมากไม่มีช่องว่างที่ปกติใช้คั่นประโยค เช่น ข้อความจากระบบรู้จำเสียงพูด
+เราปรับแต่ง (fine-tune) encoder ตระกูล multilingual E5 ให้ให้คะแนนหนึ่งค่าต่อหนึ่ง token ว่าประโยคจบภายใน token นั้นหรือไม่
+เทรนด้วยข้อมูลที่ใช้เชิงพาณิชย์ได้ โดยแสดงข้อความในสามรูปแบบ (เขียนปกติ ไม่มีช่องว่าง และไม่มีทั้งช่องว่างและเครื่องหมายวรรคตอน)
+แล้วกลั่นความรู้ (distill) จากโมเดลใหญ่ลงโมเดลเล็กผ่านความน่าจะเป็นของโมเดลใหญ่บนเอกสารเว็บ 500,000 ชิ้น
+บนชุดทดสอบการตัดประโยค 12 ชุดของ OpenThai2.0-NLP-Core-Benchmark โมเดล large ได้ boundary F1 81.7 และโมเดล base ได้ 79.1
+เทียบกับ 78.6 ของ OpenThai2.0-NLP-Core-Lite และ 77.5 ของ SaT-12l-sm ที่ปรับ threshold แล้ว ส่วนโมเดล small ขนาด 46\,MB ได้ 77.3
+ทั้งสามโมเดลรันบนรันไทม์ Rust ของ thai-nlp ที่ไม่มี dependency ภายนอก ด้วยน้ำหนัก 8 บิต และได้คะแนนต่างจาก checkpoint ของ PyTorch ไม่เกิน 0.3
+โมเดลทั้งหมดเผยแพร่แบบสาธารณะภายใต้สัญญาอนุญาต CC~BY-SA~4.0 และรายงานนี้บันทึกสิ่งที่ลองแล้วไม่ได้ผลไว้ด้วย
+\end{abstract}
+
+\section{โจทย์}
+คนเขียนภาษาไทยมักเว้นวรรคในตำแหน่งที่ภาษาอังกฤษจะจบประโยค แต่ก็เว้นวรรคระหว่างอนุประโยค หน้าคำเชื่อม และรอบตัวเลขด้วย
+ช่องว่างจึงเป็นสัญญาณที่อ่อน ข้อความจากระบบรู้จำเสียงพูด แชต หรือ OCR มักไม่มีช่องว่างเลย และไม่มีเครื่องหมายวรรคตอนด้วย
+ตัวตัดประโยคที่ใช้งานจริงได้จึงต้องหาจุดจบประโยคจากตัวคำเอง
+
+เราวัดผลด้วยส่วนการตัดประโยคของ OpenThai2.0-NLP-Core-Benchmark~1.0 (iApp Technology)
+ประกอบด้วยข้อมูลสี่แหล่ง (ALT, UD Thai-PUD, sukity, OPUS-100) แต่ละแหล่งมีสามรูปแบบ คือ เขียนปกติ ตัดช่องว่างออก
+และแบบ ``คล้ายเสียงพูด'' ที่ตัดทั้งช่องว่างและเครื่องหมายวรรคตอนออก
+จุดตัดหนึ่งจุดนับว่าถูกเมื่อตำแหน่งของมัน (นับเป็นจำนวนตัวอักษรที่ไม่ใช่ช่องว่าง) ตรงกับจุดจบประโยคใน gold
+คะแนนคือ boundary F1 และคะแนนสรุปคือค่าเฉลี่ยของ 12 ชุด
+ตัวให้คะแนนของเราให้ผลตรงกับคะแนนที่ benchmark เผยแพร่ไว้สำหรับ baseline แบบตัดตามช่องว่างทุกตำแหน่งบน ALT, PUD และ OPUS-100 และต่างไม่เกิน 0.5 บน sukity
+ชุด OPUS-100 เราสร้างใหม่จาก \texttt{Helsinki-NLP/opus-100} ตามสูตรของ benchmark เอง และค่า SHA-256 ตรงกับ checksum ที่ benchmark เผยแพร่
+
+\section{วิธีการ}
+\paragraph{โมเดล}
+encoder ที่ผ่านการ pretrain แล้ว (multilingual-e5-large, -base หรือ -small) ต่อด้วยชั้น linear ที่ให้ logit หนึ่งค่าต่อ subword token
+เป้าหมายของ token เป็น 1 เมื่อประโยคจบภายใน token นั้น ข้อความยาวอ่านเป็นหน้าต่างละ 256 token ซ้อนกัน 96 token
+แต่ละ token ใช้ logit จากหน้าต่างที่มันอยู่ห่างขอบอย่างน้อย 48 token
+จุดตัดวางหลัง token ที่ logit เกิน threshold และมากที่สุดในช่วงสี่ token ทั้งสองข้าง
+threshold เป็นค่าเดียวที่เลือกแยกต่อโมเดล และเลือกจากข้อมูลชุดพัฒนา (development) เท่านั้น
+
+\paragraph{สามรูปแบบ}
+เอกสารเทรนแต่ละชิ้นจะถูกแสดงสลับกันในสามรูปแบบ คือ ตามต้นฉบับ ตัดช่องว่างและเครื่องหมายวรรคตอนออก หรือต่อประโยคด้วยช่องว่างหนึ่งช่อง
+รูปแบบเว้นวรรคนี้ใช้เฉพาะเมื่อในประโยคมีช่องว่างอยู่แล้ว มิฉะนั้นช่องว่างทุกช่องในข้อความเทรนจะเป็นจุดจบประโยค
+และโมเดลก็เรียนรู้แบบนั้นจริง ๆ คือตัดตรงช่องว่างกลางประโยคในข้อความทดสอบ (โมเดลรุ่นก่อนหน้าตัดผิดบน sukity 339 จุด และทั้งหมดอยู่ตรงช่องว่าง)
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\footnotesize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=11mm, text width=31mm, fill=#1},
+  box/.default=blue!6, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (gold) {ข้อมูลที่มี label\\TUD, ALT, scb-mt-en-th,\\Tatoeba, Wikipedia,\\wisesight};
+\node[box, below=of gold] (syn) {เอกสารสังเคราะห์\\Qwen3-8B, 24 แนว};
+\node[box=orange!12, right=of gold, yshift=-8mm] (teach) {ครู\\e5-large, 3 รูปแบบ\\dev 83.0};
+\node[box, right=of teach] (web) {FineWeb-2 ภาษาไทย\\กรองสแปม เว็บผู้ใหญ่\\และข้อความซ้ำชุดทดสอบ};
+\node[box=orange!12, below=of web] (soft) {ความน่าจะเป็นของครู\\บนเอกสาร 500k ชิ้น};
+\node[box=green!10, left=of soft] (stud) {นักเรียน\\e5-base, e5-small};
+\node[box=gray!12, below=of stud] (rust) {นำเข้า Rust\\ตัด vocabulary\\น้ำหนัก 8 บิต};
+\node[box=gray!12, left=of rust] (cli) {\texttt{thai-nlp sent}\\std ล้วน ใช้ทุก core};
+\draw[arr] (gold) -- (teach); \draw[arr] (syn) -- (teach);
+\draw[arr] (web) -- (soft); \draw[arr] (teach) -- (soft);
+\draw[arr] (soft) -- (stud); \draw[arr] (syn.south east) ++(0,2mm) -- ++(3mm,0) |- (stud.west);
+\draw[arr] (stud) -- (rust); \draw[arr] (rust) -- (cli);
+\end{tikzpicture}
+\caption{ขั้นตอนการเทรน ครูเรียนจากข้อมูลที่มี label และข้อมูลสังเคราะห์ ความน่าจะเป็นของครูบนข้อความเว็บที่กรองแล้ว
+ใช้เทรนนักเรียนที่เล็กกว่าร่วมกับข้อมูลที่มี label และข้อมูลสังเคราะห์ ทุกโมเดลนำเข้ารันไทม์ Rust}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{ข้อมูล}
+ใช้เฉพาะข้อมูลที่สัญญาอนุญาตให้ใช้เชิงพาณิชย์ได้ (ตารางที่~\ref{tab:data})
+เอกสารในชุดที่มี label ซึ่งมีประโยคของชุดทดสอบอยู่ และบทความ ALT ที่อยู่ในชุดทดสอบของ benchmark ถูกตัดออก
+แหล่งที่รู้เพียงจุดจบย่อหน้า (Wikipedia, wisesight) จะไม่เทรนตำแหน่งภายในย่อหน้า
+เพื่อให้ครอบคลุมแนวการเขียนที่ชุดข้อมูลมี label ขาดไป เราให้ Qwen3-8B เขียนเอกสารสั้น 7,686 ชิ้นใน 24 แนว
+(ข่าว กฎหมาย กลอน เนื้อเพลง แชต ซับไตเติล รีวิว ฯลฯ) พร้อมจุดแบ่งประโยค
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+แหล่งข้อมูล & สัญญาอนุญาต & การใช้งาน \\
+\midrule
+UD Thai-TUD train & CC BY-SA 4.0 & ประโยค gold \\
+ALT Parallel Corpus train (ไม่รวมบทความชุดทดสอบ) & CC BY 4.0 & ประโยค gold \\
+scb-mt-en-th-2020 (คู่ประโยคเดี่ยว 100k คู่) & CC BY-SA 4.0 & ประโยค gold \\
+Tatoeba (ภาษาไทย จัดกลุ่มเป็นเอกสาร) & CC BY 2.0 FR & ประโยค gold \\
+Thai Wikipedia, wisesight-sentiment & CC BY-SA 4.0, CC0 & เฉพาะจุดจบย่อหน้า \\
+เอกสารสังเคราะห์ (Qwen3-8B) & โมเดล Apache 2.0 & 7,686 ชิ้น (ภายหลังเพิ่ม 13,451) \\
+FineWeb-2 ภาษาไทย & ODC-By & label จากครู 200k--500k ชิ้นต่อรอบ \\
+\bottomrule
+\end{tabular}
+\caption{ข้อมูลเทรน ไม่ใช้ข้อมูลชุดทดสอบของ benchmark และไม่ใช้คลังข้อมูลที่ห้ามใช้เชิงพาณิชย์ (BEST, ORCHID, TED, LST20)}
+\label{tab:data}
+\end{table}
+
+\paragraph{การกลั่นความรู้}
+โมเดล large ติด label ให้เอกสาร FineWeb-2 ภาษาไทยยาว 200 ถึง 3,000 ตัวอักษรที่เป็นภาษาไทยเป็นส่วนใหญ่
+หลังตัดหน้าเว็บสแปม การพนัน และเว็บผู้ใหญ่ รวมถึงเอกสารทุกชิ้นที่มีข้อความยาว 16 ตัวอักษรซ้ำกับประโยคในชุดทดสอบ
+ตอนแรกเราใช้ label แบบแข็ง (logit เกิน 0.5 คือจุดจบ ต่ำกว่า $-3$ คือไม่ใช่ ที่เหลือไม่นำมาเทรน)
+สำหรับโมเดล small การใช้ความน่าจะเป็นของครูได้ผลดีกว่า โดยเป้าหมายของนักเรียนที่แต่ละ token คือ $\sigma(z_{\text{ครู}})$
+ใช้ทุกตำแหน่งที่ logit ของครูสูงกว่า $-6$
+
+\paragraph{การเทรน}
+ใช้ NVIDIA L4 (Google Colab) batch 32 ด้วย bfloat16 autocast และ AdamW โดยให้ learning rate ของ head ใหม่สูงกว่า
+\textbf{Large:} เทรน 2 epoch จาก multilingual-e5-large (learning rate $2\times10^{-5}$) ด้วยข้อมูลที่มี label และข้อมูลสังเคราะห์
+\textbf{Base:} เทรน 3 epoch จาก multilingual-e5-base ด้วยข้อมูลชุดเดียวกัน แล้วเทรนต่ออีก 1 epoch โดยเพิ่มเอกสารเว็บ 200,000 ชิ้นที่ครูติด label
+\textbf{Small:} เทรน 1 epoch ด้วยเอกสาร 200,000 ชิ้นที่ติด label แบบแข็ง แล้วอีก 2 epoch บนเอกสาร 500,000 ชิ้นด้วยความน่าจะเป็นของครู (learning rate $5\times10^{-5}$)
+
+\section{ผลลัพธ์}
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+ระบบ & พารามิเตอร์ & เฉลี่ย 12 ชุด & เขียนปกติ & ไม่มีช่องว่าง & ไม่มีช่องว่าง/วรรคตอน \\
+\midrule
+thai-nlp-sent-large (ของเรา) & 353M & \best{81.7} & \best{84.4} & \best{81.1} & \best{79.7} \\
+thai-nlp-sent-base (ของเรา) & 122M & 79.1 & 83.7 & 77.4 & 76.2 \\
+OpenThai2.0-NLP-Core-Lite & 26.5M & 78.6 & 84.2 & 76.6 & 75.1 \\
+SaT-12l-sm ปรับ threshold & 277M & 77.5 & \best{84.6}$^\dagger$ & 74.6 & 73.2 \\
+thai-nlp-sent-small (ของเรา) & 40M & 77.3 & 82.7 & 75.3 & 73.9 \\
+SaT-12l-sm ค่าเริ่มต้น & 277M & 74.6 & 85.3$^\dagger$ & 70.8 & 67.6 \\
+PyThaiNLP CRFCut & -- & 22.4 & 58.4 & 8.8 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Boundary F1 บนชุดทดสอบ 12 ชุด (เฉลี่ย 4 ชุดต่อรูปแบบ) คะแนนของระบบอื่นมาจากผลที่ benchmark เผยแพร่
+จำนวนพารามิเตอร์นับตามที่ปล่อยจริง (โมเดลของเรานับหลังตัด vocabulary) $^\dagger$SaT นำในข้อความเขียนปกติ เพราะเทรนจากหลายภาษาที่มีช่องว่าง}
+\label{tab:main}
+\end{table}
+
+ตารางที่~\ref{tab:main} และภาพที่~\ref{fig:size} แสดงผลหลัก โมเดล large นำ OpenThai2.0-NLP-Core-Lite 3.1 คะแนนในค่าเฉลี่ย
+แยกเป็น 0.2 ในข้อความเขียนปกติ 4.5 ในข้อความไม่มีช่องว่าง และ 4.6 ในข้อความไม่มีทั้งช่องว่างและเครื่องหมายวรรคตอน
+โมเดล base นำ 0.5 แต่ตาม 0.5 ในข้อความเขียนปกติ ส่วนโมเดล small ยังต่ำกว่า 1.3
+เมื่อแยกตามชุด (ภาพที่~\ref{fig:perset} และตารางที่~\ref{tab:perset}) คะแนนที่เพิ่มมาจาก ALT และ PUD
+ส่วน sukity ซึ่งมีกลอนและเนื้อเพลง เป็นแหล่งเดียวที่ Core-Lite ยังนำอยู่
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}\includegraphics[width=\linewidth]{size_vs_f1}
+\caption{ความแม่นเทียบกับขนาด}\label{fig:size}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\linewidth}\includegraphics[width=\linewidth]{dev_test}
+\caption{คะแนนชุดพัฒนาและชุดทดสอบของหกโมเดล}\label{fig:devtest}\end{subfigure}
+\caption{(ก) boundary F1 เฉลี่ยบนชุดทดสอบ 12 ชุดเทียบกับจำนวนพารามิเตอร์ เส้นประคือ Core-Lite
+(ข) ค่าเฉลี่ยชุดพัฒนา (9 ชุด) และชุดทดสอบ (12 ชุด) ของโมเดลที่เราวัดบนชุดทดสอบ ส่วนต่างอยู่ที่ 1.3 ถึง 1.9}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{per_set}
+\caption{Boundary F1 แยกตามชุดทดสอบและรูปแบบข้อความ}
+\label{fig:perset}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ชุด & large & base & small & Core-Lite & SaT ปรับแล้ว \\
+\midrule
+ALT & 91.9 / 90.0 / 87.0 & 92.0 / 88.3 / 85.1 & 90.6 / 85.4 / 83.1 & 87.1 / 81.9 / 79.3 & 89.1 / 79.3 / 76.0 \\
+PUD & 90.7 / 86.7 / 85.7 & 89.2 / 83.2 / 82.4 & 88.1 / 79.0 / 77.5 & 87.6 / 78.0 / 76.2 & 88.1 / 78.0 / 76.1 \\
+sukity & 79.8 / 79.5 / 78.8 & 78.8 / 74.2 / 72.6 & 78.9 / 72.5 / 70.4 & 88.7 / 80.8 / 79.2 & 86.4 / 76.8 / 74.6 \\
+OPUS-100 & 75.1 / 68.2 / 67.3 & 74.8 / 64.0 / 64.6 & 73.2 / 64.2 / 64.5 & 73.2 / 65.6 / 65.5 & 74.9 / 64.2 / 66.1 \\
+\bottomrule
+\end{tabular}}
+\caption{Boundary F1 แยกตามชุดทดสอบ แต่ละช่องคือ เขียนปกติ / ไม่มีช่องว่าง / ไม่มีช่องว่างและเครื่องหมายวรรคตอน}
+\label{tab:perset}
+\end{table}
+
+\paragraph{เส้นทางสู่ผลลัพธ์}
+ตารางที่~\ref{tab:progress} ไล่ตามงานบน ALT, PUD และ sukity ตัวตัดแบบกฎและโมเดล linear รับมือข้อความเขียนปกติได้
+แต่ข้อความไม่มีช่องว่างไม่ได้ CNN ระดับตัวอักษรก็ไม่ช่วย
+Transformer ที่เทรนบน CPU ด้วยโค้ด Rust ของเราเอง (e5-small, เอกสาร 6,000 แล้ว 18,000 ชิ้น) ปิดช่องว่างไปได้มาก
+และการเทรน encoder ที่ใหญ่ขึ้นบน GPU ปิดส่วนที่เหลือ บนชุดเต็ม 12 ชุด การสลับสามรูปแบบพร้อมการแก้รูปแบบเว้นวรรค
+(g2 $\to$ g3: $+0.55$ บนชุดทดสอบ) ครูที่ใหญ่ขึ้น ($+4.1$) และการกลั่นความรู้ พาโมเดลมาถึงตารางที่~\ref{tab:main}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+โมเดล (ALT, PUD, sukity) & เขียนปกติ & ไม่มีช่องว่าง & ไม่มีช่องว่าง/วรรคตอน \\
+\midrule
+กฎ (\texttt{sent\_tokenize}) & 13.3 & 4.1 & 0.0 \\
+โมเดล linear (averaged perceptron) & 65.2 & 48.0 & 46.0 \\
+CNN ระดับตัวอักษร & 69.3 & 47.8 & 46.3 \\
+e5-small เทรนด้วย Rust บน CPU & 76.1 & 67.9 & 65.3 \\
+e5-base บน GPU รอบแรก & 80.5 & 78.7 & 76.6 \\
+thai-nlp-sent-large & 87.5 & 85.4 & 83.8 \\
+OpenThai2.0-NLP-Core-Lite & 87.8 & 80.2 & 78.2 \\
+\bottomrule
+\end{tabular}
+\caption{ความคืบหน้าบนสามแหล่งที่วัดตลอดการพัฒนา (เฉลี่ยสามแหล่งต่อรูปแบบ)}
+\label{tab:progress}
+\end{table}
+
+\section{รันไทม์ Rust}
+thai-nlp เป็นไลบรารี Rust ที่ไม่มี dependency นอกเหนือจาก standard library
+เราเขียน encoder แบบ XLM-R/BERT ตัวตัดคำย่อย (ได้ token ตรงกับตัวทางการ 99.86\% จาก 5,000 บรรทัด) และตัวนำเข้า checkpoint จาก Hugging Face เอง
+hidden state ตรงกับผลอ้างอิงจาก NumPy โดยต่างไม่เกิน $10^{-6}$
+ตัวนำเข้าตัด vocabulary ให้เหลือ 48,221 ชิ้นที่ข้อความไทยใช้ และเก็บน้ำหนักเป็นบล็อกละ 32 ค่า
+มีตัวคูณ float หนึ่งค่า (ค่าสัมบูรณ์สูงสุดหารด้วย 127) และจำนวนเต็ม 8 บิต แล้วแปลงกลับตอนโหลด
+หน้าต่างข้อความถูกประมวลผลบนทุก CPU core
+บน ALT validation แบบไม่มีช่องว่าง โมเดล 8 บิตได้ 88.8, 87.7 และ 85.0 (large, base, small) เทียบกับ 88.7, 87.4 และ 85.0 ใน PyTorch
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+โมเดล & ไฟล์ (8 บิต) & ตัวอักษร/วินาที, 4 core & เฉลี่ย 12 ชุด \\
+\midrule
+thai-nlp-sent-large & 397 MB & $\approx$160 & 81.7 \\
+thai-nlp-sent-base & 138 MB & $\approx$700 & 79.1 \\
+thai-nlp-sent-small & 46 MB & $\approx$3,300 & 77.3 \\
+\bottomrule
+\end{tabular}
+\caption{ขนาดและความเร็วของรันไทม์ Rust บน CPU x86-64 แบบ 4 core
+Core-Lite รายงานราว 25,000 ตัวอักษรต่อวินาทีบน thread เดียว ทีละบรรทัด ด้วย ONNX Runtime
+แม้เงื่อนไขการวัดต่างกัน แต่ Core-Lite เร็วกว่าและเล็กกว่ามาก}
+\label{tab:speed}
+\end{table}
+
+\section{สิ่งที่ลองแล้วไม่ได้ผล}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Self-training:} เทรนโมเดล base ต่อด้วยข้อความเว็บที่มันติด label เอง (g4) คะแนนชุดพัฒนาได้ 79.3 เทียบกับเดิม 79.4
+\item \textbf{เทรนปิดท้ายด้วยข้อมูล gold อย่างเดียว:} เทรนอีก 1 epoch ด้วยข้อมูลที่มี label อย่างเดียวหลังกลั่นความรู้ ทำให้โมเดล small ลดจาก 79.7 เหลือ 79.2 บนชุดพัฒนา
+\item \textbf{ตัดโมเดล base เหลือ 6 ชั้น} (เก็บชั้นเว้นชั้น แล้วกลั่นความรู้ 1 epoch) ได้เพียง 76.0 บนชุดพัฒนา ต่ำกว่าโมเดล small
+\item \textbf{เพิ่มข้อมูลแบบเดิม:} เอกสารเว็บอีก 500,000 ชิ้นและเอกสารสังเคราะห์ 13,451 ชิ้นในแนวที่โมเดล small พลาด
+ดันคะแนนชุดพัฒนาจาก 79.2 เป็น 79.7 แต่ชุดทดสอบได้เพียง 77.5 ยังต่ำกว่า Core-Lite และไม่ได้เก็บโมเดลนั้นไว้
+\item \textbf{กับดักสองข้อ:} transformers รุ่นใหม่โหลด checkpoint ตาม dtype ที่บันทึกไว้ การเทรนต่อจากไฟล์ float16 จึงเทรนแบบ float16 และ loss เป็น NaN ตั้งแต่ขั้นแรก
+และครูที่รันด้วย bfloat16 ให้ logit ที่ไม่ใช่ตัวเลขจำกัดกับเอกสารเว็บ 341 จาก 500,000 ชิ้น สคริปต์ที่เผยแพร่จัดการทั้งสองกรณีแล้ว
+\end{itemize}
+
+\section{ข้อจำกัด}
+\begin{itemize}\setlength\itemsep{1pt}
+\item คะแนนของ Core-Lite มาจากผลที่ benchmark เผยแพร่ เราไม่ได้รันซ้ำ และไม่ได้ทดสอบนัยสำคัญทางสถิติ ขณะที่ Core-Lite รายงาน paired bootstrap สำหรับการเปรียบเทียบของตนเอง
+\item ระหว่างพัฒนา เราวัดหกโมเดลบนชุดทดสอบ (ภาพที่~\ref{fig:devtest}) threshold มาจากชุดพัฒนาทุกครั้ง
+โมเดล large และ base วัดคนละครั้งเดียวที่ threshold ที่เลือกไว้ ส่วนโมเดล small วัดสองตัว และปล่อยตัวแรก (77.3)
+\item Core-Lite เป็นเครือข่ายเดียวขนาด 26.5M พารามิเตอร์ที่ทำได้เจ็ดงาน เราเปรียบเทียบเฉพาะการตัดประโยค ซึ่งโมเดลของเราใหญ่กว่าและช้ากว่า
+\item กลอนและเนื้อเพลงที่แบ่งทีละบรรทัด (sukity) ยังเป็นจุดอ่อนที่สุด ส่วน gold ของ OPUS-100 อิงตามบรรทัดซับไตเติล ทุกระบบจึงได้คะแนนต่ำในชุดนี้
+\end{itemize}
+
+\section{การเผยแพร่}
+โมเดล (CC BY-SA 4.0): \url{https://huggingface.co/JonusNattapong/thai-nlp-sent-large}, \texttt{-base} และ \texttt{-small}
+แต่ละ repo มี checkpoint ของ PyTorch โมเดล Rust แบบ 8 บิต คะแนนชุดทดสอบแยกชุด และคะแนนชุดพัฒนาต่อ epoch
+โค้ด สคริปต์เทรน (\texttt{bench/sentence/gpu/}) และขั้นตอนทำซ้ำผล: \url{https://github.com/dek1billiontoken/thai-nlp}
+\begin{center}\small
+\texttt{THAI\_NLP\_SENT\_MODEL=sentence-q8.model thai-nlp sent} ``สวัสดีครับ วันนี้อากาศดีมาก''
+\end{center}
+
+\end{document}

@@ -1,0 +1,280 @@
+% Build: xelatex report-en.tex (twice). Figures: python figures.py
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\newfontfamily\thaifont{Noto Sans Thai}[Script=Thai,Scale=0.92]
+\newcommand{\thai}[1]{{\thaifont\XeTeXlinebreaklocale "th"#1}}
+\usepackage{graphicx,booktabs,amsmath,xcolor,caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{fig/en/}}
+\newcommand{\best}[1]{\textbf{#1}}
+
+\title{Thai Sentence Segmentation for Text With and Without Spaces:\\
+Distilled Transformers in a Pure Rust Runtime}
+\author{thai-nlp contributors\\
+\small\url{https://github.com/dek1billiontoken/thai-nlp}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Thai marks no sentence end, and much Thai text arrives without the spaces that usually separate sentences, for
+example from speech recognition. We fine-tune multilingual E5 encoders to give one logit per token that says
+whether a sentence ends inside it, train on commercially usable data shown in three forms (as written, without
+spaces, without spaces or punctuation), and distil the large model into smaller ones through its probabilities on
+500,000 web documents. On the twelve sentence sets of OpenThai2.0-NLP-Core-Benchmark, the large model reaches
+81.7 boundary F1 and the base model 79.1, against 78.6 for OpenThai2.0-NLP-Core-Lite and 77.5 for a tuned
+SaT-12l-sm. A 46\,MB small model reaches 77.3. All three run in thai-nlp's dependency-free Rust runtime with
+8-bit weights, within 0.3 F1 of the PyTorch checkpoints. The models are public under CC~BY-SA~4.0; we also report
+what did not work.
+\end{abstract}
+
+\section{Problem}
+A Thai writer usually leaves a space where an English writer would end a sentence, but also between clauses,
+before conjunctions and around numbers, so a space is a weak cue. Text from speech recognition, chat or OCR often
+has no spaces at all, and no punctuation either. A segmenter for real use therefore has to find sentence ends
+from the words themselves.
+
+We measure this on the sentence part of OpenThai2.0-NLP-Core-Benchmark~1.0
+(iApp Technology): four sources (ALT, UD Thai-PUD, sukity, OPUS-100), each in three forms: as written, with
+whitespace removed, and ``speech-like'' with whitespace and punctuation removed. A boundary counts when its
+position, counted in non-whitespace characters, matches a gold sentence end; the score is boundary F1, and the
+summary is the mean over the twelve sets. Our scorer reproduces the benchmark's published scores of its
+whitespace baseline exactly on ALT, PUD and OPUS-100 and within 0.5 on sukity. The OPUS-100 sets were rebuilt from
+\texttt{Helsinki-NLP/opus-100} with the benchmark's own recipe; their SHA-256 match its checksums.
+
+\section{Method}
+\paragraph{Model.} A pretrained encoder (multilingual-e5-large, -base or -small) with a linear layer giving one
+logit per subword token. The target of a token is 1 when a sentence ends inside it. Long text is read in windows of
+256 tokens that overlap by 96; each token keeps the logit from the window where it is at least 48 tokens from an
+edge. A boundary is placed after a token whose logit passes a threshold and is the largest within four tokens on
+either side. The threshold is the only setting chosen per model, always on development data.
+
+\paragraph{Three forms.} Every training document is shown in one of three forms in turn: as given; with
+whitespace and punctuation removed; or with its sentences joined by a single space. The spaced form is used only
+when the sentences already contain spaces inside them: otherwise every space in the training text would be a
+sentence end, and the model learnt exactly that, splitting at the inner spaces of test text (an earlier model made
+all of its 339 false splits on sukity at spaces).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\footnotesize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=11mm, text width=30mm, fill=#1},
+  box/.default=blue!6, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (gold) {Labelled data\\TUD, ALT, scb-mt-en-th,\\Tatoeba, Wikipedia,\\wisesight};
+\node[box, below=of gold] (syn) {Synthetic documents\\Qwen3-8B, 24 registers};
+\node[box=orange!12, right=of gold, yshift=-8mm] (teach) {Teacher\\e5-large, 3 forms\\dev 83.0};
+\node[box, right=of teach] (web) {FineWeb-2 Thai\\filtered: spam, adult,\\test overlap};
+\node[box=orange!12, below=of web] (soft) {Teacher probabilities\\on 500k documents};
+\node[box=green!10, left=of soft] (stud) {Students\\e5-base, e5-small};
+\node[box=gray!12, below=of stud] (rust) {Rust import\\vocabulary pruning,\\8-bit weights};
+\node[box=gray!12, left=of rust] (cli) {\texttt{thai-nlp sent}\\std only, all cores};
+\draw[arr] (gold) -- (teach); \draw[arr] (syn) -- (teach);
+\draw[arr] (web) -- (soft); \draw[arr] (teach) -- (soft);
+\draw[arr] (soft) -- (stud); \draw[arr] (syn.south east) ++(0,2mm) -- ++(3mm,0) |- (stud.west);
+\draw[arr] (stud) -- (rust); \draw[arr] (rust) -- (cli);
+\end{tikzpicture}
+\caption{Training pipeline. The teacher learns from labelled and synthetic text; its probabilities on filtered
+web text train the smaller students together with the labelled and synthetic data; every model is imported into the Rust
+runtime.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Data.} Only data whose licences allow commercial use (Table~\ref{tab:data}). Documents of the labelled
+sets that contain a benchmark test sentence, and ALT articles of the benchmark's test split, were removed. Where
+only paragraph ends are known (Wikipedia, wisesight), positions inside a paragraph are not trained on. To cover
+registers the labelled sets lack, Qwen3-8B wrote 7,686 short documents in 24 registers (news, law, poems, lyrics,
+chat, subtitles, reviews, \ldots) with their sentence breaks.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Source & Licence & Use \\
+\midrule
+UD Thai-TUD train & CC BY-SA 4.0 & gold sentences \\
+ALT Parallel Corpus train (no test article) & CC BY 4.0 & gold sentences \\
+scb-mt-en-th-2020 (100k one-sentence pairs) & CC BY-SA 4.0 & gold sentences \\
+Tatoeba (Thai, grouped into documents) & CC BY 2.0 FR & gold sentences \\
+Thai Wikipedia, wisesight-sentiment & CC BY-SA 4.0, CC0 & paragraph ends only \\
+Synthetic documents (Qwen3-8B) & Apache 2.0 model & 7,686 (+13,451 later) documents \\
+FineWeb-2 Thai & ODC-By & teacher labels, 200k--500k documents per run \\
+\bottomrule
+\end{tabular}
+\caption{Training data. No benchmark test data and no non-commercial corpus (BEST, ORCHID, TED, LST20).}
+\label{tab:data}
+\end{table}
+
+\paragraph{Distillation.} The large model labels FineWeb-2 Thai documents of 200 to 3,000 characters, mostly Thai,
+after spam, gambling and adult pages and every document sharing a 16-character run with a test sentence are
+dropped. We first used hard labels (logit above 0.5 is an end, below $-3$ is not, the rest is ignored); for the
+small model the teacher's probabilities worked better: the student's target for a token is
+$\sigma(z_{\text{teacher}})$, kept wherever the teacher's logit is above $-6$.
+
+\paragraph{Training.} NVIDIA L4 (Google Colab), batch 32, bfloat16 autocast, AdamW with a larger rate for the new
+head.
+\textbf{Large:} two epochs from multilingual-e5-large (learning rate $2\times10^{-5}$) on labelled and synthetic data.
+\textbf{Base:} three epochs from multilingual-e5-base on the same data, then one epoch adding 200,000 teacher-labelled
+web documents.
+\textbf{Small:} one epoch with 200,000 hard-labelled documents, then two epochs on 500,000 documents with the
+teacher's probabilities (learning rate $5\times10^{-5}$).
+
+\section{Results}
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+System & Params & Mean of 12 & As written & No spaces & No spaces/punct. \\
+\midrule
+thai-nlp-sent-large (ours) & 353M & \best{81.7} & \best{84.4} & \best{81.1} & \best{79.7} \\
+thai-nlp-sent-base (ours) & 122M & 79.1 & 83.7 & 77.4 & 76.2 \\
+OpenThai2.0-NLP-Core-Lite & 26.5M & 78.6 & 84.2 & 76.6 & 75.1 \\
+SaT-12l-sm, threshold tuned & 277M & 77.5 & \best{84.6}$^\dagger$ & 74.6 & 73.2 \\
+thai-nlp-sent-small (ours) & 40M & 77.3 & 82.7 & 75.3 & 73.9 \\
+SaT-12l-sm, default & 277M & 74.6 & 85.3$^\dagger$ & 70.8 & 67.6 \\
+PyThaiNLP CRFCut & -- & 22.4 & 58.4 & 8.8 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Boundary F1 on the twelve test sets (mean of four sets per form). Other systems: the benchmark's
+published results. Parameters as shipped (our models after vocabulary pruning). $^\dagger$SaT leads on text as
+written; it was trained on many languages with spaces.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} and Figure~\ref{fig:size} give the main results. The large model leads OpenThai2.0-NLP-Core-Lite
+by 3.1 on the mean: 0.2 on text as written, 4.5 without spaces and 4.6 without spaces or punctuation. The base
+model leads by 0.5, trailing by 0.5 on text as written. The small model stays 1.3 below. Per set
+(Figure~\ref{fig:perset}, Table~\ref{tab:perset}), the gains come from ALT and PUD; sukity, which holds poems and
+lyrics, is the one source where Core-Lite stays ahead.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}\includegraphics[width=\linewidth]{size_vs_f1}
+\caption{Accuracy against size.}\label{fig:size}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\linewidth}\includegraphics[width=\linewidth]{dev_test}
+\caption{Development and test scores of six models.}\label{fig:devtest}\end{subfigure}
+\caption{(a) Mean boundary F1 on the twelve test sets against parameters; dashed: Core-Lite. (b) Development mean
+(nine sets) and test mean (twelve sets) of the models we scored on test; the gap is 1.3 to 1.9.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{per_set}
+\caption{Boundary F1 per test set and form.}
+\label{fig:perset}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Set & large & base & small & Core-Lite & SaT tuned \\
+\midrule
+ALT & 91.9 / 90.0 / 87.0 & 92.0 / 88.3 / 85.1 & 90.6 / 85.4 / 83.1 & 87.1 / 81.9 / 79.3 & 89.1 / 79.3 / 76.0 \\
+PUD & 90.7 / 86.7 / 85.7 & 89.2 / 83.2 / 82.4 & 88.1 / 79.0 / 77.5 & 87.6 / 78.0 / 76.2 & 88.1 / 78.0 / 76.1 \\
+sukity & 79.8 / 79.5 / 78.8 & 78.8 / 74.2 / 72.6 & 78.9 / 72.5 / 70.4 & 88.7 / 80.8 / 79.2 & 86.4 / 76.8 / 74.6 \\
+OPUS-100 & 75.1 / 68.2 / 67.3 & 74.8 / 64.0 / 64.6 & 73.2 / 64.2 / 64.5 & 73.2 / 65.6 / 65.5 & 74.9 / 64.2 / 66.1 \\
+\bottomrule
+\end{tabular}}
+\caption{Per-set boundary F1 on the test sets; each cell gives as written / no spaces / no spaces or
+punctuation.}
+\label{tab:perset}
+\end{table}
+
+\paragraph{How we got there.} Table~\ref{tab:progress} follows the work on ALT, PUD and sukity. A rule-based
+splitter and a linear model handle text as written but not text without spaces; a character CNN does not change
+that. A transformer trained on CPU in our own Rust code (e5-small, 6,000 then 18,000 documents) closed most of the
+gap, and GPU training of larger encoders closed the rest. On the full twelve sets, rotating the three forms with
+the spaced-form fix (g2 $\to$ g3: $+0.55$ on test), the larger teacher ($+4.1$) and distillation brought the
+models to Table~\ref{tab:main}.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Model (ALT, PUD, sukity) & As written & No spaces & No spaces/punct. \\
+\midrule
+Rules (\texttt{sent\_tokenize}) & 13.3 & 4.1 & 0.0 \\
+Linear model (averaged perceptron) & 65.2 & 48.0 & 46.0 \\
+Character CNN & 69.3 & 47.8 & 46.3 \\
+e5-small, trained in Rust on CPU & 76.1 & 67.9 & 65.3 \\
+e5-base, GPU, first run & 80.5 & 78.7 & 76.6 \\
+thai-nlp-sent-large & 87.5 & 85.4 & 83.8 \\
+OpenThai2.0-NLP-Core-Lite & 87.8 & 80.2 & 78.2 \\
+\bottomrule
+\end{tabular}
+\caption{Progress on the three sources scored throughout development (mean of the three per form).}
+\label{tab:progress}
+\end{table}
+
+\section{Rust runtime}
+thai-nlp is a Rust library with no dependency outside the standard library. We wrote the XLM-R/BERT encoder,
+its tokenizer (identical tokens to the official one on 99.86\% of 5,000 corpus lines) and an importer for Hugging
+Face checkpoints; hidden states match a NumPy reference within $10^{-6}$. The importer prunes the vocabulary to the
+48,221 pieces Thai text uses and stores weights in blocks of 32 values with one float scale (absolute maximum over
+127) and 8-bit integers, dequantized at load. Windows are scored on all CPU cores. On ALT validation without
+spaces, the 8-bit models score 88.8, 87.7 and 85.0 (large, base, small) against 88.7, 87.4 and 85.0 in PyTorch.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Model & File (8-bit) & Characters/s, 4 cores & Mean of 12 \\
+\midrule
+thai-nlp-sent-large & 397 MB & $\approx$160 & 81.7 \\
+thai-nlp-sent-base & 138 MB & $\approx$700 & 79.1 \\
+thai-nlp-sent-small & 46 MB & $\approx$3,300 & 77.3 \\
+\bottomrule
+\end{tabular}
+\caption{Size and speed of the Rust runtime on a 4-core x86-64 CPU. Core-Lite reports about 25,000 characters per
+second on one thread, one line per call, with ONNX Runtime; the setups differ, but it is far faster and smaller.}
+\label{tab:speed}
+\end{table}
+
+\section{What did not work}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Self-training.} Continuing a base model on web text labelled by itself (g4) left development at 79.3
+against 79.4.
+\item \textbf{Gold-only finishing.} A last epoch on labelled data alone after distillation lowered the small model
+from 79.7 to 79.2 on development.
+\item \textbf{A six-layer cut of the base model} (every second layer, then one epoch of distillation) reached 76.0
+on development, below the small model.
+\item \textbf{More of the same.} A further 500,000 web documents and 13,451 synthetic documents in the registers the
+small model missed raised it from 79.2 to 79.7 on development but only to 77.5 on test, still below Core-Lite. That
+model was not kept.
+\item \textbf{Two pitfalls.} Recent transformers releases load a checkpoint in its stored dtype, so continuing from a
+float16 export trained in float16 and the loss was NaN from the first step; and the bfloat16 teacher gave
+non-finite logits on 341 of 500,000 web documents. Both are handled in the released scripts.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Core-Lite's numbers are the benchmark's published results; we did not rerun it, and we ran no significance
+test. Core-Lite reports a paired bootstrap for its own comparisons.
+\item During development we scored six models on the test sets (Figure~\ref{fig:devtest}). Thresholds always came
+from development data, and the large and base models were each scored once at their chosen threshold; for the
+small model two candidates were scored, and the earlier (77.3) is released.
+\item Core-Lite is one 26.5M-parameter network for seven tasks; we compare only sentences, where our models are
+larger and slower.
+\item Poems and lyrics split one line at a time (sukity) remain the weakest case; OPUS-100 gold follows subtitle
+lines, so every system scores low there.
+\end{itemize}
+
+\section{Availability}
+Models (CC BY-SA 4.0): \url{https://huggingface.co/JonusNattapong/thai-nlp-sent-large},
+\texttt{-base} and \texttt{-small}, each with a PyTorch checkpoint, the 8-bit Rust model, the per-set test scores
+and the development scores per epoch. Code, training scripts (\texttt{bench/sentence/gpu/}) and the steps to
+reproduce the numbers: \url{https://github.com/dek1billiontoken/thai-nlp}.
+\begin{center}
+\texttt{THAI\_NLP\_SENT\_MODEL=sentence-q8.model thai-nlp sent} ``\thai{สวัสดีครับ วันนี้อากาศดีมาก คุณจะไปด้วยไหม}''
+\end{center}
+
+\end{document}
