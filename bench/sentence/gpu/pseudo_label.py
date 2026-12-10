@@ -1,5 +1,5 @@
 # label FineWeb-2 Thai documents with a trained teacher: confident ends, confident non-ends, rest ignored
-import os, sys, json, glob, time, torch, pyarrow.parquet as pq
+import os, sys, json, glob, math, time, torch, pyarrow.parquet as pq
 from transformers import AutoTokenizer, AutoModelForTokenClassification
 # pseudo_label.py TEACHER_DIR OUT.jsonl N FINEWEB_SHARD.parquet TEST_SENTENCES.json
 # Labels N FineWeb-2 Thai documents with a trained teacher for train.py (TN_PSEUDO_FILES).
@@ -72,6 +72,8 @@ with open(OUT, "w", encoding="utf-8") as out:
             for r, (d, s, e, lo, hi) in enumerate(bw):
                 for i in range(lo, hi): logits[d][i] = lg[r][i - s + 1]
         for d, text in enumerate(part):
+            if not all(math.isfinite(z) for z in logits[d]):
+                continue  # bfloat16 overflow on a few odd documents: a NaN target would poison training
             offs = enc["offset_mapping"][d]; sc = [(-1e30 if s == e else z) for (s, e), z in zip(offs, logits[d])]
             n = len(sc); ends, unk, soft = [], [], []
             for i, z in enumerate(sc):

@@ -184,7 +184,7 @@ python bench/sentence/gpu/score.py large sentseg/data/sentences large-test.json
 thai-nlp bert-import large sentence-q8.model --keep corpus.txt --sentence --threshold -0.5 --window 4 --q8
 ```
 
-| set | large | base | small |
+| set | large | base | small (first student) |
 |---|---|---|---|
 | alt / nospace / asr | 91.9 / 90.0 / 87.0 | 92.0 / 88.3 / 85.1 | 90.6 / 85.4 / 83.1 |
 | pud / nospace / asr | 90.7 / 86.7 / 85.7 | 89.2 / 83.2 / 82.4 | 88.1 / 79.0 / 77.5 |
@@ -198,6 +198,15 @@ models give the same F1 as the PyTorch checkpoints within 0.3 on ALT validation 
 
 The small model is `multilingual-e5-small`: one epoch on the labelled data plus 200,000 teacher-labelled
 FineWeb-2 documents with hard labels (development 76.0), then two epochs with 500,000 documents and the
-teacher's probabilities as targets (`TN_SOFT=1`, development 78.8 then 79.2). It stays 1.3 below
-OpenThai2.0-NLP-Core-Lite on the test sets, so it is not released.
+teacher's probabilities as targets (`TN_SOFT=1`, development 78.8 then 79.2; test 77.3, the column
+above). One more epoch on another 500,000 FineWeb-2 documents and 13,451 synthetic documents in the
+styles it missed (poems, lyrics, chat, reviews, subtitles), labelled by the large model, raised
+development to 79.7 and test to 77.5 (82.9 / 75.5 / 74.0 at threshold −1.0, chosen on development).
+A six-layer model cut from the base one (every second layer) reached only 76.0 on development after
+one epoch. The best small model stays 1.1 below OpenThai2.0-NLP-Core-Lite, so it is not released.
+
+When continuing from a float16 checkpoint, load it in float32 (`train.py` does): recent transformers
+releases keep the stored dtype, and training in float16 turns the loss into NaN at once. The teacher
+also gives a non-finite logit on a few hundred of 500,000 web documents in bfloat16; `pseudo_label.py`
+leaves those documents out.
 
