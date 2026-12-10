@@ -91,29 +91,39 @@ Steps in `bench/README.md` ("Multi-style segmenter").
 
 ## Sentence segmentation
 
-`thai-nlp sent` splits with rules by default. A learned model (`SentenceSegmenter`, `thai-nlp sent-train`)
-reads the words around every candidate end, whether a space follows, open quotes, the chunks before and
-after, and word clusters, so it also splits text written without spaces (chat, speech recognition):
+`thai-nlp sent` splits with rules by default. `THAI_NLP_SENT_MODEL` points it at a learned model:
+a fine-tuned transformer that runs on the pure Rust encoder (`thai-nlp-core/src/bert.rs`, 8-bit
+weights, all CPU threads), or the small linear model (`SentenceSegmenter`, `thai-nlp sent-train`).
+Both also split text written without spaces (chat, speech recognition):
 
 ```bash
-THAI_NLP_SENT_MODEL=sentence.model thai-nlp sent "สวัสดีครับ วันนี้อากาศดีมาก ผมจะไปเที่ยวทะเล คุณจะไปด้วยไหม"
+THAI_NLP_SENT_MODEL=sentence-q8.model thai-nlp sent "สวัสดีครับ วันนี้อากาศดีมาก ผมจะไปเที่ยวทะเล คุณจะไปด้วยไหม"
 # [1] สวัสดีครับ วันนี้อากาศดีมาก  [2] ผมจะไปเที่ยวทะเล  [3] คุณจะไปด้วยไหม
 ```
 
 Boundary F1 on the sentence part of
-[OpenThai2.0-NLP-Core-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-NLP-Core-Benchmark)
-(9 of its 12 sets; OPUS-100 is not distributed; mean of ALT, PUD, sukity per condition):
+[OpenThai2.0-NLP-Core-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-NLP-Core-Benchmark),
+all 12 sets (ALT, PUD, sukity, OPUS-100; mean of the four per condition). Thresholds were chosen on
+development sets only (ALT validation, UD Thai-TUD dev, OPUS-100 validation) before the test sets
+were scored:
 
-| system | as written | no spaces | no spaces or punctuation (ASR) |
-|---|---:|---:|---:|
-| thai-nlp rules (`sent_tokenize`) | 13.3 | 4.1 | 0.0 |
-| thai-nlp learned model | 65.2 | 48.0 | 46.0 |
-| OpenThai2.0-NLP-Core-Lite (their table) | **87.8** | **80.2** | **78.2** |
+| system | size | mean of 12 | as written | no spaces | no spaces or punctuation (ASR) |
+|---|---:|---:|---:|---:|---:|
+| thai-nlp-sent-large (e5-large fine-tune) | 397 MB | **81.7** | **84.4** | **81.1** | **79.7** |
+| thai-nlp-sent-base (e5-base, distilled) | 138 MB | 79.1 | 83.7 | 77.4 | 76.2 |
+| OpenThai2.0-NLP-Core-Lite (their table) | 31 MB | 78.6 | 84.2 | 76.6 | 75.1 |
+| e5-small student (experimental, not released) | 46 MB | 77.5 | 82.9 | 75.5 | 74.0 |
+| thai-nlp linear model (ALT, PUD, sukity only) | | | 65.2 | 48.0 | 46.0 |
+| thai-nlp rules (`sent_tokenize`; ALT, PUD, sukity only) | | | 13.3 | 4.1 | 0.0 |
 
-Trained on open data only: UD Thai-TUD train (CC BY-SA 4.0), ALT Parallel Corpus train (CC BY 4.0;
-no article of the benchmark's ALT test), 100k one-sentence pairs of scb-mt-en-th-2020 (CC BY-SA 4.0),
-clusters from [thai-embed-wiki-w100](https://huggingface.co/JonusNattapong/thai-embed-wiki-w100).
-The threshold was chosen on ALT validation. Steps in `bench/README.md` ("Sentence segmentation").
+The transformer models are the Hugging Face repositories `JonusNattapong/thai-nlp-sent-large` and
+`JonusNattapong/thai-nlp-sent-base` (public, CC BY-SA 4.0): `sentence-q8.model` for this crate, the PyTorch
+checkpoint beside it. On a 4-core CPU the base model splits about 700 Thai characters per second,
+the large one about 160 and the e5-small student about 3,300. Training data is open and commercially usable: UD Thai-TUD train, ALT train,
+scb-mt-en-th-2020, Tatoeba, Thai Wikipedia, wisesight-sentiment, synthetic documents written by
+Qwen3-8B and (base) FineWeb-2 Thai labelled by the large model; documents that share text with the
+benchmark's test sentences were removed. Steps and scripts: `bench/README.md` ("Sentence
+segmentation") and `bench/sentence/gpu/`.
 
 ## Workspace Architecture
 

@@ -3,16 +3,17 @@
 
 use std::env;
 use std::fs;
-use std::io::{self, Read};
+use std::io::{self, BufRead, Read, Write};
 use std::process;
 use std::time::Instant;
 
 use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
     parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
-    tcc_iter, thai_digits_to_arabic, thaiword_to_num, ClusterTable, DetectedDialect, Dialect,
-    DialectAnalyzer, NerTagger, PosTagger, Romanizer, Segmenter, SentenceSegmenter, SpellChecker,
-    Stopwords, Tokenizer,
+    tcc_iter, thai_digits_to_arabic, thaiword_to_num, Bert, BertTrainConfig, ClusterTable,
+    CnnConfig, DetectedDialect, Dialect, DialectAnalyzer, NerTagger, PosTagger, Romanizer,
+    Segmenter, SentenceBert, SentenceNet, SentenceSegmenter, SpellChecker, Stopwords, Tokenizer,
+    TrainConfig, Unigram,
 };
 use thai_nlp_dict::Trie;
 
@@ -51,6 +52,45 @@ fn print_usage() {
     println!(
         "                                     one document per line, sentences separated by tabs"
     );
+    println!(
+        "  sent-train-nn <docs.tsv> <out.model> [--epochs 5] [--dim 64] [--layers 7] [--lr 0.002]"
+    );
+    println!("                [--pos-weight 1] [--threshold 0] [--window 0] [--max-len 1024] [--chars-only]");
+    println!("                [--partial paras.tsv]  (documents as tab-separated paragraphs whose");
+    println!(
+        "                                     sentence ends are known only at paragraph ends)"
+    );
+    println!("                                     Train the neural sentence model (character CNN; reads");
+    println!(
+        "                                     dictionary word boundaries unless --chars-only)"
+    );
+    println!("  bert-import <hf_dir> <out.model> [--labels 1] [--keep corpus.txt] [--q8]");
+    println!("                                     Import a Hugging Face BERT / XLM-R checkpoint (safetensors,");
+    println!(
+        "                                     tokenizer.json); --keep: only pieces the corpus uses"
+    );
+    println!(
+        "                                     [--sentence [--threshold t] [--window n]]: save a"
+    );
+    println!(
+        "                                     checkpoint fine-tuned for sentence ends (classifier"
+    );
+    println!("                                     head) as a sentence model for `sent`");
+    println!(
+        "                                     --q8: 8-bit weights, about a quarter of the size"
+    );
+    println!("  bert-tokenize <model> < lines      Token ids of each line");
+    println!("  bert-hidden <model> <text>         Tokens and first hidden dimensions (JSON, for checking)");
+    println!(
+        "  sent-train-bert <base.model> <docs.tsv> <out.model> [--partial paras.tsv] [--epochs 2]"
+    );
+    println!(
+        "                [--lr 5e-5] [--head-lr 1e-3] [--batch 16] [--threshold 0] [--window 0]"
+    );
+    println!("                [--checkpoint ckpt.model [--checkpoint-every 50]]  (resumes when it exists)");
+    println!(
+        "                                     Fine-tune a transformer for sentence segmentation"
+    );
     println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
@@ -73,7 +113,9 @@ fn print_usage() {
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
     println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
-    println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train) for `sent`");
+    println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train, sent-train-nn) for `sent`");
+    println!("  THAI_NLP_SENT_THRESHOLD=<t>        Override the model's threshold (log-odds)");
+    println!("  THAI_NLP_SENT_WINDOW=<n>           Override the neural model's suppression window");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -261,26 +303,51 @@ fn cmd_sent(opts: &CmdOptions) {
         }
     };
 
-    let model = env::var_os("THAI_NLP_SENT_MODEL").map(|path| {
-        SentenceSegmenter::load_from_file(&path).unwrap_or_else(|e| {
-            eprintln!(
-                "error: cannot load sentence model {}: {e}",
-                path.to_string_lossy()
-            );
-            process::exit(3);
-        })
-    });
-    let model = model.map(|mut m| {
-        if let Some(t) = env::var("THAI_NLP_SENT_THRESHOLD")
-            .ok()
-            .and_then(|t| t.parse().ok())
-        {
-            m.set_threshold(t);
+    let threshold = env::var("THAI_NLP_SENT_THRESHOLD")
+        .ok()
+        .and_then(|t| t.parse().ok());
+    let sentences = match env::var_os("THAI_NLP_SENT_MODEL") {
+        Some(path) => {
+            let bytes = fs::read(&path).unwrap_or_else(|e| {
+                eprintln!(
+                    "error: cannot read sentence model {}: {e}",
+                    path.to_string_lossy()
+                );
+                process::exit(3);
+            });
+            let fail = |e: thai_nlp_core::Error| -> ! {
+                eprintln!("error: bad sentence model {}: {e}", path.to_string_lossy());
+                process::exit(3);
+            };
+            let window = env::var("THAI_NLP_SENT_WINDOW")
+                .ok()
+                .and_then(|w| w.parse().ok());
+            if SentenceBert::is_model(&bytes) {
+                let mut m = SentenceBert::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+                if let Some(t) = threshold {
+                    m.set_threshold(t);
+                }
+                if let Some(w) = window {
+                    m.set_window(w);
+                }
+                m.split(&text)
+            } else if SentenceNet::is_model(&bytes) {
+                let mut m = SentenceNet::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+                if let Some(t) = threshold {
+                    m.set_threshold(t);
+                }
+                if let Some(w) = window {
+                    m.set_window(w);
+                }
+                m.split(&text)
+            } else {
+                let mut m = SentenceSegmenter::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+                if let Some(t) = threshold {
+                    m.set_threshold(t);
+                }
+                m.split(&text)
+            }
         }
-        m
-    });
-    let sentences = match &model {
-        Some(m) => m.split(&text),
         None => sent_tokenize(&text),
     };
     if opts.json {
@@ -766,6 +833,242 @@ fn cmd_sent_train(
     );
 }
 
+/// Piece ids a corpus uses under the full vocabulary, plus every
+/// single-character piece (with and without the word marker).
+fn bert_keep_ids(dir: &str, corpus: &str) -> Vec<u32> {
+    let tj = read_file_or_exit(&format!("{dir}/tokenizer.json"));
+    let full = Unigram::from_tokenizer_json(&tj).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(3);
+    });
+    let mut keep = vec![false; full.len()];
+    for i in 0..full.len() as u32 {
+        if let Some(p) = full.piece(i) {
+            let n = p.trim_start_matches('\u{2581}').chars().count();
+            if n <= 1 {
+                keep[i as usize] = true;
+            }
+        }
+    }
+    let text = read_file_or_exit(corpus);
+    for line in text.lines() {
+        for t in full.encode(line) {
+            keep[t.id as usize] = true;
+        }
+    }
+    (0..full.len() as u32)
+        .filter(|&i| keep[i as usize])
+        .collect()
+}
+
+fn cmd_bert_import(
+    dir: &str,
+    out: &str,
+    labels: usize,
+    keep_corpus: Option<&str>,
+    sentence: Option<(f32, u32)>,
+    q8: bool,
+) {
+    let keep = keep_corpus.map(|c| bert_keep_ids(dir, c));
+    let model = Bert::from_hf_dir(dir, labels, keep.as_deref(), 1).unwrap_or_else(|e| {
+        eprintln!("error: cannot import {dir}: {e}");
+        process::exit(3);
+    });
+    let c = model.config();
+    let params = model.param_count();
+    let bytes = match sentence {
+        // a checkpoint already fine-tuned for sentence ends
+        Some((threshold, window)) => {
+            let m = SentenceBert::from_bert(model, threshold, window).unwrap_or_else(|e| {
+                eprintln!("error: {e}");
+                process::exit(3);
+            });
+            if q8 {
+                m.to_bytes_q8()
+            } else {
+                m.to_bytes()
+            }
+        }
+        None if q8 => model.to_bytes_q8(),
+        None => model.to_bytes(),
+    };
+    fs::write(out, bytes).unwrap_or_else(|e| {
+        eprintln!("error: cannot write {out}: {e}");
+        process::exit(3);
+    });
+    eprintln!(
+        "imported {dir}: {} layers, hidden {}, vocabulary {}, {params} parameters; saved {out}",
+        c.layers, c.hidden, c.vocab
+    );
+}
+
+fn load_bert(path: &str) -> Bert {
+    let bytes = fs::read(path).unwrap_or_else(|e| {
+        eprintln!("error: cannot read {path}: {e}");
+        process::exit(3);
+    });
+    if SentenceBert::is_model(&bytes) {
+        return SentenceBert::from_bytes(&bytes)
+            .map(SentenceBert::into_bert)
+            .unwrap_or_else(|e| {
+                eprintln!("error: bad model {path}: {e}");
+                process::exit(3);
+            });
+    }
+    Bert::from_bytes(&bytes).map(|m| m.0).unwrap_or_else(|e| {
+        eprintln!("error: bad model {path}: {e}");
+        process::exit(3);
+    })
+}
+
+/// Token ids of each stdin line, space separated.
+fn cmd_bert_tokenize(path: &str) {
+    let m = load_bert(path);
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    for line in io::stdin()
+        .lock()
+        .lines()
+        .map_while(std::result::Result::ok)
+    {
+        let ids: Vec<String> = m.tokenize(&line).iter().map(|t| t.id.to_string()).collect();
+        let _ = writeln!(out, "{}", ids.join(" "));
+    }
+}
+
+/// Tokens, ids and the first hidden dimensions of `text`, as JSON (for checking an import).
+fn cmd_bert_hidden(path: &str, text: &str) {
+    let m = load_bert(path);
+    let toks = m.tokenize(text);
+    let ids: Vec<u32> = toks.iter().map(|t| t.id).collect();
+    let input = m.wrap(&ids);
+    let hid = m.hidden_states(&input);
+    let h = m.config().hidden;
+    let pieces: Vec<&str> = input
+        .iter()
+        .map(|&i| m.vocab().piece(i).unwrap_or("?"))
+        .collect();
+    let rows: Vec<String> = hid
+        .chunks(h)
+        .map(|r| {
+            format!(
+                "[{}]",
+                r.iter()
+                    .take(8)
+                    .map(|v| format!("{v:.6}"))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        })
+        .collect();
+    let mean_abs = hid.iter().map(|v| v.abs()).sum::<f32>() / hid.len().max(1) as f32;
+    println!(
+        "{{\"tokens\":{},\"hidden_first8\":[{}],\"mean_abs\":{mean_abs}}}",
+        json_str_array(&pieces),
+        rows.join(",")
+    );
+}
+
+fn cmd_sent_train_bert(
+    base: &str,
+    train: &str,
+    out: &str,
+    partial: Option<&str>,
+    mut tc: BertTrainConfig,
+    (threshold, window): (f32, u32),
+    ckpt: Option<&str>,
+) {
+    // resume from the checkpoint when it exists
+    let resume = ckpt.and_then(|c| {
+        let bytes = fs::read(c).ok()?;
+        let step: usize = fs::read_to_string(format!("{c}.step"))
+            .ok()?
+            .trim()
+            .parse()
+            .ok()?;
+        let m = SentenceBert::from_bytes(&bytes).ok()?;
+        Some((m.into_bert(), step))
+    });
+    let bert = match resume {
+        Some((b, step)) => {
+            eprintln!("resuming from {} at step {step}", ckpt.unwrap_or_default());
+            tc.start_step = step;
+            b
+        }
+        None => load_bert(base),
+    };
+    if bert.config().labels != 1 {
+        eprintln!(
+            "error: {base} has {} head logits; import it with --labels 1",
+            bert.config().labels
+        );
+        process::exit(3);
+    }
+    let docs = parse_sentence_docs(&read_file_or_exit(train));
+    let partial = partial
+        .map(|p| parse_sentence_docs(&read_file_or_exit(p)))
+        .unwrap_or_default();
+    let start = Instant::now();
+    let mut model = SentenceBert::train(
+        bert,
+        &docs,
+        &partial,
+        tc,
+        |line| eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64()),
+        |step, bytes| {
+            if let Some(c) = ckpt {
+                // write, then rename, so a crash never leaves a torn checkpoint
+                let tmp = format!("{c}.tmp");
+                if fs::write(&tmp, bytes).is_ok() && fs::rename(&tmp, c).is_ok() {
+                    let _ = fs::write(format!("{c}.step"), step.to_string());
+                }
+            }
+        },
+    );
+    model.set_threshold(threshold);
+    model.set_window(window);
+    model.save_to_file(out).unwrap_or_else(|e| {
+        eprintln!("error: cannot write {out}: {e}");
+        process::exit(3);
+    });
+    eprintln!(
+        "trained on {} + {} documents in {:.0}s; saved {out}",
+        docs.len(),
+        partial.len(),
+        start.elapsed().as_secs_f64()
+    );
+}
+
+fn cmd_sent_train_nn(
+    train: &str,
+    out: &str,
+    shape: CnnConfig,
+    partial: Option<&str>,
+    dict_features: bool,
+    tc: TrainConfig,
+    (threshold, window): (f32, u32),
+) {
+    let docs = parse_sentence_docs(&read_file_or_exit(train));
+    let partial = partial
+        .map(|p| parse_sentence_docs(&read_file_or_exit(p)))
+        .unwrap_or_default();
+    let start = Instant::now();
+    let mut model = SentenceNet::train(&docs, &partial, shape, dict_features, tc, |line| {
+        eprintln!("{line} ({:.0}s)", start.elapsed().as_secs_f64());
+    });
+    model.set_threshold(threshold);
+    model.set_window(window);
+    if let Err(e) = model.save_to_file(out) {
+        eprintln!("error: cannot write {out}: {e}");
+        std::process::exit(3);
+    }
+    println!(
+        "trained on {} documents in {:.1}s; {} parameters; saved {out}",
+        docs.len(),
+        start.elapsed().as_secs_f64(),
+        model.network().param_count()
+    );
+}
+
 fn cmd_pos_eval(model: &str, test: &str) {
     let tagger = PosTagger::load_from_file(model).unwrap_or_else(|e| {
         eprintln!("error: cannot load {model}: {e}");
@@ -1058,6 +1361,134 @@ fn main() {
                     .and_then(|t| t.parse().ok())
                     .unwrap_or(0.0);
                 cmd_sent_train(train, out, epochs, buckets, flag("--clusters"), threshold);
+            }
+            _ => print_usage(),
+        },
+        Some("bert-import") => match (args.get(2), args.get(3)) {
+            (Some(dir), Some(out)) => {
+                let opt = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                };
+                let labels = opt("--labels").and_then(|v| v.parse().ok()).unwrap_or(1);
+                let sentence = args.iter().any(|a| a == "--sentence").then(|| {
+                    (
+                        opt("--threshold")
+                            .and_then(|v| v.parse().ok())
+                            .unwrap_or(0.0),
+                        opt("--window").and_then(|v| v.parse().ok()).unwrap_or(0),
+                    )
+                });
+                cmd_bert_import(
+                    dir,
+                    out,
+                    labels,
+                    opt("--keep").map(String::as_str),
+                    sentence,
+                    args.iter().any(|a| a == "--q8"),
+                );
+            }
+            _ => print_usage(),
+        },
+        Some("sent-train-bert") => match (args.get(2), args.get(3), args.get(4)) {
+            (Some(base), Some(train), Some(out)) => {
+                let opt = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                };
+                let num = |name: &str| opt(name).and_then(|v| v.parse::<f64>().ok());
+                let mut tc = BertTrainConfig::default();
+                if let Some(v) = num("--epochs") {
+                    tc.epochs = v as usize;
+                }
+                if let Some(v) = num("--lr") {
+                    tc.learning_rate = v as f32;
+                }
+                if let Some(v) = num("--head-lr") {
+                    tc.head_learning_rate = v as f32;
+                }
+                if let Some(v) = num("--batch") {
+                    tc.batch = v as usize;
+                }
+                if let Some(v) = num("--threads") {
+                    tc.threads = v as usize;
+                }
+                let threshold = num("--threshold").unwrap_or(0.0) as f32;
+                let window = num("--window").unwrap_or(0.0) as u32;
+                let ckpt = opt("--checkpoint").map(String::as_str);
+                if ckpt.is_some() {
+                    tc.checkpoint_every = num("--checkpoint-every").unwrap_or(50.0) as usize;
+                }
+                cmd_sent_train_bert(
+                    base,
+                    train,
+                    out,
+                    opt("--partial").map(String::as_str),
+                    tc,
+                    (threshold, window),
+                    ckpt,
+                );
+            }
+            _ => print_usage(),
+        },
+        Some("bert-tokenize") => match args.get(2) {
+            Some(model) => cmd_bert_tokenize(model),
+            _ => print_usage(),
+        },
+        Some("bert-hidden") => match (args.get(2), args.get(3)) {
+            (Some(model), Some(text)) => cmd_bert_hidden(model, text),
+            _ => print_usage(),
+        },
+        Some("sent-train-nn") => match (args.get(2), args.get(3)) {
+            (Some(train), Some(out)) => {
+                let flag = |name: &str| {
+                    args.iter()
+                        .position(|a| a == name)
+                        .and_then(|i| args.get(i + 1))
+                        .and_then(|v| v.parse::<f64>().ok())
+                };
+                let mut tc = TrainConfig::default();
+                let mut shape = CnnConfig::default();
+                if let Some(v) = flag("--epochs") {
+                    tc.epochs = v as usize;
+                }
+                if let Some(v) = flag("--lr") {
+                    tc.learning_rate = v as f32;
+                }
+                if let Some(v) = flag("--pos-weight") {
+                    tc.pos_weight = v as f32;
+                }
+                if let Some(v) = flag("--threads") {
+                    tc.threads = v as usize;
+                }
+                if let Some(v) = flag("--dim") {
+                    shape.dim = v as usize;
+                }
+                if let Some(v) = flag("--layers") {
+                    shape.layers = v as usize;
+                }
+                if let Some(v) = flag("--max-len") {
+                    tc.max_len = v as usize;
+                }
+                let threshold = flag("--threshold").unwrap_or(0.0) as f32;
+                let dict_features = !args.iter().any(|a| a == "--chars-only");
+                let partial = args
+                    .iter()
+                    .position(|a| a == "--partial")
+                    .and_then(|i| args.get(i + 1))
+                    .map(String::as_str);
+                let window = flag("--window").unwrap_or(0.0) as u32;
+                cmd_sent_train_nn(
+                    train,
+                    out,
+                    shape,
+                    partial,
+                    dict_features,
+                    tc,
+                    (threshold, window),
+                );
             }
             _ => print_usage(),
         },

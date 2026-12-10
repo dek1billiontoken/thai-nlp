@@ -63,25 +63,25 @@ fn class(c: char) -> u8 {
 }
 
 /// Per-text precomputed context shared by training and inference.
-struct Ctx {
-    chars: Vec<char>,
+pub(crate) struct Ctx {
+    pub(crate) chars: Vec<char>,
     /// byte offset of each char, plus text.len() at the end
-    offsets: Vec<usize>,
+    pub(crate) offsets: Vec<usize>,
     /// TCC boundary before char i
-    tcc: Vec<bool>,
+    pub(crate) tcc: Vec<bool>,
     /// newmm boundary before char i
-    newmm: Vec<bool>,
+    pub(crate) newmm: Vec<bool>,
     /// longest dictionary word (chars) starting at i, ending at i
-    dict_start: Vec<u8>,
-    dict_end: Vec<u8>,
+    pub(crate) dict_start: Vec<u8>,
+    pub(crate) dict_end: Vec<u8>,
     /// the text's bytes
-    bytes: Vec<u8>,
+    pub(crate) bytes: Vec<u8>,
     /// byte end of the longest dictionary word starting at char i (0 = none)
-    dict_start_end: Vec<usize>,
+    pub(crate) dict_start_end: Vec<usize>,
 }
 
 impl Ctx {
-    fn new(text: &str, tok: &Tokenizer) -> Self {
+    pub(crate) fn new(text: &str, tok: &Tokenizer) -> Self {
         let chars: Vec<char> = text.chars().collect();
         let n = chars.len();
         let mut offsets: Vec<usize> = text.char_indices().map(|(i, _)| i).collect();
