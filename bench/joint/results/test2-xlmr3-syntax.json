@@ -1,0 +1,131 @@
+{
+ "postag": {
+  "official_scorer": {
+   "tud": {
+    "gold": {
+     "upos_acc": 91.72,
+     "upos_macro_f1_gold_labels": 87.1
+    },
+    "raw": {
+     "words_f1": 91.67,
+     "upos_f1": 84.39
+    }
+   },
+   "pud": {
+    "gold": {
+     "upos_acc": 77.22,
+     "upos_macro_f1_gold_labels": 58.12
+    },
+    "raw": {
+     "words_f1": 84.81,
+     "upos_f1": 68.67
+    }
+   },
+   "tdt": {
+    "gold": {
+     "upos_acc": 79.52,
+     "upos_macro_f1_gold_labels": 52.15
+    },
+    "raw": {
+     "words_f1": 87.63,
+     "upos_f1": 70.56
+    }
+   },
+   "tudp": {
+    "gold": {
+     "upos_acc": 90.42,
+     "upos_macro_f1_gold_labels": 86.77
+    },
+    "raw": {
+     "words_f1": 91.67,
+     "upos_f1": 83.16
+    }
+   }
+  },
+  "outputs": "outputs/postag/xens3"
+ },
+ "depparse": {
+  "official_scorer": {
+   "tud": {
+    "gold": {
+     "uas": 87.73,
+     "las": 78.94
+    },
+    "raw": {
+     "uas_f1": 75.89,
+     "las_f1": 68.47
+    }
+   },
+   "pud": {
+    "gold": {
+     "uas": 79.46,
+     "las": 59.55
+    },
+    "raw": {
+     "uas_f1": 58.15,
+     "las_f1": 44.76
+    }
+   },
+   "tdt": {
+    "gold": {
+     "uas": 74.68,
+     "las": 52.46
+    },
+    "raw": {
+     "uas_f1": 60.86,
+     "las_f1": 42.83
+    }
+   },
+   "tudp": {
+    "gold": {
+     "uas": 85.85,
+     "las": 77.0
+    },
+    "raw": {
+     "uas_f1": 74.17,
+     "las_f1": 66.61
+    }
+   }
+  },
+  "outputs": "outputs/depparse/xens3"
+ },
+ "conparse": {
+  "official_scorer": {
+   "gold": {
+    "precision": 55.25,
+    "recall": 38.45,
+    "f1": 45.34,
+    "missing": 0
+   },
+   "raw": {
+    "precision": 54.62,
+    "recall": 38.31,
+    "f1": 45.03,
+    "missing": 0
+   }
+  },
+  "outputs": "outputs/conparse/xens3",
+  "note": "converter is NOT tud-ptb v3"
+ },
+ "clauseseg": {
+  "official_scorer": {
+   "tud": {
+    "precision": 75.82,
+    "recall": 76.3,
+    "f1": 76.06
+   },
+   "pud": {
+    "precision": 66.82,
+    "recall": 75.17,
+    "f1": 70.75
+   },
+   "tdt": {
+    "precision": 70.63,
+    "recall": 58.91,
+    "f1": 64.24
+   },
+   "mean of three": 70.35
+  },
+  "outputs": "outputs/clauseseg/xens3"
+ }
+}
