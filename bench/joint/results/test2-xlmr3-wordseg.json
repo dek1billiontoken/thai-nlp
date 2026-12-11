@@ -1,0 +1,72 @@
+{
+ "wordseg": {
+  "scores": {
+   "tud": {
+    "convention": "short",
+    "word_f1": 91.0,
+    "boundary_f1": 96.26
+   },
+   "pud": {
+    "convention": "short",
+    "word_f1": 86.54,
+    "boundary_f1": 94.47
+   },
+   "ws160": {
+    "convention": "short",
+    "word_f1": 88.99,
+    "boundary_f1": 94.51
+   },
+   "vistec": {
+    "convention": "short",
+    "word_f1": 84.79,
+    "boundary_f1": 92.73
+   },
+   "bestdd": {
+    "convention": "short",
+    "word_f1": 87.15,
+    "boundary_f1": 94.38
+   },
+   "orchidndd": {
+    "convention": "short",
+    "word_f1": 78.15,
+    "boundary_f1": 88.62
+   },
+   "khm": {
+    "convention": "short",
+    "word_f1": 87.36,
+    "boundary_f1": 94.45
+   },
+   "mean7": {
+    "word_f1": 86.28,
+    "boundary_f1": 93.63
+   },
+   "official": {
+    "benchmark": "OpenThai2.0-WordSeg-Benchmark",
+    "version": "1.0",
+    "system": "xens3_seg",
+    "date": "2026-12-11",
+    "word_f1": {
+     "tud": 91.0,
+     "pud": 86.54,
+     "ws160": 88.99,
+     "vistec": 84.79,
+     "bestdd": 87.15,
+     "orchidndd": 78.15,
+     "khm": 87.36
+    },
+    "boundary_f1": {
+     "tud": 96.26,
+     "pud": 94.47,
+     "ws160": 94.51,
+     "vistec": 92.73,
+     "bestdd": 94.38,
+     "orchidndd": 88.62,
+     "khm": 94.45
+    },
+    "average_word_f1": 86.28,
+    "average_boundary_f1": 93.63
+   }
+  },
+  "outputs": "outputs/wordseg/xens3_seg"
+ }
+}

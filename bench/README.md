@@ -211,3 +211,18 @@ releases keep the stored dtype, and training in float16 turns the loss into NaN 
 also gives a non-finite logit on a few hundred of 500,000 web documents in bfloat16; `pseudo_label.py`
 leaves those documents out.
 
+
+## Joint word segmentation, POS, dependencies and clauses (research, Python)
+
+`bench/joint/` trains one transformer for word segmentation, UPOS, dependency trees and clause ends, using only data
+that may be used commercially. It is scored with the OpenThai2.0 benchmarks' own scorers.
+
+Against OpenThai2.0-NLP-Core-Lite:
+- **Word segmentation: wins**, mean word F1 86.28 vs 85.65.
+- **POS: behind**, 74.54 vs 74.7.
+- **LAS: behind**, 52.02 vs 52.8.
+- **Clause F1: behind**, 70.35 vs 70.8.
+
+It wins every task on UD Thai-TUD and loses on PUD and TDT. Constituency is not comparable. The test sets were looked
+at twice, both disclosed. Full tables: [joint/RESULTS.md](joint/RESULTS.md). Nothing from `bench/joint/` is in the
+Rust library yet.

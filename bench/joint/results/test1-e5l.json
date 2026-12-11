@@ -1,0 +1,201 @@
+{
+ "postag": {
+  "official_scorer": {
+   "tud": {
+    "gold": {
+     "upos_acc": 91.23,
+     "upos_macro_f1_gold_labels": 86.72
+    },
+    "raw": {
+     "words_f1": 88.7,
+     "upos_f1": 81.34
+    }
+   },
+   "pud": {
+    "gold": {
+     "upos_acc": 76.93,
+     "upos_macro_f1_gold_labels": 57.85
+    },
+    "raw": {
+     "words_f1": 86.18,
+     "upos_f1": 69.05
+    }
+   },
+   "tdt": {
+    "gold": {
+     "upos_acc": 79.31,
+     "upos_macro_f1_gold_labels": 52.1
+    },
+    "raw": {
+     "words_f1": 91.01,
+     "upos_f1": 72.91
+    }
+   },
+   "tudp": {
+    "gold": {
+     "upos_acc": 89.77,
+     "upos_macro_f1_gold_labels": 86.07
+    },
+    "raw": {
+     "words_f1": 88.7,
+     "upos_f1": 80.03
+    }
+   }
+  },
+  "outputs": "outputs/postag/e5l"
+ },
+ "depparse": {
+  "official_scorer": {
+   "tud": {
+    "gold": {
+     "uas": 86.45,
+     "las": 77.11
+    },
+    "raw": {
+     "uas_f1": 70.53,
+     "las_f1": 63.17
+    }
+   },
+   "pud": {
+    "gold": {
+     "uas": 77.64,
+     "las": 57.58
+    },
+    "raw": {
+     "uas_f1": 58.67,
+     "las_f1": 44.81
+    }
+   },
+   "tdt": {
+    "gold": {
+     "uas": 72.7,
+     "las": 50.76
+    },
+    "raw": {
+     "uas_f1": 63.06,
+     "las_f1": 44.77
+    }
+   },
+   "tudp": {
+    "gold": {
+     "uas": 84.86,
+     "las": 75.47
+    },
+    "raw": {
+     "uas_f1": 68.97,
+     "las_f1": 61.63
+    }
+   }
+  },
+  "outputs": "outputs/depparse/e5l"
+ },
+ "conparse": {
+  "official_scorer": {
+   "gold": {
+    "precision": 52.61,
+    "recall": 36.67,
+    "f1": 43.22,
+    "missing": 0
+   },
+   "raw": {
+    "precision": 52.1,
+    "recall": 36.57,
+    "f1": 42.97,
+    "missing": 0
+   }
+  },
+  "outputs": "outputs/conparse/e5l",
+  "note": "converter is NOT tud-ptb v3"
+ },
+ "clauseseg": {
+  "official_scorer": {
+   "tud": {
+    "precision": 70.54,
+    "recall": 74.88,
+    "f1": 72.64
+   },
+   "pud": {
+    "precision": 62.93,
+    "recall": 73.89,
+    "f1": 67.97
+   },
+   "tdt": {
+    "precision": 67.65,
+    "recall": 57.05,
+    "f1": 61.9
+   },
+   "mean of three": 67.5
+  },
+  "outputs": "outputs/clauseseg/e5l"
+ },
+ "wordseg": {
+  "scores": {
+   "tud": {
+    "convention": "short",
+    "word_f1": 88.7,
+    "boundary_f1": 95.32
+   },
+   "pud": {
+    "convention": "short",
+    "word_f1": 86.18,
+    "boundary_f1": 94.36
+   },
+   "ws160": {
+    "convention": "short",
+    "word_f1": 88.58,
+    "boundary_f1": 94.01
+   },
+   "vistec": {
+    "convention": "short",
+    "word_f1": 86.46,
+    "boundary_f1": 93.82
+   },
+   "bestdd": {
+    "convention": "short",
+    "word_f1": 86.65,
+    "boundary_f1": 94.17
+   },
+   "orchidndd": {
+    "convention": "short",
+    "word_f1": 77.51,
+    "boundary_f1": 88.37
+   },
+   "khm": {
+    "convention": "short",
+    "word_f1": 86.4,
+    "boundary_f1": 93.98
+   },
+   "mean7": {
+    "word_f1": 85.78,
+    "boundary_f1": 93.43
+   },
+   "official": {
+    "benchmark": "OpenThai2.0-WordSeg-Benchmark",
+    "version": "1.0",
+    "system": "e5l",
+    "date": "2026-12-11",
+    "word_f1": {
+     "tud": 88.7,
+     "pud": 86.18,
+     "ws160": 88.58,
+     "vistec": 86.46,
+     "bestdd": 86.65,
+     "orchidndd": 77.51,
+     "khm": 86.4
+    },
+    "boundary_f1": {
+     "tud": 95.32,
+     "pud": 94.36,
+     "ws160": 94.01,
+     "vistec": 93.82,
+     "bestdd": 94.17,
+     "orchidndd": 88.37,
+     "khm": 93.98
+    },
+    "average_word_f1": 85.78,
+    "average_boundary_f1": 93.43
+   }
+  },
+  "outputs": "outputs/wordseg/e5l"
+ }
+}

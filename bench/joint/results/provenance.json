@@ -1,0 +1,314 @@
+{
+ "script": "prep_data.py",
+ "created_utc": "2026-12-10T15:53:58+00:00",
+ "created_thai_time": "2026-12-10T22:53:58+07:00",
+ "args": {
+  "out": "data",
+  "raw": "None",
+  "bench_root": "$BENCH_ROOT",
+  "max_chars": "400",
+  "overlap_frac": "0.3",
+  "overlap_run": "64",
+  "dev_vistec": "3",
+  "dev_ws": "10",
+  "dev_khm": "5",
+  "min_chars": "4"
+ },
+ "sources": {
+  "tud_train": {
+   "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Thai-TUD/d4cb5fd3ee7331c9dad1b205ebdf3c59a21ce90f/th_tud-ud-train.conllu",
+   "licence": "CC BY-SA 4.0",
+   "revision": "d4cb5fd3ee7331c9dad1b205ebdf3c59a21ce90f",
+   "sha256": "e0d7d4aef175e4c1427585d66425dfc5ec60114b47b42a2aa0f3b9b17a82382e",
+   "sha256_seen": "e0d7d4aef175e4c1427585d66425dfc5ec60114b47b42a2aa0f3b9b17a82382e",
+   "file": "th_tud-ud-train.conllu"
+  },
+  "tud_dev": {
+   "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Thai-TUD/d4cb5fd3ee7331c9dad1b205ebdf3c59a21ce90f/th_tud-ud-dev.conllu",
+   "licence": "CC BY-SA 4.0",
+   "revision": "d4cb5fd3ee7331c9dad1b205ebdf3c59a21ce90f",
+   "sha256": "ad6a334d5cebb96e86b1d1928f30515765724e6041543833ad78393e3106dc93",
+   "sha256_seen": "ad6a334d5cebb96e86b1d1928f30515765724e6041543833ad78393e3106dc93",
+   "file": "th_tud-ud-dev.conllu"
+  },
+  "vistec_train": {
+   "url": "https://raw.githubusercontent.com/mrpeerat/OSKut/be9e16ac2dc94e2a4bdae562347cc8ecb38ae125/VISTEC-TP-TH-2021/train/VISTEC-TP-TH-2021_train_proprocessed.txt",
+   "licence": "CC BY-SA 3.0",
+   "revision": "be9e16ac2dc94e2a4bdae562347cc8ecb38ae125",
+   "sha256": "397f85546eb0df84a9bc28328eea7c2ab6739a8e5e8466159406276cc7820481",
+   "sha256_seen": "397f85546eb0df84a9bc28328eea7c2ab6739a8e5e8466159406276cc7820481",
+   "file": "VISTEC-TP-TH-2021_train_proprocessed.txt"
+  },
+  "ws1000": {
+   "url": "https://huggingface.co/datasets/pythainlp/wisesight1000/resolve/c6f339a893fddc7fcb2bda6b9dfea04843d12e3b/data/wisesight-1000-samples-tokenised.label.gz",
+   "licence": "CC0 1.0",
+   "revision": "c6f339a893fddc7fcb2bda6b9dfea04843d12e3b",
+   "sha256": "207fa365153d420178519e102e9f32aae97c369a3ccbc492e2100a2af28ed665",
+   "sha256_seen": "207fa365153d420178519e102e9f32aae97c369a3ccbc492e2100a2af28ed665",
+   "file": "wisesight-1000-samples-tokenised.label.gz"
+  },
+  "khammoon_wangchan": {
+   "url": "https://huggingface.co/datasets/typhoon-ai/khammoon-data/resolve/400ded8987db49d20ac532eb4947eb636b54ae08/llm_labelled/wangchan.jsonl",
+   "licence": "per row; only cc-by-sa-4.0 rows are used",
+   "revision": "400ded8987db49d20ac532eb4947eb636b54ae08",
+   "sha256": "bd22db4ce095d55448a8eb48d9382f05aad4d112f26fee49faf3744095deca6d",
+   "stream_sha256": "bd22db4ce095d55448a8eb48d9382f05aad4d112f26fee49faf3744095deca6d",
+   "rows_by_license_in_file": {
+    "cc-by-sa-4.0": 5014,
+    "cc-by-nc-4.0": 27193
+   },
+   "file": "khammoon_wangchan.cc-by-sa-4.0.jsonl",
+   "note": "labels = Qwen3-30B-A3B corrected by a model fine-tuned on human BEST dev labels (indirect NC link flagged by the khammoon authors)",
+   "sa_documents": 5014
+  }
+ },
+ "filter": {
+  "test_files": {
+   "meas/wordseg/bench/data/best.jsonl": {
+    "texts": 14898,
+    "sha256": "04422900726a655d9685fd2458ee152e44a88a46d39c15c68fd1ca0ef3e80f7f"
+   },
+   "meas/wordseg/bench/data/bestdd.jsonl": {
+    "texts": 13072,
+    "sha256": "6058a8cf99b2094c1fe1b6960ba099739a470a4679108c44f701961b9aadf225"
+   },
+   "meas/wordseg/bench/data/bestdev.jsonl": {
+    "texts": 14898,
+    "sha256": "ee96e1697c36d1ae84a99a424077e404f284f9fe7b04b5958b912d61cf79cd7a"
+   },
+   "meas/wordseg/bench/data/khm.jsonl": {
+    "texts": 13731,
+    "sha256": "ee34c922705adb24155633670cfb03ca34f357d802d29f06a6be49fc04e22e03"
+   },
+   "meas/wordseg/bench/data/orchiddev.jsonl": {
+    "texts": 2312,
+    "sha256": "114c338304f29cc2df41ea094304f7bd32df6a217c074950d0cffe20e443f473"
+   },
+   "meas/wordseg/bench/data/orchidndd.jsonl": {
+    "texts": 1747,
+    "sha256": "a865226fa2d5e300f1cd5550afba263afd1f1176e99b56f877c4bb0f1742aef3"
+   },
+   "meas/wordseg/bench/data/orchidnho.jsonl": {
+    "texts": 2313,
+    "sha256": "37b25823578041f827ffed0e0d953ff0bb0938a54422dd1ffcc509dbb3f6023a"
+   },
+   "meas/wordseg/bench/data/pud.jsonl": {
+    "texts": 1000,
+    "sha256": "1deee272f6faa1e9428572e4f93000c7e874050f83d8217694f7e15a075284da"
+   },
+   "meas/wordseg/bench/data/pudA.jsonl": {
+    "texts": 500,
+    "sha256": "841f55f3cbbaf57dbf278d731da54ac85b23f06396626c0705cd83e4801ca96b"
+   },
+   "meas/wordseg/bench/data/pudB.jsonl": {
+    "texts": 500,
+    "sha256": "a00511f036443bb84c174cf11486d3c3f421a42063eb76060ef534636baac2d4"
+   },
+   "meas/wordseg/bench/data/tud.jsonl": {
+    "texts": 363,
+    "sha256": "837ecf03a4ef55cb5c44bfdef794b1ba377656fccaf9446741431ad5fc93d6a3"
+   },
+   "meas/wordseg/bench/data/vistec.jsonl": {
+    "texts": 10000,
+    "sha256": "673d4fc87c0491e4f5ec3668c9f2981f249bbab2edcf8345aff34907ad9bae8f"
+   },
+   "meas/wordseg/bench/data/ws160.jsonl": {
+    "texts": 160,
+    "sha256": "f16ea5744619dda6deec62a1976b2253db3a4255108c59d9d5ae98f1b303ed5c"
+   },
+   "ot2/postag/data/syntax/pud.txt": {
+    "texts": 1000,
+    "sha256": "dc647ae43a946ff26cb4d8c1f95468445acc9340e2c44e46eb3b6011c681b76c"
+   },
+   "ot2/postag/data/syntax/tdt.txt": {
+    "texts": 239,
+    "sha256": "8364e64513f24007590ab2cac1258d417ce6bb77123eae89bb94f5df03e3104f"
+   },
+   "ot2/postag/data/syntax/tud.txt": {
+    "texts": 363,
+    "sha256": "d81ff7d184615cb02e56d78fb6dd563f161519a51335a39c7fedae7b2948f742"
+   },
+   "ot2/postag/data/syntax/tudp.txt": {
+    "texts": 363,
+    "sha256": "d81ff7d184615cb02e56d78fb6dd563f161519a51335a39c7fedae7b2948f742"
+   },
+   "ot2/depparse/data/syntax/pud.txt": {
+    "texts": 1000,
+    "sha256": "dc647ae43a946ff26cb4d8c1f95468445acc9340e2c44e46eb3b6011c681b76c"
+   },
+   "ot2/depparse/data/syntax/tdt.txt": {
+    "texts": 239,
+    "sha256": "8364e64513f24007590ab2cac1258d417ce6bb77123eae89bb94f5df03e3104f"
+   },
+   "ot2/depparse/data/syntax/tud.txt": {
+    "texts": 363,
+    "sha256": "d81ff7d184615cb02e56d78fb6dd563f161519a51335a39c7fedae7b2948f742"
+   },
+   "ot2/conparse/data/syntax/tud.txt": {
+    "texts": 363,
+    "sha256": "d81ff7d184615cb02e56d78fb6dd563f161519a51335a39c7fedae7b2948f742"
+   },
+   "ot2/conparse/data/penn/tud.jsonl": {
+    "texts": 362,
+    "sha256": "0c8fa67589d5e5ada299b63c15afd030caa19e5f37d306c801cdf837aec180c2"
+   },
+   "ot2/clauseseg/data/clauses/pud.jsonl": {
+    "texts": 1000,
+    "sha256": "9617bfc6578ad92f85697d856e16d52ef18e642662ffb6bdc8754fd98d4de159"
+   },
+   "ot2/clauseseg/data/clauses/tdt.jsonl": {
+    "texts": 239,
+    "sha256": "6e900f9fc2e0c786d1b6da2bdf1533bb8bcd31bffbd5a60544e199bd52f09a5f"
+   },
+   "ot2/clauseseg/data/clauses/tud.jsonl": {
+    "texts": 363,
+    "sha256": "ec82f3462c83233b6b4c73f2b43464b2c070ab9071320f1fa8ec7fd1c134f890"
+   },
+   "ot2/sentseg/data/sentences/alt-asr.jsonl": {
+    "texts": 92,
+    "sha256": "d435d0fdbb07aabf75419c0bbcafb2fa4bfb8b4ce6ed4f63a43df90880ca25a3"
+   },
+   "ot2/sentseg/data/sentences/alt-nospace.jsonl": {
+    "texts": 92,
+    "sha256": "ea57eadf0b959a511697fdba5b0423630a868d5af98c40731e73ea71832aab53"
+   },
+   "ot2/sentseg/data/sentences/alt.jsonl": {
+    "texts": 92,
+    "sha256": "5bf6c0995253f7f8ade4d254f75f14a831c31d000d842e7188d6faece7d6eb92"
+   },
+   "ot2/sentseg/data/sentences/opus100-asr.jsonl": {
+    "texts": 200,
+    "sha256": "7ebb134bf3deb87574a12fd41951cd0b196d6efa5f2c5f7557dced62ac7c6a6c"
+   },
+   "ot2/sentseg/data/sentences/opus100-nospace.jsonl": {
+    "texts": 200,
+    "sha256": "0c3cb860ffa01ac707338063d547bd5fc421f127416b1d508804222901cbaaaf"
+   },
+   "ot2/sentseg/data/sentences/opus100.jsonl": {
+    "texts": 200,
+    "sha256": "61fb9a5026e8458dd6c3dbe1f955a24468064a057cb7c55015dc43cda62c1123"
+   },
+   "ot2/sentseg/data/sentences/pud-asr.jsonl": {
+    "texts": 397,
+    "sha256": "147752f7a27477ac92a36ba26bb14cc8df86dbabc1884345d6941ed784e7d88d"
+   },
+   "ot2/sentseg/data/sentences/pud-nospace.jsonl": {
+    "texts": 397,
+    "sha256": "9792f52fc9d3c2fe485bac17d5248b3a16bfd6237de0d385dbe6804f35233870"
+   },
+   "ot2/sentseg/data/sentences/pud.jsonl": {
+    "texts": 397,
+    "sha256": "cd9f976edee5dd54707c148462c6328ddb68bf418f03c78613f41dc243cbb953"
+   },
+   "ot2/sentseg/data/sentences/sukity-asr.jsonl": {
+    "texts": 176,
+    "sha256": "cc849e49d54470ed5866aabb92ad7604f8c0e139cd0404b156c052d29e6ffbe6"
+   },
+   "ot2/sentseg/data/sentences/sukity-nospace.jsonl": {
+    "texts": 176,
+    "sha256": "79d9a848f71150ff963f09796bd4fe75bef3cd98c553edf887e3559185482f51"
+   },
+   "ot2/sentseg/data/sentences/sukity.jsonl": {
+    "texts": 176,
+    "sha256": "4297e7dcf1193805aac72713e6bb22d29ca4b2e190673767b549b9cfe2fd2810"
+   },
+   "ot2/ner/data/thainer22-test.jsonl": {
+    "texts": 1472,
+    "sha256": "833d2722e9252bc7db32acf131f3e12ff6488cc8710af712ff07923057bd174b"
+   }
+  },
+  "shingle_chars": 16,
+  "test_texts": 85455,
+  "distinct_shingles": 7670365,
+  "drop_if_fraction_ge": 0.3,
+  "drop_if_run_ge": 64,
+  "stats": {
+   "tud_train": {
+    "pieces_in": 2902,
+    "too_short": 0,
+    "duplicate": 1,
+    "overlap_dropped": 100,
+    "overlap_exact_line": 9,
+    "kept": 2801
+   },
+   "tud_dev": {
+    "pieces_in": 362,
+    "too_short": 0,
+    "duplicate": 0,
+    "overlap_dropped": 0,
+    "overlap_exact_line": 0,
+    "kept": 362
+   },
+   "vistec_train": {
+    "pieces_in": 40000,
+    "too_short": 0,
+    "duplicate": 26,
+    "overlap_dropped": 1619,
+    "overlap_exact_line": 32,
+    "kept": 38355
+   },
+   "ws1000": {
+    "pieces_in": 1023,
+    "too_short": 5,
+    "duplicate": 2,
+    "overlap_dropped": 172,
+    "overlap_exact_line": 165,
+    "kept": 844
+   },
+   "khammoon_sa": {
+    "pieces_in": 71163,
+    "too_short": 88,
+    "duplicate": 6949,
+    "overlap_dropped": 4461,
+    "overlap_exact_line": 446,
+    "kept": 59665
+   }
+  }
+ },
+ "rows": {
+  "train": {
+   "tud": {
+    "rows": 2801,
+    "chars": 241393,
+    "words": 60513
+   },
+   "vistec": {
+    "rows": 37206,
+    "chars": 9896587,
+    "words": 2555201
+   },
+   "ws": {
+    "rows": 751,
+    "chars": 51448,
+    "words": 13817
+   },
+   "khm": {
+    "rows": 56851,
+    "chars": 6794657,
+    "words": 1919047
+   }
+  },
+  "dev": {
+   "tud": {
+    "rows": 362,
+    "chars": 30001,
+    "words": 7521
+   },
+   "vistec": {
+    "rows": 1149,
+    "chars": 305926,
+    "words": 79107
+   },
+   "ws": {
+    "rows": 93,
+    "chars": 6561,
+    "words": 1735
+   },
+   "khm": {
+    "rows": 2814,
+    "chars": 315457,
+    "words": 89012
+   }
+  }
+ }
+}
