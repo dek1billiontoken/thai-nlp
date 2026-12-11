@@ -126,6 +126,45 @@ Qwen3-8B and (base) FineWeb-2 Thai labelled by the large model; documents that s
 benchmark's test sentences were removed. Steps and scripts: `bench/README.md` ("Sentence
 segmentation") and `bench/sentence/gpu/`.
 
+## Named entities with a transformer (`ner-bert`)
+
+`thai-nlp ner-bert` tags every subword piece of a fine-tuned XLM-R token-classification model
+(33 BIO labels over 16 types: PERSON, ORGANIZATION, LOCATION, DATE, TIME, MONEY, FACILITY, URL,
+PERCENT, LEN, AGO, LAW, PHONE, EMAIL, ZIP, TEMPERATURE) on the same pure Rust encoder as `sent`.
+A BIO-constrained Viterbi search runs over the piece log-probabilities, the piece spans become
+character spans, and their edges are snapped so that a span never starts on a Thai combining mark
+or ends right before one. With several models that share the XLM-R tokenizer the piece
+probabilities are averaged first. Only the first 254 tokens of a text are tagged (one 256-token
+input, as in training). The perceptron `ner` command is unchanged.
+
+```bash
+# a Hugging Face XLMRobertaForTokenClassification directory -> one model file (--q8: about 630 MB, f32: 2.2 GB)
+thai-nlp bert-import ner-model-dir ner.q8.model --ner --label-names labels.json --q8
+# labels.json: ["O","B-PERSON","I-PERSON",...] (not needed when config.json has real id2label names)
+
+THAI_NLP_NER_BERT_MODEL=ner.q8.model thai-nlp ner-bert --json "นายกแคนาดาระบุ การจับรองประธานหัวเหว่ยเป็นไปตามกระบวนการ"
+# [{"label":"LOCATION","text":"แคนาดา","start":4,"end":10},{"label":"ORGANIZATION","text":"หัวเหว่ย","start":30,"end":38}]
+# several models (averaged): THAI_NLP_NER_BERT_MODEL=a.model:b.model:c.model, or --model a.model:b.model
+# one text per line: thai-nlp ner-bert --json --file lines.txt   (or `-` for stdin): one JSON array per line
+```
+
+`start` / `end` count characters. Without `--json` each entity is a line `label<TAB>text<TAB>start<TAB>end`.
+
+Entity F1 on ThaiNER v2.2 (our own ensemble of three XLM-R-large / multilingual-E5-large
+fine-tunes, scored with the benchmark's scorer; Core-Lite numbers are the benchmark's published
+ones):
+
+| system | All | Not in train | Three types |
+|---|---:|---:|---:|
+| thai-nlp transformer ensemble of 3 | **88.60** | **88.46** | **90.61** |
+| OpenThai2.0-NLP-Core-Lite | 84.67 | 84.81 | 86.33 |
+
+The Rust output matches the PyTorch reference (float32, same decoding) on the first 300 ThaiNER
+v2.2 validation texts: identical entity sets for 300 / 300 texts with f32 weights and 297 / 300
+with 8-bit weights (entity F1 of Rust against PyTorch 100.0 / 99.6). A single large model reads
+about 300 Thai characters per second on a 4-core CPU (texts are spread over the cores; an ensemble
+of three is about three times slower and needs about 2.2 GB of memory per model).
+
 ## Workspace Architecture
 
 - **`thai-nlp-dict`**: Compact flat arena-based `Trie` (`Vec<TrieNode>` + hybrid linear/binary child search) with an embedded full Central Thai dictionary (`62,122` words: PyThaiNLP `words_th.txt`, CC0-1.0, merged with our starter list; the `full-dict` feature, on by default — turn it off for the `1,952`-word starter list), `Trie::fuzzy_search` (Levenshtein, pruned trie walk), opt-in regional dialect lexicons (`Dialect::Isan`, `Dialect::Northern`, `Dialect::Southern`), and external dictionary loading (`Trie::from_file`).
