@@ -11,9 +11,9 @@ use thai_nlp_core::{
     bahttext, evaluate_corpus, format_thai_date, lk82, normalize, num_to_thaiword, parse_conllu,
     parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
     tcc_iter, thai_digits_to_arabic, thaiword_to_num, Bert, BertTrainConfig, ClusterTable,
-    CnnConfig, DetectedDialect, Dialect, DialectAnalyzer, NerTagger, PosTagger, Romanizer,
-    Segmenter, SentenceBert, SentenceNet, SentenceSegmenter, SpellChecker, Stopwords, Tokenizer,
-    TrainConfig, Unigram,
+    CnnConfig, DetectedDialect, Dialect, DialectAnalyzer, NerBert, NerEnsemble, NerTagger,
+    PosTagger, Romanizer, Segmenter, SentenceBert, SentenceNet, SentenceSegmenter, SpellChecker,
+    Stopwords, Tokenizer, TrainConfig, Unigram,
 };
 use thai_nlp_dict::Trie;
 
@@ -79,6 +79,15 @@ fn print_usage() {
     println!(
         "                                     --q8: 8-bit weights, about a quarter of the size"
     );
+    println!(
+        "                                     [--ner [--label-names labels.json]]: save a token-classification"
+    );
+    println!(
+        "                                     checkpoint (classifier head, BIO labels from config id2label or"
+    );
+    println!(
+        "                                     the JSON array) as an entity model for `ner-bert`"
+    );
     println!("  bert-tokenize <model> < lines      Token ids of each line");
     println!("  bert-hidden <model> <text>         Tokens and first hidden dimensions (JSON, for checking)");
     println!(
@@ -93,6 +102,9 @@ fn print_usage() {
     );
     println!("  romanize <text | ->                Romanize (RTGS) word by word; --raw: no segmentation,\n                                     --lexicon f.tsv (or THAI_NLP_ROMAN_LEXICON): exceptions");
     println!("  ner <text | ->                     Named entities (needs THAI_NLP_NER_MODEL)");
+    println!("  ner-bert [--model m]... [--json] <text | - | --file f>");
+    println!("                                     Transformer entities with character offsets (bert-import --ner");
+    println!("                                     models, several are averaged; one text per line for - / --file)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
     println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
     println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter;");
@@ -111,6 +123,9 @@ fn print_usage() {
     println!("ENVIRONMENT:");
     println!("  THAI_NLP_POS_MODEL=<file>          Trained POS model for `tokenize`");
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
+    println!(
+        "  THAI_NLP_NER_BERT_MODEL=<file>[:<file>...]  Transformer NER model(s) for `ner-bert`"
+    );
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
     println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
     println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train, sent-train-nn) for `sent`");
@@ -868,7 +883,12 @@ fn cmd_bert_import(
     keep_corpus: Option<&str>,
     sentence: Option<(f32, u32)>,
     q8: bool,
+    ner: Option<Option<&str>>,
 ) {
+    if let Some(names) = ner {
+        cmd_ner_import(dir, out, names, q8);
+        return;
+    }
     let keep = keep_corpus.map(|c| bert_keep_ids(dir, c));
     let model = Bert::from_hf_dir(dir, labels, keep.as_deref(), 1).unwrap_or_else(|e| {
         eprintln!("error: cannot import {dir}: {e}");
@@ -902,6 +922,130 @@ fn cmd_bert_import(
     );
 }
 
+/// `bert-import --ner`: a token-classification checkpoint as a [`NerBert`] model.
+fn cmd_ner_import(dir: &str, out: &str, label_file: Option<&str>, q8: bool) {
+    let fail = |m: String| -> ! {
+        eprintln!("error: {m}");
+        process::exit(3);
+    };
+    let labels = label_file.map(|f| {
+        let text = fs::read_to_string(f).unwrap_or_else(|e| fail(format!("cannot read {f}: {e}")));
+        thai_nlp_core::ner_bert::parse_labels(&text).unwrap_or_else(|e| fail(format!("{f}: {e}")))
+    });
+    let model = NerBert::from_hf_dir(dir, labels)
+        .unwrap_or_else(|e| fail(format!("cannot import {dir}: {e}")));
+    let bytes = if q8 {
+        model.to_bytes_q8()
+    } else {
+        model.to_bytes()
+    };
+    fs::write(out, bytes).unwrap_or_else(|e| fail(format!("cannot write {out}: {e}")));
+    let c = model.bert().config();
+    eprintln!(
+        "imported {dir}: {} layers, hidden {}, {} labels, {} parameters; saved {out}",
+        c.layers,
+        c.hidden,
+        model.labels().len(),
+        model.bert().param_count()
+    );
+}
+
+/// `ner-bert`: entities of each input line with character offsets.
+fn cmd_ner_bert(args: &[String]) {
+    let mut models: Vec<std::path::PathBuf> = Vec::new();
+    let (mut json, mut file, mut parts) = (false, None, Vec::new());
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--json" => json = true,
+            "--model" | "--file" => {
+                let Some(v) = args.get(i + 1) else {
+                    eprintln!("error: {} needs a value", args[i]);
+                    process::exit(1);
+                };
+                if args[i] == "--model" {
+                    models.extend(env::split_paths(v));
+                } else {
+                    file = Some(v.clone());
+                }
+                i += 1;
+            }
+            other => parts.push(other.to_owned()),
+        }
+        i += 1;
+    }
+    if models.is_empty() {
+        if let Some(v) = env::var_os("THAI_NLP_NER_BERT_MODEL") {
+            models.extend(env::split_paths(&v));
+        }
+    }
+    if models.is_empty() {
+        eprintln!("error: set THAI_NLP_NER_BERT_MODEL or pass --model (see bert-import --ner)");
+        process::exit(3);
+    }
+    let texts: Vec<String> = if let Some(f) = &file {
+        let t = fs::read_to_string(f).unwrap_or_else(|e| {
+            eprintln!("error: failed to read file '{f}': {e}");
+            process::exit(1);
+        });
+        t.lines().map(str::to_owned).collect()
+    } else if parts.join(" ").trim() == "-" {
+        let mut buf = String::new();
+        if let Err(e) = io::stdin().read_to_string(&mut buf) {
+            eprintln!("error: failed to read stdin: {e}");
+            process::exit(1);
+        }
+        buf.lines().map(str::to_owned).collect()
+    } else if parts.is_empty() {
+        print_usage();
+        return;
+    } else {
+        vec![parts.join(" ")]
+    };
+    let loaded: Vec<NerBert> = models
+        .iter()
+        .map(|p| {
+            let bytes = fs::read(p).unwrap_or_else(|e| {
+                eprintln!("error: cannot read {}: {e}", p.display());
+                process::exit(3);
+            });
+            NerBert::from_bytes(&bytes).unwrap_or_else(|e| {
+                eprintln!("error: bad model {}: {e}", p.display());
+                process::exit(3);
+            })
+        })
+        .collect();
+    let ens = NerEnsemble::new(loaded).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(3);
+    });
+    for (text, ents) in texts.iter().zip(ens.entities_batch(&texts)) {
+        let chars: Vec<char> = text.chars().collect();
+        let surface = |a: usize, b: usize| {
+            chars[a.min(chars.len())..b.min(chars.len())]
+                .iter()
+                .collect::<String>()
+        };
+        if json {
+            let items: Vec<String> = ents
+                .iter()
+                .map(|(a, b, t)| {
+                    format!(
+                        "{{\"label\":{},\"text\":{},\"start\":{a},\"end\":{b}}}",
+                        json_str(t),
+                        json_str(&surface(*a, *b))
+                    )
+                })
+                .collect();
+            println!("[{}]", items.join(","));
+        } else {
+            for (a, b, t) in &ents {
+                println!("{t}\t{}\t{a}\t{b}", surface(*a, *b));
+            }
+        }
+    }
+}
+
 fn load_bert(path: &str) -> Bert {
     let bytes = fs::read(path).unwrap_or_else(|e| {
         eprintln!("error: cannot read {path}: {e}");
@@ -910,6 +1054,14 @@ fn load_bert(path: &str) -> Bert {
     if SentenceBert::is_model(&bytes) {
         return SentenceBert::from_bytes(&bytes)
             .map(SentenceBert::into_bert)
+            .unwrap_or_else(|e| {
+                eprintln!("error: bad model {path}: {e}");
+                process::exit(3);
+            });
+    }
+    if NerBert::is_model(&bytes) {
+        return NerBert::from_bytes(&bytes)
+            .map(NerBert::into_bert)
             .unwrap_or_else(|e| {
                 eprintln!("error: bad model {path}: {e}");
                 process::exit(3);
@@ -1387,6 +1539,9 @@ fn main() {
                     opt("--keep").map(String::as_str),
                     sentence,
                     args.iter().any(|a| a == "--q8"),
+                    args.iter()
+                        .any(|a| a == "--ner")
+                        .then(|| opt("--label-names").map(String::as_str)),
                 );
             }
             _ => print_usage(),
@@ -1557,6 +1712,7 @@ fn main() {
             let opts = parse_options(args.get(2..).unwrap_or(&[]));
             cmd_ner(&opts);
         }
+        Some("ner-bert") => cmd_ner_bert(args.get(2..).unwrap_or(&[])),
         Some("ner-train") => match (args.get(2), args.get(3)) {
             (Some(train), Some(out)) => {
                 let clusters = args

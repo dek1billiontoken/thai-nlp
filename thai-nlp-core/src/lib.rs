@@ -6,6 +6,7 @@ pub mod error;
 pub mod eval;
 pub mod json;
 pub mod ner;
+pub mod ner_bert;
 pub mod nn;
 pub mod normalizer;
 pub mod numbers;
@@ -31,6 +32,7 @@ pub use eval::{evaluate_corpus, evaluate_segmentation, EvalMetrics};
 pub use ner::{
     bio_entities, ner_scores, parse_ner_tsv, ClusterTable, Entity, NerScores, NerTagger,
 };
+pub use ner_bert::{NerBert, NerEnsemble, NerSpan};
 pub use nn::{CharCnn, CnnConfig, TrainConfig};
 pub use normalizer::normalize;
 pub use numbers::{
