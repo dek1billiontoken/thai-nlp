@@ -11,7 +11,7 @@ Every model was trained only on data that may be used commercially.
 |---|---:|---:|---|---|
 | sentence segmentation (12 sets, boundary F1) | **81.7** | 78.6 | win | yes, `sent` ([details](#sentence-segmentation)) |
 | named entities (ThaiNER v2.2, entity F1) | **88.60** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
-| word segmentation (7 sets, word F1) | **85.78** (Rust model); 86.28 (Python ensemble of 3) | 85.65 | win | yes, `seg-bert` ([details](#word-segmentation-with-a-transformer-seg-bert)) |
+| word segmentation (7 sets, word F1) | **85.78** (Rust model); 86.28 (Python ensemble of 3) | 85.65 | win | yes, `seg-bert` ([model](https://huggingface.co/JonusNattapong/thai-nlp-seg-large), [details](#word-segmentation-with-a-transformer-seg-bert)) |
 | POS (TUD/PUD/TDT, raw UPOS F1) | 74.54 | **74.7** | behind | not yet |
 | dependencies (raw LAS F1) | 52.02 | **52.8** | behind | not yet |
 | clause segmentation (boundary F1) | 70.35 | **70.8** | behind | not yet |
@@ -211,6 +211,10 @@ multilingual-E5-large fine-tune. It runs on the same pure Rust encoder as `sent`
 | `long` | vistec |
 | `minimal` | khm |
 | `a:0.5,b:0.5` | your own mix |
+
+The 8-bit model is on Hugging Face:
+[JonusNattapong/thai-nlp-seg-large](https://huggingface.co/JonusNattapong/thai-nlp-seg-large)
+(`thai-nlp-seg-large.q8.model`, about 650 MB).
 
 ```bash
 # a directory written by bench/joint/export_seg.py -> one model file (--q8: about 650 MB, f32: 2.3 GB)
