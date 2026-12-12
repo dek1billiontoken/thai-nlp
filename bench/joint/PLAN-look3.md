@@ -29,15 +29,27 @@ Nothing else changes:
 
 ## How the system is chosen (TUD dev only, raw text)
 
-Let T be the retrained teacher ensemble and S the student ensemble. Both are scored on TUD dev with `bench_adapters.py
---task dev-syntax --conventions tud`.
+Let T be the retrained teacher ensemble and S the student ensemble. Both are scored with `bench_adapters.py
+--task dev-syntax --conventions tud` on two dev sets, and on nothing else:
 
-- If S is at most 0.3 below T on both UPOS F1 and LAS F1, S goes to the test sets. Self-training aims at news and
-  Wikipedia text, which TUD dev barely measures. The rule therefore asks only that S does not hurt TUD.
-- Otherwise there is no third look, and this file records why.
+- **all of TUD dev** (362 sentences);
+- **the news and Wikipedia part of TUD dev**: the 151 sentences whose `# filename` starts with `tnc_NWRP` or `wiki`
+  (3,026 words), cut with `make_dev_subset.py`. It is the closest dev data to the text of PUD and TDT and is taken
+  from TUD dev alone. It measures the change of text type, not the annotation conventions of PUD and TDT.
+
+S goes to the test sets only if both hold:
+
+1. on all of TUD dev, S is at most 0.3 below T on UPOS F1 and on LAS F1 (S does not hurt TUD);
+2. on the news and Wikipedia part, the mean of S's UPOS F1 and LAS F1 is above T's (self-training helps on the
+   kind of text where look 2 lost).
+
+Otherwise there is no third look, and this file records why. The second check was added on 12 December 2026,
+before any teacher or student had been scored.
 
 ## The look
 
-The chosen system is scored once on the POS, dependency and clause test sets (raw and gold words) and on the
-word-segmentation benchmark. All numbers are reported as look 3 in RESULTS.md, whether they win or lose. No setting
-is changed after the look.
+The chosen system is scored once on the POS, dependency and clause test sets (raw and gold words). All numbers are
+reported as look 3 in RESULTS.md, whether they win or lose. No setting is changed after the look.
+
+Word segmentation is not scored again: the README's word-segmentation result is that of the released Rust model
+(look 1 in RESULTS.md), and look 3 does not change that model.

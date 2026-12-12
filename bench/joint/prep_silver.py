@@ -7,8 +7,9 @@
         UD_Thai-TDT are excluded by URL when the pages are collected).
 --wiki: Thai Wikipedia plain text (CC BY-SA 4.0), one paragraph per line.
 Each page or paragraph is cut at spaces and line breaks into sentence-like units of 60 to 300 characters (TUD train:
-median 70, mean 89). A unit is dropped when any 16-character shingle of it (whitespace removed) occurs in any benchmark test text (the same filter as
-prep_data.py, here with zero tolerance), when it is a duplicate, or when less than 70% of its letters are Thai.
+median 70, mean 89). A unit is dropped when any 16-character shingle of it (whitespace removed) occurs in any
+benchmark test text (the same filter as prep_data.py, here with zero tolerance), when it is a duplicate, or when less
+than 70% of its letters are Thai.
 The output is one {"id", "src", "text"} per line, in a fixed random order (--seed).
 """
 from __future__ import annotations
@@ -57,7 +58,8 @@ def main():
     ap.add_argument("--wiki", type=Path, required=True)
     ap.add_argument("--n-news", type=int, default=80000)
     ap.add_argument("--n-wiki", type=int, default=40000)
-    ap.add_argument("--wiki-skip", type=int, default=2000, help="skip the first lines of the Wikipedia dump (site pages)")
+    ap.add_argument("--wiki-skip", type=int, default=2000,
+                    help="skip the first lines of the Wikipedia dump (site pages)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
@@ -114,7 +116,8 @@ def main():
             "news_sha256": sha256_file(a.news), "wiki_sha256": sha256_file(a.wiki),
             "test_files": {str(f.relative_to(a.bench_root)): sha256_file(f) for f in files},
             "stats": {k: dict(zip(["checked", "dropped_overlap", "kept"], v)) for k, v in stats.items()}}
-    a.out.with_suffix(".provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    prov_text = json.dumps(prov, indent=1, ensure_ascii=False) + "\n"
+    a.out.with_suffix(".provenance.json").write_text(prov_text, encoding="utf-8")
     print(json.dumps(prov["stats"]), file=sys.stderr)
 
 
