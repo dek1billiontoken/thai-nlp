@@ -2,6 +2,31 @@
 
 A **100% Pure Rust (`std` only)** Thai Natural Language Processing engine & CLI built with **zero external crates** — ~510 KB standalone binary, ~19.4M chars/sec throughput, and built-in **Thai Regional Dialect** support (Isan, Northern, Southern).
 
+## Results against OpenThai2.0-NLP-Core-Lite
+
+All numbers come from the benchmarks' own scorers. Core-Lite numbers are copied from its published tables, not rerun.
+Every model was trained only on data that may be used commercially.
+
+| task (benchmark) | thai-nlp | Core-Lite | | runs in this crate |
+|---|---:|---:|---|---|
+| sentence segmentation (12 sets, boundary F1) | **81.7** | 78.6 | win | yes, `sent` ([details](#sentence-segmentation)) |
+| named entities (ThaiNER v2.2, entity F1) | **88.60** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
+| word segmentation (7 sets, word F1) | **86.28** | 85.65 | win | not yet: Python research code in `bench/joint/` |
+| POS (TUD/PUD/TDT, raw UPOS F1) | 74.54 | **74.7** | behind | not yet |
+| dependencies (raw LAS F1) | 52.02 | **52.8** | behind | not yet |
+| clause segmentation (boundary F1) | 70.35 | **70.8** | behind | not yet |
+| constituency | | 79.4 | not comparable | |
+
+- POS, dependencies and clauses win on UD Thai-TUD but lose on PUD and TDT.
+- Constituency needs iApp's unpublished tree converter.
+- The test sets of the joint model were scored twice, and both looks are disclosed in
+  [`bench/joint/RESULTS.md`](bench/joint/RESULTS.md).
+
+Thai embeddings live in the companion project [thai-embed-rs](https://github.com/dek1billiontoken/thai-embed-rs).
+Its static model `JonusNattapong/thai-embed-static-512` scores 52.92 on all 15 tasks of MTEB(tha, v1). On the 14 tasks
+that every static model has, it scores 54.1, against 51.6 for bekko-static-embedding-v1. It has been submitted to the
+MTEB leaderboard.
+
 ## Easy Installation
 
 ### Option 1: One-line Installer (Linux x86_64 / macOS ARM64, no Rust required)
