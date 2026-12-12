@@ -76,3 +76,32 @@ Clause units come from the predicted tree by the clauseseg README rules; constit
 python bench_adapters.py --ckpt a.pt,b.pt,c.pt --task dev-syntax --ot2 $OT2 --tud-dev data/raw/th_tud-ud-dev.conllu --conventions "short;tud;tud:0.8,ws:0.2;tud:0.5,ws:0.5"
 python bench_adapters.py --ckpt a.pt,b.pt,c.pt --task all --mode both --ot2 $OT2 --wordseg $WS --convention short --clause-rules official --name ens3   # final report only
 ```
+
+## Export the word segmenter to Rust (`seg-bert`)
+
+`export_seg.py` writes the encoder and the word-segmentation head of a checkpoint in the format that
+`thai-nlp bert-import --seg` reads:
+- `model.safetensors`: the encoder, fp16;
+- `seg_head.safetensors`: character embeddings, the BiLSTM and the boundary layer, fp32;
+- `config.json`, `tokenizer.json` and `seg_head.json`.
+
+`--ref` also runs the PyTorch model on CPU over a text file and saves its words and probabilities, to check the Rust
+port against.
+
+```bash
+python export_seg.py runs/e5l/best_comp.pt seg-export --ref dev_lines.txt --ref-out ref.jsonl --convention short
+thai-nlp bert-import seg-export seg.q8.model --seg --q8          # or without --q8 for f32 weights
+THAI_NLP_SEG_BERT_MODEL=seg.q8.model thai-nlp seg-bert --json --file dev_lines.txt
+```
+
+Check on the look-1 model (multilingual-E5-large, convention `short`):
+- 305 dev lines: the Rust f32 model gives the same words as PyTorch on all 305 lines; the 8-bit model on 299 lines
+  (word F1 99.90 against PyTorch).
+- Test sets: the 8-bit model was run on four sets only to measure the rounding (no setting was chosen from them):
+
+  | set | PyTorch (look 1) | Rust 8-bit | difference |
+  |---|---:|---:|---:|
+  | tud | 88.70 | 88.65 | -0.05 |
+  | ws160 | 88.58 | 88.47 | -0.11 |
+  | orchidndd | 77.51 | 77.55 | +0.04 |
+  | pud | 86.18 | 86.21 | +0.03 |
