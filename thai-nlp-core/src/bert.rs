@@ -1302,14 +1302,14 @@ fn find(v: &Unigram, piece: &str) -> Option<u32> {
 }
 
 /// A safetensors file in memory.
-struct SafeTensors {
+pub(crate) struct SafeTensors {
     bytes: Vec<u8>,
     header: Json,
     data: usize,
 }
 
 impl SafeTensors {
-    fn read(path: &Path) -> Result<Self> {
+    pub(crate) fn read(path: &Path) -> Result<Self> {
         let bytes = fs::read(path).map_err(Error::Io)?;
         let bad = || Error::InvalidInput("safetensors: bad header".into());
         let n = bytes
@@ -1330,7 +1330,7 @@ impl SafeTensors {
     }
 
     /// A tensor as f32 values with its shape, `None` if absent.
-    fn tensor(&self, name: &str) -> Result<Option<(Vec<f32>, Vec<usize>)>> {
+    pub(crate) fn tensor(&self, name: &str) -> Result<Option<(Vec<f32>, Vec<usize>)>> {
         let Some(e) = self.header.get(name) else {
             return Ok(None);
         };

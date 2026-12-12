@@ -12,6 +12,7 @@ pub mod normalizer;
 pub mod numbers;
 pub mod pos_tagger;
 pub mod romanize;
+pub mod seg_bert;
 pub mod segmenter;
 pub mod sent_bert;
 pub mod sent_model;
@@ -41,6 +42,7 @@ pub use numbers::{
 };
 pub use pos_tagger::{parse_conllu, PosTag, PosTagger};
 pub use romanize::{romanize, romanize_words, Romanizer};
+pub use seg_bert::{SegBert, SegEnsemble};
 pub use segmenter::{parse_conllu_words, Segmenter};
 pub use sent_bert::SentenceBert;
 pub use sent_model::{parse_sentence_docs, SentenceSegmenter};

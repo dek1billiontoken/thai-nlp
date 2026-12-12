@@ -2,6 +2,31 @@
 
 A **100% Pure Rust (`std` only)** Thai Natural Language Processing engine & CLI built with **zero external crates** — ~510 KB standalone binary, ~19.4M chars/sec throughput, and built-in **Thai Regional Dialect** support (Isan, Northern, Southern).
 
+## Results against OpenThai2.0-NLP-Core-Lite
+
+All numbers come from the benchmarks' own scorers. Core-Lite numbers are copied from its published tables, not rerun.
+Every model was trained only on data that may be used commercially.
+
+| task (benchmark) | thai-nlp | Core-Lite | | runs in this crate |
+|---|---:|---:|---|---|
+| sentence segmentation (12 sets, boundary F1) | **81.7** | 78.6 | win | yes, `sent` ([details](#sentence-segmentation)) |
+| named entities (ThaiNER v2.2, entity F1) | **88.60** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
+| word segmentation (7 sets, word F1) | **85.78** (Rust model); 86.28 (Python ensemble of 3) | 85.65 | win | yes, `seg-bert` ([details](#word-segmentation-with-a-transformer-seg-bert)) |
+| POS (TUD/PUD/TDT, raw UPOS F1) | 74.54 | **74.7** | behind | not yet |
+| dependencies (raw LAS F1) | 52.02 | **52.8** | behind | not yet |
+| clause segmentation (boundary F1) | 70.35 | **70.8** | behind | not yet |
+| constituency | | 79.4 | not comparable | |
+
+- POS, dependencies and clauses win on UD Thai-TUD but lose on PUD and TDT.
+- Constituency needs iApp's unpublished tree converter.
+- The test sets of the joint model were scored twice, and both looks are disclosed in
+  [`bench/joint/RESULTS.md`](bench/joint/RESULTS.md).
+
+Thai embeddings live in the companion project [thai-embed-rs](https://github.com/dek1billiontoken/thai-embed-rs).
+Its static model `JonusNattapong/thai-embed-static-512` scores 52.92 on all 15 tasks of MTEB(tha, v1). On the 14 tasks
+that every static model has, it scores 54.1, against 51.6 for bekko-static-embedding-v1. It has been submitted to the
+MTEB leaderboard.
+
 ## Easy Installation
 
 ### Option 1: One-line Installer (Linux x86_64 / macOS ARM64, no Rust required)
@@ -164,6 +189,56 @@ v2.2 validation texts: identical entity sets for 300 / 300 texts with f32 weight
 with 8-bit weights (entity F1 of Rust against PyTorch 100.0 / 99.6). A single large model reads
 about 300 Thai characters per second on a 4-core CPU (texts are spread over the cores; an ensemble
 of three is about three times slower and needs about 2.2 GB of memory per model).
+
+## Word segmentation with a transformer (`seg-bert`)
+
+`thai-nlp seg-bert` segments with the word-segmentation part of the joint model in `bench/joint/`, a
+multilingual-E5-large fine-tune. It runs on the same pure Rust encoder as `sent` and `ner-bert`:
+- every subword piece's hidden state goes to its characters;
+- a character embedding and a position-in-piece embedding are added;
+- a one-layer BiLSTM reads the characters;
+- one boundary logit per segmentation convention comes out.
+
+`--convention` picks or mixes the conventions it was trained on:
+
+| name | convention |
+|---|---|
+| `tud` | UD Thai-TUD |
+| `vistec` | VISTEC-TP-TH-2021 |
+| `ws` | Wisesight |
+| `khm` | khammoon |
+| `short` (default) | tud 0.6 + ws 0.4 |
+| `long` | vistec |
+| `minimal` | khm |
+| `a:0.5,b:0.5` | your own mix |
+
+```bash
+# a directory written by bench/joint/export_seg.py -> one model file (--q8: about 650 MB, f32: 2.3 GB)
+thai-nlp bert-import seg-export-dir seg.q8.model --seg --q8
+
+THAI_NLP_SEG_BERT_MODEL=seg.q8.model thai-nlp seg-bert "ฉันกินข้าวที่บ้านกับครอบครัว"
+# ฉัน|กิน|ข้าว|ที่|บ้าน|กับ|ครอบครัว
+# --json: [{"text":"ฉัน","start":0,"end":3},...]; --file f or - : one text per line; several --model are averaged
+```
+
+Word F1 on [OpenThai2.0-WordSeg-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-WordSeg-Benchmark),
+with one fixed convention (`short`) for every set, scored with the benchmark's own scorer:
+
+| system | mean of 7 | tud | pud | ws160 | vistec | bestdd | orchidndd | khm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| thai-nlp `seg-bert` (E5-large, PyTorch reference) | **85.78** | 88.70 | **86.18** | **88.58** | 86.46 | 86.65 | 77.51 | **86.40** |
+| OpenThai2.0-NLP-Core-Lite (`short`, their table) | 85.65 | **90.3** | 84.7 | 88.3 | **87.9** | **87.0** | **79.1** | 82.3 |
+
+These are the PyTorch model's test scores. The Rust port with f32 weights gives the same words on all 305 development
+lines it was checked on, the 8-bit model on 299 of 305. On four of the test sets the 8-bit model scores within 0.11
+of PyTorch (tud 88.65, ws160 88.47, orchidndd 77.55, pud 86.21); these runs only measured the rounding. The training data may all be used commercially:
+- UD Thai-TUD (CC BY-SA 4.0);
+- VISTEC-TP-TH-2021 train (CC BY-SA 3.0);
+- Wisesight-1000 (CC0);
+- the CC BY-SA 4.0 rows of khammoon.
+
+BEST, ORCHID and LST20 were not used, so the BEST and ORCHID sets are out of domain. On 4 CPU cores the model segments
+about 290 Thai characters per second. Details and every test-set look: [`bench/joint/RESULTS.md`](bench/joint/RESULTS.md).
 
 ## Workspace Architecture
 
