@@ -12,8 +12,8 @@ use thai_nlp_core::{
     parse_conllu_words, parse_ner_tsv, parse_sentence_docs, parse_thai_date, sent_tokenize,
     tcc_iter, thai_digits_to_arabic, thaiword_to_num, Bert, BertTrainConfig, ClusterTable,
     CnnConfig, DetectedDialect, Dialect, DialectAnalyzer, NerBert, NerEnsemble, NerTagger,
-    PosTagger, Romanizer, Segmenter, SentenceBert, SentenceNet, SentenceSegmenter, SpellChecker,
-    Stopwords, Tokenizer, TrainConfig, Unigram,
+    PosTagger, Romanizer, SegBert, SegEnsemble, Segmenter, SentenceBert, SentenceNet,
+    SentenceSegmenter, SpellChecker, Stopwords, Tokenizer, TrainConfig, Unigram,
 };
 use thai_nlp_dict::Trie;
 
@@ -88,6 +88,10 @@ fn print_usage() {
     println!(
         "                                     the JSON array) as an entity model for `ner-bert`"
     );
+    println!(
+        "                                     [--seg]: save a directory from bench/joint/export_seg.py"
+    );
+    println!("                                     (encoder + seg_head.safetensors) as a model for `seg-bert`");
     println!("  bert-tokenize <model> < lines      Token ids of each line");
     println!("  bert-hidden <model> <text>         Tokens and first hidden dimensions (JSON, for checking)");
     println!(
@@ -105,6 +109,9 @@ fn print_usage() {
     println!("  ner-bert [--model m]... [--json] <text | - | --file f>");
     println!("                                     Transformer entities with character offsets (bert-import --ner");
     println!("                                     models, several are averaged; one text per line for - / --file)");
+    println!("  seg-bert [--model m]... [--convention short] [--threshold 0.5] [--json] <text | - | --file f>");
+    println!("                                     Transformer word segmentation (bert-import --seg models, several");
+    println!("                                     are averaged; one text per line for - / --file; words joined by |)");
     println!("  ner-train <train.tsv> <out.model> [epochs] [log2 buckets, 18] [--clusters c.tsv]  Train NER on token<TAB>BIO tag");
     println!("  ner-eval <model> <test.tsv>        Entity-level precision / recall / F1");
     println!("  seg-train <train.conllu> <out.model> [epochs] [log2 buckets, 20]  Train the learned segmenter;");
@@ -125,6 +132,9 @@ fn print_usage() {
     println!("  THAI_NLP_NER_MODEL=<file>          NER model (ner-train) for `ner`");
     println!(
         "  THAI_NLP_NER_BERT_MODEL=<file>[:<file>...]  Transformer NER model(s) for `ner-bert`"
+    );
+    println!(
+        "  THAI_NLP_SEG_BERT_MODEL=<file>[:<file>...]  Transformer word segmenter(s) for `seg-bert`"
     );
     println!("  THAI_NLP_SEG_MODEL=<file>          Learned segmenter (seg-train) for `tokenize` and `segment`");
     println!("  THAI_NLP_SEG_STYLE=<name>          Style of a multi-style segmenter (default: its first)");
@@ -922,6 +932,133 @@ fn cmd_bert_import(
     );
 }
 
+/// `bert-import --seg`: an exported joint checkpoint as a [`SegBert`] model.
+fn cmd_seg_import(dir: &str, out: &str, q8: bool) {
+    let fail = |m: String| -> ! {
+        eprintln!("error: {m}");
+        process::exit(3);
+    };
+    let model =
+        SegBert::from_dir(dir).unwrap_or_else(|e| fail(format!("cannot import {dir}: {e}")));
+    let bytes = if q8 {
+        model.to_bytes_q8()
+    } else {
+        model.to_bytes()
+    };
+    fs::write(out, bytes).unwrap_or_else(|e| fail(format!("cannot write {out}: {e}")));
+    let c = model.bert().config();
+    eprintln!(
+        "imported {dir}: {} layers, hidden {}, {} parameters; saved {out}",
+        c.layers,
+        c.hidden,
+        model.bert().param_count()
+    );
+}
+
+/// `seg-bert`: words of each input line (`--json`: words with character offsets).
+fn cmd_seg_bert(args: &[String]) {
+    let mut models: Vec<std::path::PathBuf> = Vec::new();
+    let (mut json, mut file, mut parts) = (false, None, Vec::new());
+    let (mut conv, mut threshold) = ("short".to_owned(), 0.5f32);
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--json" => json = true,
+            "--model" | "--file" | "--convention" | "--threshold" => {
+                let Some(v) = args.get(i + 1) else {
+                    eprintln!("error: {} needs a value", args[i]);
+                    process::exit(1);
+                };
+                match args[i].as_str() {
+                    "--model" => models.extend(env::split_paths(v)),
+                    "--file" => file = Some(v.clone()),
+                    "--convention" => conv.clone_from(v),
+                    _ => {
+                        threshold = v.parse().unwrap_or_else(|_| {
+                            eprintln!("error: bad --threshold {v}");
+                            process::exit(1);
+                        });
+                    }
+                }
+                i += 1;
+            }
+            other => parts.push(other.to_owned()),
+        }
+        i += 1;
+    }
+    let weights = thai_nlp_core::seg_bert::parse_convention(&conv).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(1);
+    });
+    if models.is_empty() {
+        if let Some(v) = env::var_os("THAI_NLP_SEG_BERT_MODEL") {
+            models.extend(env::split_paths(&v));
+        }
+    }
+    if models.is_empty() {
+        eprintln!("error: set THAI_NLP_SEG_BERT_MODEL or pass --model (see bert-import --seg)");
+        process::exit(3);
+    }
+    let texts: Vec<String> = if let Some(f) = &file {
+        let t = fs::read_to_string(f).unwrap_or_else(|e| {
+            eprintln!("error: failed to read file '{f}': {e}");
+            process::exit(1);
+        });
+        t.lines().map(str::to_owned).collect()
+    } else if parts.join(" ").trim() == "-" {
+        let mut buf = String::new();
+        if let Err(e) = io::stdin().read_to_string(&mut buf) {
+            eprintln!("error: failed to read stdin: {e}");
+            process::exit(1);
+        }
+        buf.lines().map(str::to_owned).collect()
+    } else if parts.is_empty() {
+        print_usage();
+        return;
+    } else {
+        vec![parts.join(" ")]
+    };
+    let loaded: Vec<SegBert> = models
+        .iter()
+        .map(|p| {
+            let bytes = fs::read(p).unwrap_or_else(|e| {
+                eprintln!("error: cannot read {}: {e}", p.display());
+                process::exit(3);
+            });
+            SegBert::from_bytes(&bytes).unwrap_or_else(|e| {
+                eprintln!("error: bad model {}: {e}", p.display());
+                process::exit(3);
+            })
+        })
+        .collect();
+    let ens = SegEnsemble::new(loaded).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(3);
+    });
+    for (text, spans) in texts
+        .iter()
+        .zip(ens.segment_batch(&texts, &weights, threshold))
+    {
+        let chars: Vec<char> = text.chars().collect();
+        let word = |a: usize, b: usize| chars[a..b].iter().collect::<String>();
+        if json {
+            let items: Vec<String> = spans
+                .iter()
+                .map(|&(a, b)| {
+                    format!(
+                        "{{\"text\":{},\"start\":{a},\"end\":{b}}}",
+                        json_str(&word(a, b))
+                    )
+                })
+                .collect();
+            println!("[{}]", items.join(","));
+        } else {
+            let words: Vec<String> = spans.iter().map(|&(a, b)| word(a, b)).collect();
+            println!("{}", words.join("|"));
+        }
+    }
+}
+
 /// `bert-import --ner`: a token-classification checkpoint as a [`NerBert`] model.
 fn cmd_ner_import(dir: &str, out: &str, label_file: Option<&str>, q8: bool) {
     let fail = |m: String| -> ! {
@@ -1054,6 +1191,14 @@ fn load_bert(path: &str) -> Bert {
     if SentenceBert::is_model(&bytes) {
         return SentenceBert::from_bytes(&bytes)
             .map(SentenceBert::into_bert)
+            .unwrap_or_else(|e| {
+                eprintln!("error: bad model {path}: {e}");
+                process::exit(3);
+            });
+    }
+    if SegBert::is_model(&bytes) {
+        return SegBert::from_bytes(&bytes)
+            .map(|m| m.bert().clone())
             .unwrap_or_else(|e| {
                 eprintln!("error: bad model {path}: {e}");
                 process::exit(3);
@@ -1517,6 +1662,9 @@ fn main() {
             _ => print_usage(),
         },
         Some("bert-import") => match (args.get(2), args.get(3)) {
+            (Some(dir), Some(out)) if args.iter().any(|a| a == "--seg") => {
+                cmd_seg_import(dir, out, args.iter().any(|a| a == "--q8"));
+            }
             (Some(dir), Some(out)) => {
                 let opt = |name: &str| {
                     args.iter()
@@ -1713,6 +1861,7 @@ fn main() {
             cmd_ner(&opts);
         }
         Some("ner-bert") => cmd_ner_bert(args.get(2..).unwrap_or(&[])),
+        Some("seg-bert") => cmd_seg_bert(args.get(2..).unwrap_or(&[])),
         Some("ner-train") => match (args.get(2), args.get(3)) {
             (Some(train), Some(out)) => {
                 let clusters = args
