@@ -19,13 +19,26 @@ are scored once more. It is committed before the look.
    articles of UD_Thai-TDT are excluded by URL.
 3. The teacher ensemble labels these units with `predict.py`: words in the `tud` convention, UPOS, heads and
    relations.
-4. Train three students (XLM-R large, seeds 2, 3 and 4) from the encoder's pretrained weights on the look-2 data plus
-   the silver rows as a new source `silv`, with `--mix tud=0.2,silv=0.2,vistec=0.2,ws=0.05,khm=0.35`. Steps, batch,
+4. Add about 600 hand-annotated sentences (`hand/*.conllu`): news and encyclopedia-style sentences written and
+   annotated for this project in the TUD conventions, without looking at any test set. `prep_hand.py` turns them into
+   rows of a new source `hand`, dropping any sentence that shares 32 or more characters, or 30% of its 16-character
+   shingles, with any benchmark test text.
+5. Train three students (XLM-R large, seeds 2, 3 and 4) from the encoder's pretrained weights on the look-2 data plus
+   the silver and hand rows, with `--mix tud=0.2,silv=0.15,hand=0.05,vistec=0.2,ws=0.05,khm=0.35`. Steps, batch,
    learning rates and all other settings are those of look 2.
 
 Nothing else changes:
 - syntax runs with `--convention tud` and word segmentation with `short`;
 - the clause rules are the benchmark's own (`official`).
+
+### Amendment of 13 December 2026
+
+The first attempt lost its Colab runtime after the teachers had labelled the silver set and before any student was
+scored. By then the retrained teacher ensemble had been scored on all of TUD dev (UPOS F1 83.46, LAS F1 66.25,
+clause F1 77.59), but not on the news and Wikipedia part. Step 4 (the hand-annotated sentences) and the new `--mix`
+in step 5 were added after that, and before any student was trained or scored. The teachers are retrained with the
+same command, and both dev checks below use the retrained ensemble. Every finished stage (teacher checkpoints, silver
+labels, student checkpoints) is copied to a private Hugging Face repository as soon as it exists.
 
 ## How the system is chosen (TUD dev only, raw text)
 

@@ -1,0 +1,2265 @@
+# sent_id = loc-1
+# text = เมื่อเวลา 02.30 น. วันที่ 14 มี.ค. พ.ต.ท.ธีรวัฒน์ แสงจันทร์ สารวัตรเวร สภ.บ้านโคก ได้รับแจ้งเหตุรถกระบะชนเสาไฟฟ้า
+1	เมื่อ	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	เวลา	_	NOUN	_	_	16	obl	_	_
+3	02.30	_	NUM	_	_	2	nummod	_	_
+4	น.	_	NOUN	_	_	3	clf	_	_
+5	วัน	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+6	ที่	_	PART	_	_	5	amod	_	_
+7	14	_	NUM	_	_	6	nummod	_	_
+8	มี.ค.	_	NOUN	_	_	7	flat	_	_
+9	พ.ต.ท.	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+10	ธีรวัฒน์	_	PROPN	_	_	9	nmod	_	_
+11	แสงจันทร์	_	PROPN	_	_	10	flat	_	_
+12	สารวัตร	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+13	เวร	_	NOUN	_	_	12	nmod	_	_
+14	สภ.	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	บ้านโคก	_	PROPN	_	_	14	nmod	_	_
+16	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+17	รับ	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	แจ้ง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+19	เหตุ	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	รถ	_	NOUN	_	_	22	nsubj	_	SpaceAfter=No
+21	กระบะ	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	ชน	_	VERB	_	_	19	acl	_	SpaceAfter=No
+23	เสา	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	ไฟฟ้า	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+
+# sent_id = loc-2
+# text = ผู้บาดเจ็บทั้ง 3 รายถูกนำส่งโรงพยาบาลบ้านโคกโดยเจ้าหน้าที่กู้ภัย
+1	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	บาด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	เจ็บ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ทั้ง	_	ADV	_	_	5	advmod	_	_
+5	3	_	NUM	_	_	1	nummod	_	_
+6	ราย	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	ถูก	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	นำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ส่ง	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	โรง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	พยาบาล	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	บ้านโคก	_	PROPN	_	_	10	nmod	_	SpaceAfter=No
+13	โดย	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	เจ้า	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+15	หน้า	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ที่	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	กู้	_	VERB	_	_	14	acl	_	SpaceAfter=No
+18	ภัย	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = loc-3
+# text = นายสมศักดิ์ พรหมดี อายุ 52 ปี ชาวบ้านในพื้นที่ กล่าวว่า ถนนสายนี้มืดมากและเกิดอุบัติเหตุบ่อย
+1	นาย	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	สมศักดิ์	_	PROPN	_	_	1	flat	_	_
+3	พรหมดี	_	PROPN	_	_	2	flat	_	_
+4	อายุ	_	NOUN	_	_	1	nmod	_	_
+5	52	_	NUM	_	_	4	nummod	_	_
+6	ปี	_	NOUN	_	_	5	clf	_	_
+7	ชาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+8	บ้าน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	พื้น	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+11	ที่	_	NOUN	_	_	10	compound	_	_
+12	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	ว่า	_	SCONJ	_	_	17	mark	_	_
+14	ถนน	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+15	สาย	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+16	นี้	_	DET	_	_	14	det	_	SpaceAfter=No
+17	มืด	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+18	มาก	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+19	และ	_	CCONJ	_	_	20	cc	_	SpaceAfter=No
+20	เกิด	_	VERB	_	_	17	conj	_	SpaceAfter=No
+21	อุบัติเหตุ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	บ่อย	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+
+# sent_id = loc-4
+# text = กรมอุตุนิยมวิทยาประกาศเตือนว่าจะมีฝนตกหนักในภาคใต้ตั้งแต่วันนี้จนถึงวันอาทิตย์
+1	กรม	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	อุตุนิยมวิทยา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	เตือน	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+6	จะ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	มี	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+8	ฝน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ตก	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	หนัก	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ภาค	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+13	ใต้	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ตั้งแต่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	วัน	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+16	นี้	_	DET	_	_	15	det	_	SpaceAfter=No
+17	จนถึง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	วัน	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+19	อาทิตย์	_	PROPN	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = loc-5
+# text = ศาลจังหวัดนครพนมพิพากษาจำคุกจำเลยเป็นเวลา 8 ปี ในข้อหาลักทรัพย์ในเวลากลางคืน
+1	ศาล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	นครพนม	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	พิพากษา	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	จำ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	คุก	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	จำเลย	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+8	เป็น	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	เวลา	_	NOUN	_	_	5	advcl	_	_
+10	8	_	NUM	_	_	9	nummod	_	_
+11	ปี	_	NOUN	_	_	10	clf	_	_
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ข้อ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+14	หา	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ลัก	_	VERB	_	_	13	acl	_	SpaceAfter=No
+16	ทรัพย์	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เวลา	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+19	กลางคืน	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = loc-6
+# text = ตำรวจได้ตรวจค้นบ้านพักของผู้ต้องหาและพบยาบ้าจำนวน 4,000 เม็ด ซุกซ่อนอยู่ในตู้เสื้อผ้า
+1	ตำรวจ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ตรวจ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ค้น	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	บ้าน	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	พัก	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ผู้	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+9	ต้อง	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	หา	_	VERB	_	_	8	acl	_	SpaceAfter=No
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	พบ	_	VERB	_	_	3	conj	_	SpaceAfter=No
+13	ยา	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	บ้า	_	ADJ	_	_	13	compound	_	SpaceAfter=No
+15	จำนวน	_	NOUN	_	_	13	nmod	_	_
+16	4,000	_	NUM	_	_	15	nummod	_	_
+17	เม็ด	_	NOUN	_	_	16	clf	_	_
+18	ซุก	_	VERB	_	_	13	acl	_	SpaceAfter=No
+19	ซ่อน	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	อยู่	_	VERB	_	_	18	compound	_	SpaceAfter=No
+21	ใน	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	ตู้	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+23	เสื้อผ้า	_	NOUN	_	_	22	nmod	_	SpaceAfter=No
+
+# sent_id = loc-7
+# text = น้ำท่วมสูงกว่า 1 เมตร ทำให้ชาวบ้านใน ต.ท่าเรือ อ.เมือง ต้องอพยพไปอยู่ที่วัดใกล้เคียง
+1	น้ำท่วม	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	สูง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	กว่า	_	ADV	_	_	4	advmod	_	_
+4	1	_	NUM	_	_	5	nummod	_	_
+5	เมตร	_	NOUN	_	_	2	obj	_	_
+6	ทำให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+8	บ้าน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	_
+10	ต.	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+11	ท่าเรือ	_	PROPN	_	_	10	nmod	_	_
+12	อ.	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	เมือง	_	PROPN	_	_	12	nmod	_	_
+14	ต้อง	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	อพยพ	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+16	ไป	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	อยู่	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ที่	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	วัด	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+20	ใกล้เคียง	_	VERB	_	_	19	acl	_	SpaceAfter=No
+
+# sent_id = loc-8
+# text = นางสาวพิมพ์ลดา ศรีสุข ผู้เสียหาย เดินทางมาแจ้งความที่ สภ.เมืองพิษณุโลก หลังถูกหลอกให้โอนเงินกว่า 2 แสนบาท
+1	นางสาว	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	พิมพ์ลดา	_	PROPN	_	_	1	flat	_	_
+3	ศรีสุข	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	เสีย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	หาย	_	VERB	_	_	5	compound	_	_
+7	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ทาง	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	มา	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	แจ้ง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ความ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ที่	_	ADP	_	_	13	case	_	_
+13	สภ.	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	เมืองพิษณุโลก	_	PROPN	_	_	13	nmod	_	_
+15	หลัง	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	ถูก	_	AUX	_	_	17	aux	_	SpaceAfter=No
+17	หลอก	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+18	ให้	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+19	โอน	_	VERB	_	_	17	ccomp	_	SpaceAfter=No
+20	เงิน	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	กว่า	_	ADV	_	_	23	advmod	_	_
+22	2	_	NUM	_	_	23	nummod	_	_
+23	แสน	_	NUM	_	_	20	nummod	_	SpaceAfter=No
+24	บาท	_	NOUN	_	_	23	clf	_	SpaceAfter=No
+
+# sent_id = loc-9
+# text = แพทย์เตือนประชาชนให้ระวังโรคไข้เลือดออกซึ่งมักระบาดในช่วงฤดูฝน
+1	แพทย์	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	เตือน	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ประชาชน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ให้	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+5	ระวัง	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	โรค	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ไข้	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เลือด	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ออก	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	ซึ่ง	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+11	มัก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ระบาด	_	VERB	_	_	6	acl	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ช่วง	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ฤดู	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	ฝน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+
+# sent_id = loc-10
+# text = คนร้ายใช้อาวุธปืนยิงนายวิชัย ทองมา เสียชีวิตคาที่ ก่อนขับรถจักรยานยนต์หลบหนีไป
+1	คน	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ร้าย	_	ADJ	_	_	1	compound	_	SpaceAfter=No
+3	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	อาวุธ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ปืน	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ยิง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+7	นาย	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	วิชัย	_	PROPN	_	_	7	flat	_	_
+9	ทองมา	_	PROPN	_	_	8	flat	_	_
+10	เสีย	_	VERB	_	_	6	compound	_	SpaceAfter=No
+11	ชีวิต	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	คาที่	_	ADV	_	_	10	advmod	_	_
+13	ก่อน	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ขับ	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+15	รถ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	จักรยานยนต์	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	หลบ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+18	หนี	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ไป	_	VERB	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = loc-11
+# text = ขณะนี้เจ้าหน้าที่กำลังเร่งตรวจสอบภาพจากกล้องวงจรปิดเพื่อติดตามตัวคนร้าย
+1	ขณะ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+2	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+3	เจ้า	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+4	หน้า	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	ที่	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	กำลัง	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เร่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ตรวจ	_	VERB	_	_	7	xcomp	_	SpaceAfter=No
+9	สอบ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ภาพ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	กล้อง	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	วงจร	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ปิด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เพื่อ	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	ติดตาม	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+17	ตัว	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	คน	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ร้าย	_	ADJ	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = loc-12
+# text = รถทัวร์โดยสารเสียหลักพลิกคว่ำลงข้างทาง มีผู้โดยสารได้รับบาดเจ็บ 17 ราย
+1	รถ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ทัวร์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	โดยสาร	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	เสีย	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	หลัก	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	พลิก	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	คว่ำ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ลง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ข้าง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ทาง	_	NOUN	_	_	9	compound	_	_
+11	มี	_	VERB	_	_	4	parataxis	_	SpaceAfter=No
+12	ผู้	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	โดยสาร	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ได้	_	VERB	_	_	12	acl	_	SpaceAfter=No
+15	รับ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	บาด	_	VERB	_	_	14	compound	_	SpaceAfter=No
+17	เจ็บ	_	VERB	_	_	16	compound	_	_
+18	17	_	NUM	_	_	12	nummod	_	_
+19	ราย	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = loc-13
+# text = "เราไม่คิดว่าน้ำจะมาเร็วขนาดนี้" นางบุญมี แก้วใส กล่าวกับผู้สื่อข่าว
+1	"	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+2	เรา	_	PRON	_	_	4	nsubj	_	SpaceAfter=No
+3	ไม่	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	คิด	_	VERB	_	_	16	ccomp	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+6	น้ำ	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+7	จะ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	มา	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+9	เร็ว	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+10	ขนาด	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+12	"	_	PUNCT	_	_	4	punct	_	_
+13	นาง	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+14	บุญมี	_	PROPN	_	_	13	flat	_	_
+15	แก้วใส	_	PROPN	_	_	14	flat	_	_
+16	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+17	กับ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ผู้	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	สื่อ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ข่าว	_	NOUN	_	_	19	compound	_	SpaceAfter=No
+
+# sent_id = loc-14
+# text = พ.ต.อ.ชาตรี วงศ์ใหญ่ ผกก.สภ.หนองบัว เปิดเผยว่า ผู้ต้องหาให้การรับสารภาพตลอดข้อกล่าวหา
+1	พ.ต.อ.	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ชาตรี	_	PROPN	_	_	1	nmod	_	_
+3	วงศ์ใหญ่	_	PROPN	_	_	2	flat	_	_
+4	ผกก.	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	สภ.	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	หนองบัว	_	PROPN	_	_	5	nmod	_	_
+7	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	เผย	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ว่า	_	SCONJ	_	_	13	mark	_	_
+10	ผู้	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+11	ต้อง	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	หา	_	VERB	_	_	10	acl	_	SpaceAfter=No
+13	ให้	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	รับ	_	VERB	_	_	13	compound	_	SpaceAfter=No
+16	สารภาพ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ตลอด	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ข้อ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+19	กล่าว	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	หา	_	VERB	_	_	19	compound	_	SpaceAfter=No
+
+# sent_id = loc-15
+# text = อุณหภูมิในจังหวัดเชียงรายลดลงเหลือ 9 องศาเซลเซียสเมื่อเช้าวันจันทร์
+1	อุณหภูมิ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ใน	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	เชียงราย	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+5	ลด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ลง	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	เหลือ	_	VERB	_	_	5	compound	_	_
+8	9	_	NUM	_	_	9	nummod	_	_
+9	องศา	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	เซลเซียส	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	เมื่อ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	เช้า	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+13	วัน	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	จันทร์	_	PROPN	_	_	13	compound	_	SpaceAfter=No
+
+# sent_id = loc-16
+# text = ศาลอนุญาตให้ปล่อยตัวผู้ต้องหาชั่วคราวโดยใช้หลักทรัพย์ประกัน 100,000 บาท
+1	ศาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	อนุญาต	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ให้	_	SCONJ	_	_	4	mark	_	SpaceAfter=No
+4	ปล่อย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+5	ตัว	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ผู้	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ต้อง	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	หา	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	ชั่วคราว	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+10	โดย	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+11	ใช้	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+12	หลัก	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ทรัพย์	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ประกัน	_	VERB	_	_	12	acl	_	_
+15	100,000	_	NUM	_	_	12	nummod	_	_
+16	บาท	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = loc-17
+# text = เพลิงไหม้โกดังเก็บสินค้าย่านบางนาเมื่อคืนที่ผ่านมา โดยไม่มีผู้ได้รับบาดเจ็บ
+1	เพลิง	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ไหม้	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	โกดัง	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เก็บ	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	สินค้า	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ย่าน	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+7	บางนา	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+8	เมื่อ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	คืน	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	ผ่าน	_	VERB	_	_	9	acl	_	SpaceAfter=No
+12	มา	_	ADV	_	_	11	advmod	_	_
+13	โดย	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	มี	_	VERB	_	_	2	advcl	_	SpaceAfter=No
+16	ผู้	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ได้	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	รับ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	บาด	_	VERB	_	_	17	compound	_	SpaceAfter=No
+20	เจ็บ	_	VERB	_	_	19	compound	_	SpaceAfter=No
+
+# sent_id = loc-18
+# text = ผู้ว่าราชการจังหวัดสั่งการให้ทุกอำเภอเตรียมเครื่องสูบน้ำไว้รับมือกับพายุลูกใหม่
+1	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ว่า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ราชการ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	สั่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ให้	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	ทุก	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	อำเภอ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+10	เตรียม	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+11	เครื่อง	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	สูบ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ไว้	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+15	รับมือ	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+16	กับ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	พายุ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	ลูก	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+19	ใหม่	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = loc-19
+# text = ทั้งนี้ ผู้ต้องหาทั้งสองคนเคยถูกจับกุมในคดียาเสพติดมาแล้วหลายครั้ง
+1	ทั้งนี้	_	CCONJ	_	_	10	cc	_	_
+2	ผู้	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+3	ต้อง	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	หา	_	VERB	_	_	2	acl	_	SpaceAfter=No
+5	ทั้ง	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+6	สอง	_	NUM	_	_	2	nummod	_	SpaceAfter=No
+7	คน	_	NOUN	_	_	6	clf	_	SpaceAfter=No
+8	เคย	_	AUX	_	_	10	aux	_	SpaceAfter=No
+9	ถูก	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	จับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	กุม	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	คดี	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	ยา	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	เสพ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ติด	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	มา	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+18	แล้ว	_	AUX	_	_	10	aux	_	SpaceAfter=No
+19	หลาย	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	ครั้ง	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+
+# sent_id = loc-20
+# text = หากพบเห็นบุคคลต้องสงสัย สามารถแจ้งได้ที่สายด่วน 191 ตลอด 24 ชั่วโมง
+1	หาก	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	พบ	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+3	เห็น	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	บุคคล	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+5	ต้อง	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	สงสัย	_	VERB	_	_	4	acl	_	_
+7	สามารถ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	แจ้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ได้	_	AUX	_	_	8	aux	_	SpaceAfter=No
+10	ที่	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	สาย	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	ด่วน	_	ADJ	_	_	11	amod	_	_
+13	191	_	NUM	_	_	11	nummod	_	_
+14	ตลอด	_	ADP	_	_	16	case	_	_
+15	24	_	NUM	_	_	16	nummod	_	_
+16	ชั่วโมง	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+
+# sent_id = loc-21
+# text = ศาลอุทธรณ์ภาค 4 มีคำพิพากษายืนตามศาลชั้นต้นให้จำคุกนายประยูร สีทอง ตลอดชีวิต
+1	ศาล	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	อุทธรณ์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ภาค	_	NOUN	_	_	1	nmod	_	_
+4	4	_	NUM	_	_	3	nummod	_	_
+5	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	คำ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	พิพากษา	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ยืน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	ตาม	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ศาล	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	ชั้น	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	ต้น	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ให้	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	จำ	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+15	คุก	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	นาย	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	ประยูร	_	PROPN	_	_	16	flat	_	_
+18	สีทอง	_	PROPN	_	_	17	flat	_	_
+19	ตลอด	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ชีวิต	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+
+# sent_id = loc-22
+# text = จำเลยให้การปฏิเสธทุกข้อกล่าวหา และขอยื่นประกันตัวในวงเงิน 500,000 บาท
+1	จำเลย	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ปฏิเสธ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+5	ทุก	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+6	ข้อ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+7	กล่าว	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	หา	_	VERB	_	_	7	compound	_	_
+9	และ	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+10	ขอ	_	VERB	_	_	2	conj	_	SpaceAfter=No
+11	ยื่น	_	VERB	_	_	10	xcomp	_	SpaceAfter=No
+12	ประกัน	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ตัว	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	วง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+16	เงิน	_	NOUN	_	_	15	compound	_	_
+17	500,000	_	NUM	_	_	15	nummod	_	_
+18	บาท	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = loc-23
+# text = รถเก๋งสีขาวพุ่งชนท้ายรถบรรทุกที่จอดอยู่ริมถนนมิตรภาพ ทำให้คนขับเสียชีวิตทันที
+1	รถ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เก๋ง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ขาว	_	ADJ	_	_	3	amod	_	SpaceAfter=No
+5	พุ่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ชน	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ท้าย	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	รถ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	บรรทุก	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	จอด	_	VERB	_	_	8	acl	_	SpaceAfter=No
+12	อยู่	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ริม	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ถนน	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	มิตรภาพ	_	PROPN	_	_	14	nmod	_	_
+16	ทำให้	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+17	คน	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+18	ขับ	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	เสีย	_	VERB	_	_	16	ccomp	_	SpaceAfter=No
+20	ชีวิต	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	ทันที	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = loc-24
+# text = ระดับน้ำในแม่น้ำยมเพิ่มสูงขึ้นอย่างต่อเนื่อง และไหลเข้าท่วมพื้นที่การเกษตรกว่า 3,000 ไร่
+1	ระดับ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	แม่น้ำ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ยม	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	เพิ่ม	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	สูง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ขึ้น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	อย่าง	_	PART	_	_	10	mark	_	SpaceAfter=No
+10	ต่อเนื่อง	_	ADV	_	_	6	advmod	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	ไหล	_	VERB	_	_	6	conj	_	SpaceAfter=No
+13	เข้า	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ท่วม	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	พื้น	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ที่	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	เกษตร	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	กว่า	_	ADV	_	_	20	advmod	_	_
+20	3,000	_	NUM	_	_	15	nummod	_	_
+21	ไร่	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+
+# sent_id = loc-25
+# text = นายแพทย์สาธารณสุขจังหวัดเลยเปิดเผยว่า ปีนี้มีผู้ป่วยโรคไข้หวัดใหญ่แล้ว 412 ราย
+1	นาย	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	แพทย์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สาธารณสุข	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	เลย	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เผย	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	11	mark	_	_
+9	ปี	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+10	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+11	มี	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+12	ผู้	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ป่วย	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	โรค	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ไข้	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	หวัด	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ใหญ่	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+18	แล้ว	_	AUX	_	_	11	aux	_	_
+19	412	_	NUM	_	_	12	nummod	_	_
+20	ราย	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+
+# sent_id = loc-26
+# text = "ขอให้ผู้ปกครองดูแลบุตรหลานอย่างใกล้ชิดในช่วงปิดเทอม" นพ.กิตติ อ่อนละมัย กล่าว
+1	"	_	PUNCT	_	_	2	punct	_	SpaceAfter=No
+2	ขอ	_	VERB	_	_	20	ccomp	_	SpaceAfter=No
+3	ให้	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+5	ปกครอง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ดู	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+7	แล	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	บุตร	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	หลาน	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	อย่าง	_	PART	_	_	11	mark	_	SpaceAfter=No
+11	ใกล้ชิด	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ช่วง	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+14	ปิด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เทอม	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	"	_	PUNCT	_	_	2	punct	_	_
+17	นพ.	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+18	กิตติ	_	PROPN	_	_	17	nmod	_	_
+19	อ่อนละมัย	_	PROPN	_	_	18	flat	_	_
+20	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+
+# sent_id = loc-27
+# text = เด็กชายวัย 9 ขวบ จมน้ำเสียชีวิตขณะลงเล่นน้ำในบ่อดินหลังบ้าน
+1	เด็ก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ชาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	วัย	_	NOUN	_	_	1	nmod	_	_
+4	9	_	NUM	_	_	3	nummod	_	_
+5	ขวบ	_	NOUN	_	_	4	clf	_	_
+6	จม	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	น้ำ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เสีย	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ชีวิต	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ขณะ	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+11	ลง	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+12	เล่น	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	บ่อ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+16	ดิน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	หลัง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	บ้าน	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = loc-28
+# text = ชาวบ้านช่วยกันดึงร่างผู้เสียชีวิตขึ้นจากน้ำ ก่อนแจ้งให้ตำรวจมาตรวจสอบ
+1	ชาว	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	บ้าน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ช่วย	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	กัน	_	PRON	_	_	3	obl	_	SpaceAfter=No
+5	ดึง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+6	ร่าง	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เสีย	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ชีวิต	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	น้ำ	_	NOUN	_	_	5	obl	_	_
+13	ก่อน	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	แจ้ง	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+15	ให้	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	ตำรวจ	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	มา	_	VERB	_	_	14	ccomp	_	SpaceAfter=No
+18	ตรวจ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	สอบ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = loc-29
+# text = พนักงานสอบสวนได้แจ้งข้อหาร่วมกันลักทรัพย์และทำให้เสียทรัพย์แก่ผู้ต้องหาทั้ง 4 คน
+1	พนักงาน	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	สอบ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	สวน	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	แจ้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ข้อ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	หา	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ร่วม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	กัน	_	PRON	_	_	8	obl	_	SpaceAfter=No
+10	ลัก	_	VERB	_	_	8	compound	_	SpaceAfter=No
+11	ทรัพย์	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	ทำให้	_	VERB	_	_	8	conj	_	SpaceAfter=No
+14	เสีย	_	VERB	_	_	13	ccomp	_	SpaceAfter=No
+15	ทรัพย์	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	แก่	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ผู้	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+18	ต้อง	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	หา	_	VERB	_	_	17	acl	_	SpaceAfter=No
+20	ทั้ง	_	ADV	_	_	21	advmod	_	_
+21	4	_	NUM	_	_	17	nummod	_	_
+22	คน	_	NOUN	_	_	21	clf	_	SpaceAfter=No
+
+# sent_id = loc-30
+# text = พายุฤดูร้อนพัดถล่มบ้านเรือนในอำเภอปากช่องเสียหายกว่า 50 หลัง
+1	พายุ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ฤดู	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ร้อน	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	พัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ถล่ม	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	บ้านเรือน	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	อำเภอ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	ปากช่อง	_	PROPN	_	_	8	nmod	_	SpaceAfter=No
+10	เสีย	_	VERB	_	_	5	compound	_	SpaceAfter=No
+11	หาย	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	กว่า	_	ADV	_	_	13	advmod	_	_
+13	50	_	NUM	_	_	6	nummod	_	_
+14	หลัง	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+
+# sent_id = loc-31
+# text = จากการสอบสวนทราบว่า ผู้ตายมีเรื่องทะเลาะวิวาทกับคนร้ายก่อนเกิดเหตุไม่นาน
+1	จาก	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+3	สอบ	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	สวน	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ทราบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	9	mark	_	_
+7	ผู้	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+8	ตาย	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	มี	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+10	เรื่อง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ทะเลาะ	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	วิวาท	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	กับ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	คน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+15	ร้าย	_	ADJ	_	_	14	compound	_	SpaceAfter=No
+16	ก่อน	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+17	เกิด	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+18	เหตุ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ไม่	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	นาน	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+
+# sent_id = loc-32
+# text = ตำรวจทางหลวงตั้งด่านตรวจวัดแอลกอฮอล์ผู้ขับขี่ตลอดช่วงเทศกาลสงกรานต์
+1	ตำรวจ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ทาง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หลวง	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ตั้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ด่าน	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ตรวจ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	วัด	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	แอลกอฮอล์	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ขับ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ขี่	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ตลอด	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ช่วง	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+14	เทศกาล	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	สงกรานต์	_	PROPN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = loc-33
+# text = กรมควบคุมโรคแนะนำให้ประชาชนสวมหน้ากากอนามัยเมื่อค่าฝุ่น PM2.5 เกินมาตรฐาน
+1	กรม	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ควบคุม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	โรค	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	แนะนำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+6	ประชาชน	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+7	สวม	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+8	หน้ากาก	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	อนามัย	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	เมื่อ	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+11	ค่า	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+12	ฝุ่น	_	NOUN	_	_	11	nmod	_	_
+13	PM2.5	_	NOUN	_	_	12	nmod	_	_
+14	เกิน	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+15	มาตรฐาน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+
+# sent_id = loc-34
+# text = ผู้ต้องหารายนี้โดนจับได้ขณะกำลังขนไม้พะยูงออกจากป่าในเวลากลางคืน
+1	ผู้	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ต้อง	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	หา	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	ราย	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+6	โดน	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	จับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+9	ขณะ	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+10	กำลัง	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	ขน	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+12	ไม้	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	พะยูง	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ออก	_	VERB	_	_	11	compound	_	SpaceAfter=No
+15	จาก	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ป่า	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เวลา	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+19	กลางคืน	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = loc-35
+# text = นายอำเภอได้สั่งปิดโรงเรียน 12 แห่งเป็นการชั่วคราว เนื่องจากน้ำท่วมถนนทางเข้า
+1	นาย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	อำเภอ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	สั่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ปิด	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	โรง	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	เรียน	_	VERB	_	_	6	acl	_	_
+8	12	_	NUM	_	_	6	nummod	_	_
+9	แห่ง	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	เป็น	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+11	การ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ชั่วคราว	_	ADJ	_	_	11	amod	_	_
+13	เนื่องจาก	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+14	น้ำ	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+15	ท่วม	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+16	ถนน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ทาง	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	เข้า	_	VERB	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = loc-36
+# text = ศาลนัดฟังคำพิพากษาในวันที่ 20 ธันวาคม 2569 เวลา 09.00 น.
+1	ศาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	นัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ฟัง	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	คำ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	พิพากษา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	วัน	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+8	ที่	_	PART	_	_	7	amod	_	_
+9	20	_	NUM	_	_	8	nummod	_	_
+10	ธันวาคม	_	NOUN	_	_	9	flat	_	_
+11	2569	_	NUM	_	_	10	flat	_	_
+12	เวลา	_	NOUN	_	_	7	nmod	_	_
+13	09.00	_	NUM	_	_	12	nummod	_	_
+14	น.	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+
+# sent_id = loc-37
+# text = ผู้สื่อข่าวถามว่า ทำไมเจ้าหน้าที่จึงมาถึงที่เกิดเหตุช้า
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สื่อ	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	ข่าว	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ถาม	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	11	mark	_	_
+6	ทำไม	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+7	เจ้า	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	หน้า	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ที่	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	จึง	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	มา	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+12	ถึง	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ที่	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	เกิด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เหตุ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ช้า	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+
+# sent_id = loc-38
+# text = เจ้าหน้าที่มูลนิธิสว่างธรรมได้นำร่างผู้เสียชีวิตส่งสถาบันนิติเวชเพื่อชันสูตรอย่างละเอียด
+1	เจ้า	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	มูลนิธิ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	สว่างธรรม	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	นำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ร่าง	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	เสีย	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ชีวิต	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ส่ง	_	VERB	_	_	7	compound	_	SpaceAfter=No
+13	สถาบัน	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	นิติเวช	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	เพื่อ	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	ชันสูตร	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+17	อย่าง	_	PART	_	_	18	mark	_	SpaceAfter=No
+18	ละเอียด	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+
+# sent_id = loc-39
+# text = ทางจังหวัดได้ตั้งศูนย์พักพิงชั่วคราวไว้ 3 จุด ได้แก่ วัดโพธิ์งาม โรงเรียนบ้านหนองแก และหอประชุมอำเภอ
+1	ทาง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	ตั้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ศูนย์	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	พัก	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	พิง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ชั่วคราว	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+9	ไว้	_	ADV	_	_	4	advmod	_	_
+10	3	_	NUM	_	_	5	nummod	_	_
+11	จุด	_	NOUN	_	_	10	clf	_	_
+12	ได้แก่	_	SCONJ	_	_	13	mark	_	_
+13	วัด	_	NOUN	_	_	5	list	_	SpaceAfter=No
+14	โพธิ์งาม	_	PROPN	_	_	13	nmod	_	_
+15	โรง	_	NOUN	_	_	13	list	_	SpaceAfter=No
+16	เรียน	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	บ้านหนองแก	_	PROPN	_	_	15	nmod	_	_
+18	และ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	หอ	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+20	ประชุม	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	อำเภอ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = loc-40
+# text = เหตุการณ์ดังกล่าวสร้างความตื่นตระหนกให้แก่ผู้คนที่สัญจรไปมาบริเวณนั้นเป็นอย่างมาก
+1	เหตุการณ์	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ดังกล่าว	_	DET	_	_	1	det	_	SpaceAfter=No
+3	สร้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ความ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ตื่น	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ตระหนก	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ให้	_	VERB	_	_	3	compound	_	SpaceAfter=No
+8	แก่	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ผู้คน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	สัญจร	_	VERB	_	_	9	acl	_	SpaceAfter=No
+12	ไป	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+13	มา	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+14	บริเวณ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+15	นั้น	_	DET	_	_	14	det	_	SpaceAfter=No
+16	เป็น	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+17	อย่าง	_	PART	_	_	18	mark	_	SpaceAfter=No
+18	มาก	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+
+# sent_id = loc-41
+# text = นายธนากร บุญเรือง (นามสมมติ) อายุ 34 ปี ถูกคนร้าย 2 คนใช้มีดแทงที่บริเวณหน้าท้อง
+1	นาย	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+2	ธนากร	_	PROPN	_	_	1	flat	_	_
+3	บุญเรือง	_	PROPN	_	_	2	flat	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	นาม	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+6	สมมติ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	)	_	PUNCT	_	_	5	punct	_	_
+8	อายุ	_	NOUN	_	_	1	nmod	_	_
+9	34	_	NUM	_	_	8	nummod	_	_
+10	ปี	_	NOUN	_	_	9	clf	_	_
+11	ถูก	_	AUX	_	_	16	aux	_	SpaceAfter=No
+12	คน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+13	ร้าย	_	ADJ	_	_	12	compound	_	_
+14	2	_	NUM	_	_	12	nummod	_	_
+15	คน	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+16	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+17	มีด	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	แทง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+19	ที่	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	บริเวณ	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+21	หน้า	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	ท้อง	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+
+# sent_id = loc-42
+# text = ผู้กำกับการสถานีตำรวจภูธรเมืองลำปางสั่งตั้งคณะทำงานเพื่อสอบสวนข้อเท็จจริงภายใน 15 วัน
+1	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	กำกับ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	สถานี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ตำรวจ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ภูธร	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	เมืองลำปาง	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+8	สั่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ตั้ง	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	คณะ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ทำงาน	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	สอบ	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+14	สวน	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ข้อ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+16	เท็จ	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	จริง	_	ADJ	_	_	16	compound	_	SpaceAfter=No
+18	ภายใน	_	ADP	_	_	20	case	_	_
+19	15	_	NUM	_	_	20	nummod	_	_
+20	วัน	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+
+# sent_id = loc-43
+# text = ศาลฎีกาพิพากษากลับให้ยกฟ้องจำเลย เพราะพยานหลักฐานของโจทก์ไม่มีน้ำหนักเพียงพอ
+1	ศาล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ฎีกา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	พิพากษา	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	กลับ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+6	ยก	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+7	ฟ้อง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	จำเลย	_	NOUN	_	_	6	obj	_	_
+9	เพราะ	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+10	พยาน	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+11	หลักฐาน	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	โจทก์	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	มี	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+16	น้ำหนัก	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	เพียงพอ	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+
+# sent_id = loc-44
+# text = ฝนที่ตกลงมาอย่างหนักตลอดทั้งคืนทำให้เกิดดินสไลด์ทับบ้านเรือนราษฎร 2 หลัง
+1	ฝน	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	ที่	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	ตก	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	ลง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	มา	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	อย่าง	_	PART	_	_	7	mark	_	SpaceAfter=No
+7	หนัก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+8	ตลอด	_	ADP	_	_	10	case	_	SpaceAfter=No
+9	ทั้ง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	คืน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+11	ทำให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	เกิด	_	VERB	_	_	11	ccomp	_	SpaceAfter=No
+13	ดิน	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	สไลด์	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ทับ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	บ้านเรือน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ราษฎร	_	NOUN	_	_	16	nmod	_	_
+18	2	_	NUM	_	_	16	nummod	_	_
+19	หลัง	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = loc-45
+# text = ไม่มีใครคาดคิดว่าเหตุการณ์แบบนี้จะเกิดขึ้นในหมู่บ้านที่เงียบสงบแห่งนี้
+1	ไม่	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+2	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ใคร	_	PRON	_	_	2	obj	_	SpaceAfter=No
+4	คาด	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	คิด	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+7	เหตุการณ์	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	แบบ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	นี้	_	DET	_	_	8	det	_	SpaceAfter=No
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	เกิด	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+12	ขึ้น	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	หมู่บ้าน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+16	เงียบ	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	สงบ	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	แห่ง	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+19	นี้	_	DET	_	_	14	det	_	SpaceAfter=No
+
+# sent_id = loc-46
+# text = ทีมกู้ภัยใช้เวลากว่า 3 ชั่วโมงจึงสามารถนำตัวคนขับที่ติดอยู่ในซากรถออกมาได้
+1	ทีม	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กู้	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ภัย	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ใช้	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+5	เวลา	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	กว่า	_	ADV	_	_	7	advmod	_	_
+7	3	_	NUM	_	_	5	nummod	_	_
+8	ชั่วโมง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	จึง	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+10	สามารถ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	นำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	ตัว	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	คน	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ขับ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+16	ติด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+17	อยู่	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ซาก	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+20	รถ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	ออก	_	VERB	_	_	11	compound	_	SpaceAfter=No
+22	มา	_	VERB	_	_	21	compound	_	SpaceAfter=No
+23	ได้	_	AUX	_	_	11	aux	_	SpaceAfter=No
+
+# sent_id = loc-47
+# text = โรงพยาบาลหนองบัวลำภูรายงานว่ามีผู้ป่วยอาการท้องร่วงจากการรับประทานอาหารในงานบวช 37 คน
+1	โรง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	พยาบาล	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	หนองบัวลำภู	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	รายงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+6	มี	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ป่วย	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	อาการ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ท้อง	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	ร่วง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	จาก	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+14	รับประทาน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	อาหาร	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	งาน	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+18	บวช	_	VERB	_	_	17	acl	_	_
+19	37	_	NUM	_	_	7	nummod	_	_
+20	คน	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+
+# sent_id = loc-48
+# text = ตำรวจตรวจยึดรถจักรยานยนต์ที่ดัดแปลงสภาพได้ทั้งหมด 26 คัน ระหว่างการกวาดล้างแก๊งเด็กแว้น
+1	ตำรวจ	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ตรวจ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ยึด	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	รถ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	จักรยานยนต์	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	ดัดแปลง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	สภาพ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+10	ทั้งหมด	_	ADV	_	_	11	advmod	_	_
+11	26	_	NUM	_	_	4	nummod	_	_
+12	คัน	_	NOUN	_	_	11	clf	_	_
+13	ระหว่าง	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+15	กวาด	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ล้าง	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	แก๊ง	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	เด็ก	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	แว้น	_	VERB	_	_	18	acl	_	SpaceAfter=No
+
+# sent_id = loc-49
+# text = ผู้ใหญ่บ้านหมู่ 5 ต.นาโพธิ์ ประกาศเสียงตามสายให้ชาวบ้านขนย้ายสิ่งของขึ้นที่สูง
+1	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ใหญ่	_	ADJ	_	_	1	compound	_	SpaceAfter=No
+3	บ้าน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	หมู่	_	NOUN	_	_	1	nmod	_	_
+5	5	_	NUM	_	_	4	nummod	_	_
+6	ต.	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	นาโพธิ์	_	PROPN	_	_	6	nmod	_	_
+8	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	เสียง	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+10	ตาม	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	สาย	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	ให้	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+13	ชาว	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+14	บ้าน	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ขน	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+16	ย้าย	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	สิ่งของ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	ขึ้น	_	VERB	_	_	15	compound	_	SpaceAfter=No
+19	ที่	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	สูง	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+
+# sent_id = loc-50
+# text = เมื่อวันที่ 3 ก.ค. ที่ผ่านมา เกิดเหตุไฟฟ้าลัดวงจรภายในตลาดสดเทศบาล ส่งผลให้แผงค้าถูกไฟไหม้เสียหาย 15 แผง
+1	เมื่อ	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	วัน	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+3	ที่	_	PART	_	_	2	amod	_	_
+4	3	_	NUM	_	_	3	nummod	_	_
+5	ก.ค.	_	NOUN	_	_	4	flat	_	_
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	ผ่าน	_	VERB	_	_	2	acl	_	SpaceAfter=No
+8	มา	_	ADV	_	_	7	advmod	_	_
+9	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	เหตุ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ไฟฟ้า	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+12	ลัด	_	VERB	_	_	10	acl	_	SpaceAfter=No
+13	วงจร	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ภายใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ตลาด	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+16	สด	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	เทศบาล	_	NOUN	_	_	15	nmod	_	_
+18	ส่ง	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+19	ผล	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ให้	_	SCONJ	_	_	25	mark	_	SpaceAfter=No
+21	แผง	_	NOUN	_	_	25	nsubj	_	SpaceAfter=No
+22	ค้า	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ถูก	_	AUX	_	_	25	aux	_	SpaceAfter=No
+24	ไฟ	_	NOUN	_	_	25	obl	_	SpaceAfter=No
+25	ไหม้	_	VERB	_	_	18	ccomp	_	SpaceAfter=No
+26	เสีย	_	VERB	_	_	25	compound	_	SpaceAfter=No
+27	หาย	_	VERB	_	_	26	compound	_	_
+28	15	_	NUM	_	_	21	nummod	_	_
+29	แผง	_	NOUN	_	_	28	clf	_	SpaceAfter=No
+
+# sent_id = loc-51
+# text = ขณะที่ฝ่ายผู้เสียหายยืนยันว่าจะดำเนินคดีกับผู้ก่อเหตุจนถึงที่สุด
+1	ขณะที่	_	CCONJ	_	_	6	cc	_	SpaceAfter=No
+2	ฝ่าย	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+3	ผู้	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	เสีย	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	หาย	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ยืน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ยัน	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ดำเนิน	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+11	คดี	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	กับ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ผู้	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	ก่อ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เหตุ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	จนถึง	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ที่สุด	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+
+# sent_id = loc-52
+# text = นางสาวอรุณี แสงทอง ผู้จัดการร้านทองแห่งหนึ่งในตัวเมือง ให้ข้อมูลว่าคนร้ายสวมหมวกกันน็อกปิดบังใบหน้า
+1	นางสาว	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+2	อรุณี	_	PROPN	_	_	1	flat	_	_
+3	แสงทอง	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	จัด	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ร้าน	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	ทอง	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	แห่ง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+10	หนึ่ง	_	DET	_	_	7	det	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ตัว	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+13	เมือง	_	NOUN	_	_	12	compound	_	_
+14	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+15	ข้อมูล	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ว่า	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+17	คน	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+18	ร้าย	_	ADJ	_	_	17	compound	_	SpaceAfter=No
+19	สวม	_	VERB	_	_	15	acl	_	SpaceAfter=No
+20	หมวก	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	กัน	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	น็อก	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ปิด	_	VERB	_	_	19	compound	_	SpaceAfter=No
+24	บัง	_	VERB	_	_	23	compound	_	SpaceAfter=No
+25	ใบ	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+26	หน้า	_	NOUN	_	_	25	compound	_	SpaceAfter=No
+
+# sent_id = loc-53
+# text = ทั้งสองฝ่ายยอมความกันได้ที่สถานีตำรวจ หลังจากคู่กรณียินยอมชดใช้ค่าเสียหาย
+1	ทั้ง	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+2	สอง	_	NUM	_	_	3	nummod	_	SpaceAfter=No
+3	ฝ่าย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+4	ยอม	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	กัน	_	PRON	_	_	4	obl	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+8	ที่	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	สถานี	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+10	ตำรวจ	_	NOUN	_	_	9	nmod	_	_
+11	หลังจาก	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+12	คู่	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+13	กรณี	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ยินยอม	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+15	ชด	_	VERB	_	_	14	xcomp	_	SpaceAfter=No
+16	ใช้	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ค่า	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	เสีย	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	หาย	_	VERB	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = loc-54
+# text = ทางด่วนสายบางพลี-สุขสวัสดิ์ (ช่วง กม.12) มีการจราจรติดขัดหนาแน่นจากอุบัติเหตุรถชนกัน 5 คัน
+1	ทาง	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	ด่วน	_	ADJ	_	_	1	compound	_	SpaceAfter=No
+3	สาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	บางพลี	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+5	-	_	PUNCT	_	_	6	punct	_	SpaceAfter=No
+6	สุขสวัสดิ์	_	PROPN	_	_	4	flat	_	_
+7	(	_	PUNCT	_	_	8	punct	_	SpaceAfter=No
+8	ช่วง	_	NOUN	_	_	1	nmod	_	_
+9	กม.	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	12	_	NUM	_	_	9	nummod	_	SpaceAfter=No
+11	)	_	PUNCT	_	_	8	punct	_	_
+12	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	จราจร	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ติด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+16	ขัด	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	หนาแน่น	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+18	จาก	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	อุบัติเหตุ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+20	รถ	_	NOUN	_	_	21	nsubj	_	SpaceAfter=No
+21	ชน	_	VERB	_	_	19	acl	_	SpaceAfter=No
+22	กัน	_	PRON	_	_	21	obl	_	_
+23	5	_	NUM	_	_	20	nummod	_	_
+24	คัน	_	NOUN	_	_	23	clf	_	SpaceAfter=No
+
+# sent_id = loc-55
+# text = กรมป้องกันและบรรเทาสาธารณภัยรายงานว่ามี 9 จังหวัดที่ยังคงได้รับผลกระทบจากอุทกภัย
+1	กรม	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ป้องกัน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	และ	_	CCONJ	_	_	4	cc	_	SpaceAfter=No
+4	บรรเทา	_	VERB	_	_	2	conj	_	SpaceAfter=No
+5	สาธารณภัย	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+6	รายงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	มี	_	VERB	_	_	6	ccomp	_	_
+9	9	_	NUM	_	_	10	nummod	_	_
+10	จังหวัด	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	ที่	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+12	ยัง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+13	คง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ได้	_	VERB	_	_	10	acl	_	SpaceAfter=No
+15	รับ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ผล	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	กระทบ	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	จาก	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	อุทกภัย	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+
+# sent_id = loc-56
+# text = ศาลมีคำสั่งให้ออกหมายจับนายสุรเชษฐ์ ซึ่งหลบหนีไปหลังศาลชั้นต้นตัดสินคดี
+1	ศาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	คำ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	สั่ง	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+6	ออก	_	VERB	_	_	3	acl	_	SpaceAfter=No
+7	หมาย	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	จับ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	นาย	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	สุรเชษฐ์	_	PROPN	_	_	9	flat	_	_
+11	ซึ่ง	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	หลบ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+13	หนี	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ไป	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	หลัง	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+16	ศาล	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+17	ชั้น	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ต้น	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ตัดสิน	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+20	คดี	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+
+# sent_id = loc-57
+# text = เจ้าหน้าที่ชุดปฏิบัติการพิเศษบุกเข้าตรวจค้นบ่อนการพนันในซอยวัดใหม่ พร้อมควบคุมตัวนักพนันได้ 41 คน
+1	เจ้า	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ชุด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ปฏิบัติ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	พิเศษ	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+8	บุก	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	เข้า	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ตรวจ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+11	ค้น	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	บ่อน	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	พนัน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ซอย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+17	วัดใหม่	_	PROPN	_	_	16	nmod	_	_
+18	พร้อม	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	ควบ	_	VERB	_	_	8	conj	_	SpaceAfter=No
+20	คุม	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	ตัว	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+22	นัก	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+23	พนัน	_	VERB	_	_	22	acl	_	SpaceAfter=No
+24	ได้	_	AUX	_	_	19	aux	_	_
+25	41	_	NUM	_	_	22	nummod	_	_
+26	คน	_	NOUN	_	_	25	clf	_	SpaceAfter=No
+
+# sent_id = loc-58
+# text = คลื่นลมในทะเลอันดามันมีกำลังแรง โดยมีคลื่นสูง 2-3 เมตร
+1	คลื่น	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ลม	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ทะเล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	อันดามัน	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	กำลัง	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	แรง	_	ADJ	_	_	7	amod	_	_
+9	โดย	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+10	มี	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+11	คลื่น	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	สูง	_	VERB	_	_	11	acl	_	_
+13	2	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+14	-	_	PUNCT	_	_	15	punct	_	SpaceAfter=No
+15	3	_	NUM	_	_	13	flat	_	_
+16	เมตร	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+
+# sent_id = loc-59
+# text = ชาวประมงจึงควรงดออกจากฝั่งจนถึงวันพฤหัสบดีนี้
+1	ชาว	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ประมง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จึง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+4	ควร	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	งด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ออก	_	VERB	_	_	5	xcomp	_	SpaceAfter=No
+7	จาก	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ฝั่ง	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	จนถึง	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	วัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+11	พฤหัสบดี	_	PROPN	_	_	10	compound	_	SpaceAfter=No
+12	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+
+# sent_id = loc-60
+# text = ด.ญ.ปลายฟ้า (สงวนนามสกุล) วัย 13 ปี หายออกจากบ้านตั้งแต่เย็นวันศุกร์และยังติดต่อไม่ได้
+1	ด.ญ.	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	ปลายฟ้า	_	PROPN	_	_	1	flat	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	สงวน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+5	นาม	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	สกุล	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	)	_	PUNCT	_	_	4	punct	_	_
+8	วัย	_	NOUN	_	_	1	nmod	_	_
+9	13	_	NUM	_	_	8	nummod	_	_
+10	ปี	_	NOUN	_	_	9	clf	_	_
+11	หาย	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	ออก	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	จาก	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	บ้าน	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ตั้งแต่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เย็น	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	วัน	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ศุกร์	_	PROPN	_	_	17	compound	_	SpaceAfter=No
+19	และ	_	CCONJ	_	_	21	cc	_	SpaceAfter=No
+20	ยัง	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+21	ติด	_	VERB	_	_	11	conj	_	SpaceAfter=No
+22	ต่อ	_	VERB	_	_	21	compound	_	SpaceAfter=No
+23	ไม่	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+24	ได้	_	AUX	_	_	21	aux	_	SpaceAfter=No
+
+# sent_id = loc-61
+# text = สำนักงานป้องกันควบคุมโรคที่ 8 เตือนว่าช่วงนี้อากาศร้อนจัด ประชาชนควรดื่มน้ำมาก ๆ และหลีกเลี่ยงการทำงานกลางแดด
+1	สำนักงาน	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ป้องกัน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ควบคุม	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	โรค	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+5	ที่	_	PART	_	_	1	amod	_	_
+6	8	_	NUM	_	_	5	nummod	_	_
+7	เตือน	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+9	ช่วง	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+10	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+11	อากาศ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+12	ร้อน	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+13	จัด	_	ADV	_	_	12	advmod	_	_
+14	ประชาชน	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+15	ควร	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ดื่ม	_	VERB	_	_	12	parataxis	_	SpaceAfter=No
+17	น้ำ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	มาก	_	ADV	_	_	16	advmod	_	_
+19	ๆ	_	PUNCT	_	_	18	punct	_	_
+20	และ	_	CCONJ	_	_	21	cc	_	SpaceAfter=No
+21	หลีกเลี่ยง	_	VERB	_	_	16	conj	_	SpaceAfter=No
+22	การ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ทำงาน	_	VERB	_	_	22	acl	_	SpaceAfter=No
+24	กลาง	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	แดด	_	NOUN	_	_	23	obl	_	SpaceAfter=No
+
+# sent_id = loc-62
+# text = ผู้ที่ถูกสุนัขกัดหรือข่วนควรรีบล้างแผลด้วยสบู่และไปพบแพทย์เพื่อฉีดวัคซีนป้องกันโรคพิษสุนัขบ้า
+1	ผู้	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ที่	_	PRON	_	_	5	nsubj	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	5	aux	_	SpaceAfter=No
+4	สุนัข	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+5	กัด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+6	หรือ	_	CCONJ	_	_	7	cc	_	SpaceAfter=No
+7	ข่วน	_	VERB	_	_	5	conj	_	SpaceAfter=No
+8	ควร	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	รีบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ล้าง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	แผล	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ด้วย	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	สบู่	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	ไป	_	VERB	_	_	10	conj	_	SpaceAfter=No
+16	พบ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	แพทย์	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	เพื่อ	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+19	ฉีด	_	VERB	_	_	15	advcl	_	SpaceAfter=No
+20	วัคซีน	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	ป้องกัน	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	โรค	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	พิษ	_	NOUN	_	_	22	nmod	_	SpaceAfter=No
+24	สุนัข	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+25	บ้า	_	ADJ	_	_	24	amod	_	SpaceAfter=No
+
+# sent_id = loc-63
+# text = ตำรวจไซเบอร์ออกโรงเตือนประชาชนอย่าหลงเชื่อข้อความ SMS ที่แอบอ้างว่าเป็นหน่วยงานรัฐ
+1	ตำรวจ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ไซเบอร์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	โรง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เตือน	_	VERB	_	_	3	compound	_	SpaceAfter=No
+6	ประชาชน	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	อย่า	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	หลง	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+9	เชื่อ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ข้อความ	_	NOUN	_	_	8	obj	_	_
+11	SMS	_	NOUN	_	_	10	nmod	_	_
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	แอบ	_	VERB	_	_	10	acl	_	SpaceAfter=No
+14	อ้าง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ว่า	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	หน่วยงาน	_	NOUN	_	_	14	ccomp	_	SpaceAfter=No
+18	รัฐ	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = loc-64
+# text = แก๊งคอลเซ็นเตอร์หลอกเหยื่อว่าบัญชีธนาคารพัวพันกับการฟอกเงิน แล้วให้โอนเงินไปตรวจสอบ
+1	แก๊ง	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	คอลเซ็นเตอร์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หลอก	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	เหยื่อ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+6	บัญชี	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+7	ธนาคาร	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	พัวพัน	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+9	กับ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	การ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	ฟอก	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	เงิน	_	NOUN	_	_	11	obj	_	_
+13	แล้ว	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	ให้	_	VERB	_	_	3	conj	_	SpaceAfter=No
+15	โอน	_	VERB	_	_	14	ccomp	_	SpaceAfter=No
+16	เงิน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ไป	_	VERB	_	_	15	compound	_	SpaceAfter=No
+18	ตรวจ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	สอบ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = loc-65
+# text = ศาลแขวงพิพากษาปรับผู้ขับขี่ที่เมาแล้วขับ 10,000 บาท และสั่งพักใช้ใบอนุญาตขับขี่ 6 เดือน
+1	ศาล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	แขวง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	พิพากษา	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ปรับ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ผู้	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ขับ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ขี่	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	เมา	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	แล้ว	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	ขับ	_	VERB	_	_	9	conj	_	_
+12	10,000	_	NUM	_	_	13	nummod	_	_
+13	บาท	_	NOUN	_	_	4	obl	_	_
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	สั่ง	_	VERB	_	_	3	conj	_	SpaceAfter=No
+16	พัก	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ใช้	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ใบ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+19	อนุญาต	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	ขับ	_	VERB	_	_	18	acl	_	SpaceAfter=No
+21	ขี่	_	VERB	_	_	20	compound	_	_
+22	6	_	NUM	_	_	23	nummod	_	_
+23	เดือน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = loc-66
+# text = ผู้ต้องหาอ้างว่าทำไปเพราะต้องการเงินมาใช้หนี้การพนัน
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ต้อง	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	หา	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	อ้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+6	ทำ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+7	ไป	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+8	เพราะ	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+9	ต้องการ	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+10	เงิน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	มา	_	VERB	_	_	9	compound	_	SpaceAfter=No
+12	ใช้	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	หนี้	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	พนัน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+
+# sent_id = loc-67
+# text = ในปี 2568 จังหวัดเพชรบูรณ์มีผู้เสียชีวิตจากอุบัติเหตุทางถนนทั้งสิ้น 289 ราย ซึ่งส่วนใหญ่เป็นผู้ขับขี่รถจักรยานยนต์
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	6	obl	_	_
+3	2568	_	NUM	_	_	2	nummod	_	_
+4	จังหวัด	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+5	เพชรบูรณ์	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เสีย	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ชีวิต	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	จาก	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	อุบัติเหตุ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	ทาง	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ถนน	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ทั้งสิ้น	_	ADV	_	_	15	advmod	_	_
+15	289	_	NUM	_	_	7	nummod	_	_
+16	ราย	_	NOUN	_	_	15	clf	_	_
+17	ซึ่ง	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+18	ส่วน	_	NOUN	_	_	21	nsubj	_	SpaceAfter=No
+19	ใหญ่	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+20	เป็น	_	AUX	_	_	21	cop	_	SpaceAfter=No
+21	ผู้	_	NOUN	_	_	7	acl	_	SpaceAfter=No
+22	ขับ	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ขี่	_	VERB	_	_	22	compound	_	SpaceAfter=No
+24	รถ	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+25	จักรยานยนต์	_	NOUN	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = loc-68
+# text = นอกจากนี้ ยังพบว่าผู้บาดเจ็บส่วนมากไม่ได้สวมหมวกนิรภัยขณะเกิดเหตุ
+1	นอกจากนี้	_	CCONJ	_	_	3	cc	_	_
+2	ยัง	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+5	ผู้	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	บาด	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	เจ็บ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ส่วนมาก	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+9	ไม่	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+10	ได้	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	สวม	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+12	หมวก	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	นิรภัย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ขณะ	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	เกิด	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+16	เหตุ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+
+# sent_id = loc-69
+# text = กรมอุตุนิยมวิทยาคาดว่าพายุโซนร้อน "เมฆา" จะเคลื่อนขึ้นฝั่งบริเวณจังหวัดตราดในคืนวันอังคาร
+1	กรม	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	อุตุนิยมวิทยา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	คาด	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+5	พายุ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+6	โซน	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ร้อน	_	ADJ	_	_	6	amod	_	_
+8	"	_	PUNCT	_	_	9	punct	_	SpaceAfter=No
+9	เมฆา	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+10	"	_	PUNCT	_	_	9	punct	_	_
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	เคลื่อน	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+13	ขึ้น	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ฝั่ง	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	บริเวณ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	จังหวัด	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ตราด	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	คืน	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+20	วัน	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	อังคาร	_	PROPN	_	_	20	compound	_	SpaceAfter=No
+
+# sent_id = loc-70
+# text = บ้านเลขที่ 45/2 หมู่ 3 ต.หนองหิน อ.วังสามหมอ จ.อุดรธานี ถูกไฟไหม้วอดทั้งหลัง
+1	บ้าน	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+2	เลข	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ที่	_	PART	_	_	2	amod	_	_
+4	45	_	NUM	_	_	2	nummod	_	SpaceAfter=No
+5	/	_	PUNCT	_	_	6	punct	_	SpaceAfter=No
+6	2	_	NUM	_	_	4	nummod	_	_
+7	หมู่	_	NOUN	_	_	1	nmod	_	_
+8	3	_	NUM	_	_	7	nummod	_	_
+9	ต.	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	หนองหิน	_	PROPN	_	_	9	nmod	_	_
+11	อ.	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	วังสามหมอ	_	PROPN	_	_	11	nmod	_	_
+13	จ.	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	อุดรธานี	_	PROPN	_	_	13	nmod	_	_
+15	ถูก	_	AUX	_	_	17	aux	_	SpaceAfter=No
+16	ไฟ	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+17	ไหม้	_	VERB	_	_	0	root	_	SpaceAfter=No
+18	วอด	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ทั้ง	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	หลัง	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = loc-71
+# text = เจ้าของบ้านคือนายสำราญ คำแก้ว อายุ 61 ปี ซึ่งออกไปทำนาตั้งแต่เช้า
+1	เจ้าของ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	บ้าน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	คือ	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	นาย	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	สำราญ	_	PROPN	_	_	4	flat	_	_
+6	คำแก้ว	_	PROPN	_	_	5	flat	_	_
+7	อายุ	_	NOUN	_	_	4	nmod	_	_
+8	61	_	NUM	_	_	7	nummod	_	_
+9	ปี	_	NOUN	_	_	8	clf	_	_
+10	ซึ่ง	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	ออก	_	VERB	_	_	4	acl	_	SpaceAfter=No
+12	ไป	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ทำ	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	นา	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ตั้งแต่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เช้า	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+
+# sent_id = loc-72
+# text = เบื้องต้นเจ้าหน้าที่สันนิษฐานว่าต้นเพลิงน่าจะเกิดจากการจุดยากันยุงทิ้งไว้
+1	เบื้องต้น	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+2	เจ้า	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	หน้า	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ที่	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	สันนิษฐาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+7	ต้น	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+8	เพลิง	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	น่าจะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	เกิด	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+13	จุด	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ยา	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	กัน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ยุง	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ทิ้ง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+18	ไว้	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+
+# sent_id = loc-73
+# text = ทนายความของจำเลยแถลงว่าจะยื่นอุทธรณ์คำพิพากษาภายในระยะเวลาที่กฎหมายกำหนด
+1	ทนาย	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ความ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	จำเลย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	แถลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+7	จะ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	ยื่น	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+9	อุทธรณ์	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	คำ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	พิพากษา	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ภายใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ระยะ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+14	เวลา	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	17	obj	_	SpaceAfter=No
+16	กฎหมาย	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	กำหนด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+
+# sent_id = loc-74
+# text = ด้านนายกเทศมนตรีตำบลบางปลาสั่งให้รถน้ำออกแจกจ่ายน้ำสะอาดแก่ชาวบ้านที่ประสบภัยแล้ง
+1	ด้าน	_	NOUN	_	_	2	case	_	SpaceAfter=No
+2	นายก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+3	เทศมนตรี	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ตำบล	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+5	บางปลา	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	สั่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ให้	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	รถ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+9	น้ำ	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ออก	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+11	แจก	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	จ่าย	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+14	สะอาด	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	แก่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ชาว	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	บ้าน	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ที่	_	PRON	_	_	19	nsubj	_	SpaceAfter=No
+19	ประสบ	_	VERB	_	_	16	acl	_	SpaceAfter=No
+20	ภัย	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	แล้ง	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+
+# sent_id = loc-75
+# text = คุณคิดว่ามาตรการตั้งด่านตรวจช่วยลดอุบัติเหตุได้จริงหรือไม่
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	คิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+4	มาตรการ	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	ตั้ง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ด่าน	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ตรวจ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ช่วย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+9	ลด	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	อุบัติเหตุ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ได้	_	AUX	_	_	8	aux	_	SpaceAfter=No
+12	จริง	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+13	หรือไม่	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+
+# sent_id = loc-76
+# text = ผู้ตายถูกพบในสภาพนอนคว่ำหน้าอยู่ริมคลองส่งน้ำ ห่างจากบ้านพักประมาณ 300 เมตร
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ตาย	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	สภาพ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	นอน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	คว่ำ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	หน้า	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	อยู่	_	VERB	_	_	7	compound	_	SpaceAfter=No
+11	ริม	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	คลอง	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+13	ส่ง	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	น้ำ	_	NOUN	_	_	13	obj	_	_
+15	ห่าง	_	VERB	_	_	12	acl	_	SpaceAfter=No
+16	จาก	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	บ้าน	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	พัก	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ประมาณ	_	ADV	_	_	20	advmod	_	_
+20	300	_	NUM	_	_	21	nummod	_	_
+21	เมตร	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+
+# sent_id = loc-77
+# text = แพทย์ระบุว่าผู้ตายเสียชีวิตมาแล้วไม่ต่ำกว่า 12 ชั่วโมง
+1	แพทย์	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+5	ตาย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	เสีย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+7	ชีวิต	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	มา	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+9	แล้ว	_	AUX	_	_	6	aux	_	SpaceAfter=No
+10	ไม่	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ต่ำ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+12	กว่า	_	ADP	_	_	14	case	_	_
+13	12	_	NUM	_	_	14	nummod	_	_
+14	ชั่วโมง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+
+# sent_id = loc-78
+# text = ฝนตกหนักติดต่อกันหลายวันทำให้ถนนสายหลักหลายสายในอำเภอแม่สายถูกน้ำกัดเซาะจนไม่สามารถสัญจรได้
+1	ฝน	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ตก	_	VERB	_	_	9	csubj	_	SpaceAfter=No
+3	หนัก	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+4	ติด	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+5	ต่อ	_	ADV	_	_	4	compound	_	SpaceAfter=No
+6	กัน	_	PRON	_	_	4	obl	_	SpaceAfter=No
+7	หลาย	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	วัน	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+9	ทำให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ถนน	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+11	สาย	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	หลัก	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+13	หลาย	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	สาย	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	อำเภอ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+17	แม่สาย	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+18	ถูก	_	AUX	_	_	20	aux	_	SpaceAfter=No
+19	น้ำ	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+20	กัด	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+21	เซาะ	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	จน	_	SCONJ	_	_	25	mark	_	SpaceAfter=No
+23	ไม่	_	ADV	_	_	25	advmod	_	SpaceAfter=No
+24	สามารถ	_	AUX	_	_	25	aux	_	SpaceAfter=No
+25	สัญจร	_	VERB	_	_	20	advcl	_	SpaceAfter=No
+26	ได้	_	AUX	_	_	25	aux	_	SpaceAfter=No
+
+# sent_id = loc-79
+# text = ทางการจึงประกาศให้พื้นที่ 4 อำเภอเป็นเขตประสบสาธารณภัยฉุกเฉิน
+1	ทาง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จึง	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+6	พื้น	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+7	ที่	_	NOUN	_	_	6	compound	_	_
+8	4	_	NUM	_	_	9	nummod	_	_
+9	อำเภอ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	เขต	_	NOUN	_	_	4	ccomp	_	SpaceAfter=No
+12	ประสบ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	สาธารณภัย	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ฉุกเฉิน	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+
+# sent_id = loc-80
+# text = ตำรวจสามารถจับกุมผู้ต้องหาได้ที่ห้องเช่าแห่งหนึ่งในจังหวัดสมุทรปราการ พร้อมของกลางเป็นโทรศัพท์มือถือ 3 เครื่อง
+1	ตำรวจ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สามารถ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	จับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	กุม	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ผู้	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	ต้อง	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	หา	_	VERB	_	_	5	acl	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+9	ที่	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ห้อง	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+11	เช่า	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	แห่ง	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+13	หนึ่ง	_	DET	_	_	10	det	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	จังหวัด	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+16	สมุทรปราการ	_	PROPN	_	_	15	nmod	_	_
+17	พร้อม	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ของ	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+19	กลาง	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	เป็น	_	AUX	_	_	21	cop	_	SpaceAfter=No
+21	โทรศัพท์	_	NOUN	_	_	18	acl	_	SpaceAfter=No
+22	มือถือ	_	NOUN	_	_	21	compound	_	_
+23	3	_	NUM	_	_	21	nummod	_	_
+24	เครื่อง	_	NOUN	_	_	23	clf	_	SpaceAfter=No
+
+# sent_id = loc-81
+# text = สถานีตำรวจภูธรท่าน้ำแดงเป็นสถานีตำรวจขนาดกลางที่รับผิดชอบพื้นที่ 6 ตำบล
+1	สถานี	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ตำรวจ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ภูธร	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ท่าน้ำแดง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	สถานี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ตำรวจ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ขนาด	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	กลาง	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	รับผิดชอบ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+12	พื้น	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ที่	_	NOUN	_	_	12	compound	_	_
+14	6	_	NUM	_	_	12	nummod	_	_
+15	ตำบล	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+
+# sent_id = loc-82
+# text = "ผมได้ยินเสียงดังคล้ายฟ้าผ่า จึงวิ่งออกมาดู" นายเกรียงไกร ชาวบ้านที่อยู่ใกล้จุดเกิดเหตุ เล่าให้ฟัง
+1	"	_	PUNCT	_	_	10	punct	_	SpaceAfter=No
+2	ผม	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	ได้ยิน	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+4	เสียง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ดัง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	คล้าย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+7	ฟ้า	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+8	ผ่า	_	VERB	_	_	6	ccomp	_	_
+9	จึง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	วิ่ง	_	VERB	_	_	25	ccomp	_	SpaceAfter=No
+11	ออก	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	มา	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ดู	_	VERB	_	_	10	compound	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	10	punct	_	_
+15	นาย	_	NOUN	_	_	25	nsubj	_	SpaceAfter=No
+16	เกรียงไกร	_	PROPN	_	_	15	flat	_	_
+17	ชาว	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	บ้าน	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ที่	_	PRON	_	_	20	nsubj	_	SpaceAfter=No
+20	อยู่	_	VERB	_	_	17	acl	_	SpaceAfter=No
+21	ใกล้	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	จุด	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+23	เกิด	_	VERB	_	_	22	acl	_	SpaceAfter=No
+24	เหตุ	_	NOUN	_	_	23	obj	_	_
+25	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+26	ให้	_	VERB	_	_	25	compound	_	SpaceAfter=No
+27	ฟัง	_	VERB	_	_	26	compound	_	SpaceAfter=No
+
+# sent_id = loc-83
+# text = ปริมาณฝนสะสมในรอบ 24 ชั่วโมงที่ผ่านมาวัดได้ 186.5 มิลลิเมตร ซึ่งสูงที่สุดในรอบ 10 ปี
+1	ปริมาณ	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	ฝน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	สะสม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	ใน	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	รอบ	_	NOUN	_	_	3	obl	_	_
+6	24	_	NUM	_	_	7	nummod	_	_
+7	ชั่วโมง	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	ผ่าน	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	มา	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	วัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	ได้	_	AUX	_	_	11	aux	_	_
+13	186.5	_	NUM	_	_	14	nummod	_	_
+14	มิลลิเมตร	_	NOUN	_	_	11	obj	_	_
+15	ซึ่ง	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+16	สูง	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	ที่สุด	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	รอบ	_	NOUN	_	_	16	obl	_	_
+20	10	_	NUM	_	_	21	nummod	_	_
+21	ปี	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = loc-84
+# text = ผู้ป่วยไข้เลือดออกส่วนใหญ่เป็นเด็กอายุระหว่าง 5-14 ปี คิดเป็นร้อยละ 62 ของผู้ป่วยทั้งหมด
+1	ผู้	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ป่วย	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ไข้	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เลือด	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	ออก	_	VERB	_	_	3	acl	_	SpaceAfter=No
+6	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	ใหญ่	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	เป็น	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	เด็ก	_	NOUN	_	_	0	root	_	SpaceAfter=No
+10	อายุ	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	ระหว่าง	_	ADP	_	_	15	case	_	_
+12	5	_	NUM	_	_	15	nummod	_	SpaceAfter=No
+13	-	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+14	14	_	NUM	_	_	12	flat	_	_
+15	ปี	_	NOUN	_	_	10	nmod	_	_
+16	คิด	_	VERB	_	_	9	acl	_	SpaceAfter=No
+17	เป็น	_	AUX	_	_	18	cop	_	SpaceAfter=No
+18	ร้อยละ	_	NOUN	_	_	16	ccomp	_	_
+19	62	_	NUM	_	_	18	nummod	_	_
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ผู้	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+22	ป่วย	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ทั้งหมด	_	DET	_	_	21	det	_	SpaceAfter=No
+
+# sent_id = loc-85
+# text = นายจอห์น สมิธ นักท่องเที่ยวชาวอังกฤษ แจ้งว่าถูกล้วงกระเป๋าสตางค์ขณะเดินชมตลาดน้ำ
+1	นาย	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	จอห์น	_	PROPN	_	_	1	flat	_	_
+3	สมิธ	_	PROPN	_	_	2	flat	_	_
+4	นัก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ท่อง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	เที่ยว	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	อังกฤษ	_	PROPN	_	_	7	compound	_	_
+9	แจ้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+11	ถูก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ล้วง	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+13	กระเป๋า	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	สตางค์	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ขณะ	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	เดิน	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+17	ชม	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ตลาด	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	น้ำ	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = loc-86
+# text = คณะกรรมการได้มีมติให้ไล่ออกเจ้าหน้าที่ 2 นายที่เกี่ยวข้องกับการรับสินบน
+1	คณะ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กรรมการ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	มติ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+7	ไล่	_	VERB	_	_	5	acl	_	SpaceAfter=No
+8	ออก	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	เจ้า	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	หน้า	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ที่	_	NOUN	_	_	10	compound	_	_
+12	2	_	NUM	_	_	9	nummod	_	_
+13	นาย	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+15	เกี่ยวข้อง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+16	กับ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	รับ	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	สินบน	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+
+# sent_id = loc-87
+# text = ศาลเห็นว่าพฤติการณ์ของจำเลยเป็นเรื่องร้ายแรง จึงไม่รอการลงโทษ
+1	ศาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	เห็น	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+4	พฤติการณ์	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	ของ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	จำเลย	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	เรื่อง	_	NOUN	_	_	2	ccomp	_	SpaceAfter=No
+9	ร้ายแรง	_	ADJ	_	_	8	amod	_	_
+10	จึง	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+11	ไม่	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	รอ	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ลง	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	โทษ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+
+# sent_id = loc-88
+# text = ขอความร่วมมือผู้ใช้รถใช้ถนนขับขี่ด้วยความระมัดระวัง และหลีกเลี่ยงเส้นทางที่มีน้ำท่วมขัง
+1	ขอ	_	VERB	_	_	0	root	_	SpaceAfter=No
+2	ความ	_	NOUN	_	_	1	obj	_	SpaceAfter=No
+3	ร่วม	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	มือ	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	ผู้	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+6	ใช้	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	รถ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ใช้	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ถนน	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ขับ	_	VERB	_	_	1	ccomp	_	SpaceAfter=No
+11	ขี่	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ด้วย	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ความ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	ระมัดระวัง	_	VERB	_	_	13	acl	_	_
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	หลีกเลี่ยง	_	VERB	_	_	10	conj	_	SpaceAfter=No
+17	เส้น	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ทาง	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ที่	_	PRON	_	_	20	nsubj	_	SpaceAfter=No
+20	มี	_	VERB	_	_	17	acl	_	SpaceAfter=No
+21	น้ำ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	ท่วม	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ขัง	_	VERB	_	_	22	compound	_	SpaceAfter=No
+
+# sent_id = loc-89
+# text = รถพยาบาลจากโรงพยาบาลบ้านดุงเดินทางมาถึงภายใน 10 นาทีหลังได้รับแจ้ง
+1	รถ	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	พยาบาล	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จาก	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	โรง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	พยาบาล	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	บ้านดุง	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+7	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ทาง	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	มา	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	ถึง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ภายใน	_	ADP	_	_	13	case	_	_
+12	10	_	NUM	_	_	13	nummod	_	_
+13	นาที	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+14	หลัง	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	ได้	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+16	รับ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	แจ้ง	_	VERB	_	_	15	compound	_	SpaceAfter=No
+
+# sent_id = loc-90
+# text = เหตุการณ์ครั้งนี้มีผู้เสียชีวิต 1 ราย คือ นางลำดวน มีสุข อายุ 70 ปี ซึ่งเป็นผู้โดยสารที่นั่งอยู่ด้านหน้า
+1	เหตุการณ์	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ครั้ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ผู้	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	เสีย	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ชีวิต	_	NOUN	_	_	6	obj	_	_
+8	1	_	NUM	_	_	5	nummod	_	_
+9	ราย	_	NOUN	_	_	8	clf	_	_
+10	คือ	_	AUX	_	_	11	cop	_	_
+11	นาง	_	NOUN	_	_	5	appos	_	SpaceAfter=No
+12	ลำดวน	_	PROPN	_	_	11	flat	_	_
+13	มีสุข	_	PROPN	_	_	12	flat	_	_
+14	อายุ	_	NOUN	_	_	11	nmod	_	_
+15	70	_	NUM	_	_	14	nummod	_	_
+16	ปี	_	NOUN	_	_	15	clf	_	_
+17	ซึ่ง	_	PRON	_	_	19	nsubj	_	SpaceAfter=No
+18	เป็น	_	AUX	_	_	19	cop	_	SpaceAfter=No
+19	ผู้	_	NOUN	_	_	11	acl	_	SpaceAfter=No
+20	โดยสาร	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	ที่	_	PRON	_	_	22	nsubj	_	SpaceAfter=No
+22	นั่ง	_	VERB	_	_	19	acl	_	SpaceAfter=No
+23	อยู่	_	VERB	_	_	22	compound	_	SpaceAfter=No
+24	ด้าน	_	NOUN	_	_	23	obl	_	SpaceAfter=No
+25	หน้า	_	NOUN	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = loc-91
+# text = อำเภอห้วยทรายทองเป็นอำเภอหนึ่งของจังหวัดสุพรรณบุรีซึ่งมักประสบปัญหาภัยแล้งในฤดูร้อน
+1	อำเภอ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ห้วยทรายทอง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	อำเภอ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	หนึ่ง	_	DET	_	_	4	det	_	SpaceAfter=No
+6	ของ	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	จังหวัด	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	สุพรรณบุรี	_	PROPN	_	_	7	nmod	_	SpaceAfter=No
+9	ซึ่ง	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+10	มัก	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	ประสบ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+12	ปัญหา	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ภัย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	แล้ง	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ฤดู	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	ร้อน	_	ADJ	_	_	16	amod	_	SpaceAfter=No
+
+# sent_id = loc-92
+# text = ตำรวจพบว่าผู้ต้องหาคนนี้เคยก่อเหตุชิงทรัพย์ร้านสะดวกซื้อมาแล้วเมื่อเดือนที่แล้ว
+1	ตำรวจ	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+5	ต้อง	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	หา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+7	คน	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+8	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+9	เคย	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ก่อ	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+11	เหตุ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ชิง	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ทรัพย์	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ร้าน	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	สะดวก	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ซื้อ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	มา	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+18	แล้ว	_	AUX	_	_	10	aux	_	SpaceAfter=No
+19	เมื่อ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	เดือน	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+21	ที่	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+22	แล้ว	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+
+# sent_id = loc-93
+# text = หลังเกิดเหตุ เจ้าหน้าที่ได้ปิดกั้นพื้นที่และอพยพประชาชนออกจากอาคารโดยรอบ
+1	หลัง	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	เกิด	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+3	เหตุ	_	NOUN	_	_	2	obj	_	_
+4	เจ้า	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	หน้า	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ที่	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	ปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	กั้น	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	พื้น	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	ที่	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	อพยพ	_	VERB	_	_	8	conj	_	SpaceAfter=No
+14	ประชาชน	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ออก	_	VERB	_	_	13	compound	_	SpaceAfter=No
+16	จาก	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	อาคาร	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	โดยรอบ	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = loc-94
+# text = ผู้ว่าราชการจังหวัดเดินทางไปเยี่ยมผู้ประสบอุทกภัยพร้อมมอบถุงยังชีพจำนวน 500 ชุด
+1	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ว่า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ราชการ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ทาง	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ไป	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	เยี่ยม	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ประสบ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	อุทกภัย	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	พร้อม	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	มอบ	_	VERB	_	_	8	conj	_	SpaceAfter=No
+14	ถุง	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ยัง	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ชีพ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	จำนวน	_	NOUN	_	_	14	nmod	_	_
+18	500	_	NUM	_	_	17	nummod	_	_
+19	ชุด	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = loc-95
+# text = ผลการตรวจปัสสาวะพบว่าคนขับรถบรรทุกมีสารเสพติดอยู่ในร่างกาย
+1	ผล	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ตรวจ	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ปัสสาวะ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+7	คน	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	ขับ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	รถ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	บรรทุก	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	มี	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+12	สาร	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	เสพ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ติด	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	อยู่	_	VERB	_	_	11	compound	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ร่างกาย	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+
+# sent_id = loc-96
+# text = ทั้งนี้ หากผู้ใดมีเบาะแสเกี่ยวกับคนร้าย สามารถแจ้งได้ที่ สภ.บางกระเจ็ด โทร. 0-2123-4567
+1	ทั้งนี้	_	CCONJ	_	_	11	cc	_	_
+2	หาก	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+3	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+4	ใด	_	DET	_	_	3	det	_	SpaceAfter=No
+5	มี	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+6	เบาะแส	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	เกี่ยวกับ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	คน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	ร้าย	_	ADJ	_	_	8	compound	_	_
+10	สามารถ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	แจ้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	ได้	_	AUX	_	_	11	aux	_	SpaceAfter=No
+13	ที่	_	ADP	_	_	14	case	_	_
+14	สภ.	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+15	บางกระเจ็ด	_	PROPN	_	_	14	nmod	_	_
+16	โทร.	_	NOUN	_	_	14	nmod	_	_
+17	0-2123-4567	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+
+# sent_id = loc-97
+# text = นายวีระ ใจกล้า ถูกศาลพิพากษาจำคุก 3 ปี โดยไม่รอลงอาญา ฐานขับรถโดยประมาทเป็นเหตุให้ผู้อื่นถึงแก่ความตาย
+1	นาย	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	วีระ	_	PROPN	_	_	1	flat	_	_
+3	ใจกล้า	_	PROPN	_	_	2	flat	_	_
+4	ถูก	_	AUX	_	_	6	aux	_	SpaceAfter=No
+5	ศาล	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+6	พิพากษา	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	จำ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	คุก	_	NOUN	_	_	7	compound	_	_
+9	3	_	NUM	_	_	10	nummod	_	_
+10	ปี	_	NOUN	_	_	7	obl	_	_
+11	โดย	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	รอ	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+14	ลง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	อาญา	_	NOUN	_	_	14	obj	_	_
+16	ฐาน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+17	ขับ	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	รถ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	โดย	_	PART	_	_	20	mark	_	SpaceAfter=No
+20	ประมาท	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+21	เป็น	_	VERB	_	_	17	advcl	_	SpaceAfter=No
+22	เหตุ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ให้	_	SCONJ	_	_	26	mark	_	SpaceAfter=No
+24	ผู้	_	NOUN	_	_	26	nsubj	_	SpaceAfter=No
+25	อื่น	_	DET	_	_	24	det	_	SpaceAfter=No
+26	ถึง	_	VERB	_	_	21	ccomp	_	SpaceAfter=No
+27	แก่	_	ADP	_	_	28	case	_	SpaceAfter=No
+28	ความ	_	NOUN	_	_	26	obl	_	SpaceAfter=No
+29	ตาย	_	VERB	_	_	28	acl	_	SpaceAfter=No
+
+# sent_id = loc-98
+# text = พยากรณ์อากาศระบุว่าอุณหภูมิต่ำสุดในกรุงเทพมหานครจะอยู่ที่ 21-23 องศาเซลเซียส
+1	พยากรณ์	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	อากาศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+5	อุณหภูมิ	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	ต่ำ	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+7	สุด	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	กรุงเทพมหานคร	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	อยู่	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+12	ที่	_	ADP	_	_	16	case	_	_
+13	21	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+14	-	_	PUNCT	_	_	15	punct	_	SpaceAfter=No
+15	23	_	NUM	_	_	13	flat	_	_
+16	องศา	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	เซลเซียส	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+
+# sent_id = loc-99
+# text = กระแสน้ำป่าไหลหลากพัดสะพานไม้ข้ามลำห้วยขาดเป็น 2 ท่อน ทำให้ชาวบ้านกว่า 200 ครัวเรือนถูกตัดขาด
+1	กระแส	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ป่า	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ไหล	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	หลาก	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	พัด	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	สะพาน	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ไม้	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ข้าม	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	ลำ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ห้วย	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ขาด	_	VERB	_	_	6	compound	_	SpaceAfter=No
+13	เป็น	_	AUX	_	_	15	cop	_	_
+14	2	_	NUM	_	_	15	nummod	_	_
+15	ท่อน	_	NOUN	_	_	12	ccomp	_	_
+16	ทำให้	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+17	ชาว	_	NOUN	_	_	23	nsubj	_	SpaceAfter=No
+18	บ้าน	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	กว่า	_	ADV	_	_	20	advmod	_	_
+20	200	_	NUM	_	_	17	nummod	_	_
+21	ครัวเรือน	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+22	ถูก	_	AUX	_	_	23	aux	_	SpaceAfter=No
+23	ตัด	_	VERB	_	_	16	ccomp	_	SpaceAfter=No
+24	ขาด	_	VERB	_	_	23	compound	_	SpaceAfter=No
+
+# sent_id = loc-100
+# text = เจ้าหน้าที่เตือนว่าอย่าเพิ่งกลับเข้าบ้านจนกว่าระดับน้ำจะลดลงและไฟฟ้าจะได้รับการตรวจสอบแล้ว
+1	เจ้า	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	เตือน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+6	อย่า	_	AUX	_	_	8	aux	_	SpaceAfter=No
+7	เพิ่ง	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	กลับ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+9	เข้า	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	บ้าน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	จนกว่า	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+12	ระดับ	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	ลด	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+16	ลง	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	และ	_	CCONJ	_	_	20	cc	_	SpaceAfter=No
+18	ไฟฟ้า	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+19	จะ	_	AUX	_	_	20	aux	_	SpaceAfter=No
+20	ได้	_	VERB	_	_	15	conj	_	SpaceAfter=No
+21	รับ	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	การ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+23	ตรวจ	_	VERB	_	_	22	acl	_	SpaceAfter=No
+24	สอบ	_	VERB	_	_	23	compound	_	SpaceAfter=No
+25	แล้ว	_	AUX	_	_	20	aux	_	SpaceAfter=No
+

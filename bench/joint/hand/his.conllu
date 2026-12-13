@@ -1,0 +1,2144 @@
+# sent_id = his-1
+# text = เมืองพรานนทีเป็นเมืองท่าโบราณที่ตั้งอยู่บนฝั่งตะวันออกของแม่น้ำสายรุ้ง
+1	เมือง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	พรานนที	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	ท่า	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	โบราณ	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+7	ที่	_	PRON	_	_	8	nsubj	_	SpaceAfter=No
+8	ตั้ง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+9	อยู่	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	บน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ฝั่ง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	ตะวันออก	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	แม่	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	น้ำ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	สายรุ้ง	_	PROPN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = his-2
+# text = แม่น้ำกาฬวารีมีความยาวประมาณ 412 กิโลเมตร และไหลลงสู่ทะเลที่อ่าวศิลาทอง
+1	แม่	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	กาฬวารี	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ยาว	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ประมาณ	_	ADV	_	_	8	advmod	_	_
+8	412	_	NUM	_	_	5	nummod	_	_
+9	กิโลเมตร	_	NOUN	_	_	8	clf	_	_
+10	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	ไหล	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	ลง	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	สู่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ทะเล	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ที่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	อ่าว	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	ศิลาทอง	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = his-3
+# text = นายประพันธ์ ศรีวงศ์ เกิดเมื่อวันที่ 3 มีนาคม พ.ศ. 2441 ที่อำเภอบางลาน จังหวัดนครเวียง
+1	นาย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ประพันธ์	_	PROPN	_	_	1	flat	_	_
+3	ศรีวงศ์	_	PROPN	_	_	2	flat	_	_
+4	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	เมื่อ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	วัน	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	ที่	_	PART	_	_	6	amod	_	_
+8	3	_	NUM	_	_	7	nummod	_	_
+9	มีนาคม	_	NOUN	_	_	8	flat	_	_
+10	พ.ศ.	_	NOUN	_	_	9	flat	_	_
+11	2441	_	NUM	_	_	10	nummod	_	_
+12	ที่	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	อำเภอ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+14	บางลาน	_	PROPN	_	_	13	nmod	_	_
+15	จังหวัด	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	นครเวียง	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = his-4
+# text = ราชวงศ์ธาราปกครองอาณาจักรเวียงคำนานกว่า 200 ปี ก่อนจะล่มสลายลงในคริสต์ศตวรรษที่ 15
+1	ราชวงศ์	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ธารา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ปกครอง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	อาณาจักร	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เวียงคำ	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	นาน	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+7	กว่า	_	ADV	_	_	8	advmod	_	_
+8	200	_	NUM	_	_	9	nummod	_	_
+9	ปี	_	NOUN	_	_	3	obl	_	_
+10	ก่อน	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ล่ม	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+13	สลาย	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ลง	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	คริสต์	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+17	ศตวรรษ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ที่	_	PART	_	_	17	amod	_	_
+19	15	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+
+# sent_id = his-5
+# text = ปัจจุบันตำบลหนองเต่ามีประชากรราว 8,500 คน โดยส่วนใหญ่ประกอบอาชีพเกษตรกรรม
+1	ปัจจุบัน	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+2	ตำบล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+3	หนองเต่า	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ประชากร	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ราว	_	ADV	_	_	7	advmod	_	_
+7	8,500	_	NUM	_	_	5	nummod	_	_
+8	คน	_	NOUN	_	_	7	clf	_	_
+9	โดย	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+10	ส่วน	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+11	ใหญ่	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	ประกอบ	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+13	อาชีพ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	เกษตรกรรม	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+
+# sent_id = his-6
+# text = พระราชวังแห่งนี้ถูกสร้างขึ้นในรัชสมัยของพระเจ้าสุริยาเทพ เพื่อใช้เป็นที่ประทับในฤดูร้อน
+1	พระราชวัง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ถูก	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	สร้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	รัชสมัย	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	พระเจ้า	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	สุริยาเทพ	_	PROPN	_	_	10	nmod	_	_
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	ใช้	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	15	cop	_	SpaceAfter=No
+15	ที่	_	NOUN	_	_	13	xcomp	_	SpaceAfter=No
+16	ประทับ	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ฤดู	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	ร้อน	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+
+# sent_id = his-7
+# text = ดร.อรุณี แก้วประเสริฐ เป็นนักประวัติศาสตร์ชาวไทยที่มีผลงานด้านโบราณคดีมากกว่า 30 เล่ม
+1	ดร.	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	อรุณี	_	PROPN	_	_	1	flat	_	_
+3	แก้วประเสริฐ	_	PROPN	_	_	2	flat	_	_
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	นัก	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	ประวัติศาสตร์	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ไทย	_	PROPN	_	_	7	nmod	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+10	มี	_	VERB	_	_	5	acl	_	SpaceAfter=No
+11	ผล	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	งาน	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ด้าน	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	โบราณคดี	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	มาก	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+16	กว่า	_	ADV	_	_	15	advmod	_	_
+17	30	_	NUM	_	_	11	nummod	_	_
+18	เล่ม	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = his-8
+# text = ทางทิศเหนือของจังหวัดมีเทือกเขาสูงทอดตัวยาวไปจนถึงชายแดนประเทศเพื่อนบ้าน
+1	ทาง	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ทิศ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+3	เหนือ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	จังหวัด	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เทือก	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เขา	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	สูง	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+10	ทอด	_	VERB	_	_	7	acl	_	SpaceAfter=No
+11	ตัว	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ยาว	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+13	ไป	_	VERB	_	_	10	compound	_	SpaceAfter=No
+14	จนถึง	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ชาย	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	แดน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ประเทศ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	เพื่อน	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	บ้าน	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = his-9
+# text = หลังสงครามสิ้นสุดลง เมืองหลวงได้ถูกย้ายไปยังนครเวียงพานในปี ค.ศ. 1612
+1	หลัง	_	SCONJ	_	_	3	mark	_	SpaceAfter=No
+2	สงคราม	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+3	สิ้น	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+4	สุด	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ลง	_	ADV	_	_	3	advmod	_	_
+6	เมือง	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+7	หลวง	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+9	ถูก	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ย้าย	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ไป	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ยัง	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	นคร	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	เวียงพาน	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ปี	_	NOUN	_	_	10	obl	_	_
+17	ค.ศ.	_	NOUN	_	_	16	nmod	_	_
+18	1612	_	NUM	_	_	17	nummod	_	SpaceAfter=No
+
+# sent_id = his-10
+# text = สะพานข้ามแม่น้ำแห่งนี้มีความยาว 1,250 เมตร และเปิดใช้งานอย่างเป็นทางการเมื่อปี พ.ศ. 2509
+1	สะพาน	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ข้าม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	แม่	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	น้ำ	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+6	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+7	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ความ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ยาว	_	VERB	_	_	8	acl	_	_
+10	1,250	_	NUM	_	_	8	nummod	_	_
+11	เมตร	_	NOUN	_	_	10	clf	_	_
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	เปิด	_	VERB	_	_	7	conj	_	SpaceAfter=No
+14	ใช้	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	งาน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	อย่าง	_	PART	_	_	17	mark	_	SpaceAfter=No
+17	เป็น	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+18	ทาง	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	การ	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	เมื่อ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ปี	_	NOUN	_	_	13	obl	_	_
+22	พ.ศ.	_	NOUN	_	_	21	nmod	_	_
+23	2509	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+
+# sent_id = his-11
+# text = เกาะมุกดามีพื้นที่ทั้งหมดประมาณ 47 ตารางกิโลเมตร โดยส่วนใหญ่ปกคลุมด้วยป่าดิบชื้น
+1	เกาะ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	มุกดา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	พื้นที่	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ทั้งหมด	_	DET	_	_	4	det	_	SpaceAfter=No
+6	ประมาณ	_	ADV	_	_	7	advmod	_	_
+7	47	_	NUM	_	_	4	nummod	_	_
+8	ตาราง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	กิโลเมตร	_	NOUN	_	_	8	nmod	_	_
+10	โดย	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+11	ส่วน	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+12	ใหญ่	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+13	ปกคลุม	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+14	ด้วย	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ป่า	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	ดิบ	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ชื้น	_	VERB	_	_	16	compound	_	SpaceAfter=No
+
+# sent_id = his-12
+# text = นักโบราณคดีระบุว่า ซากเมืองโบราณที่ขุดพบมีอายุไม่ต่ำกว่า 1,500 ปี
+1	นัก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	โบราณคดี	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	11	mark	_	_
+5	ซาก	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	เมือง	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	โบราณ	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	obj	_	SpaceAfter=No
+9	ขุด	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	พบ	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	มี	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+12	อายุ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ไม่	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ต่ำ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+15	กว่า	_	ADP	_	_	17	case	_	_
+16	1,500	_	NUM	_	_	17	nummod	_	_
+17	ปี	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+
+# sent_id = his-13
+# text = วัดป่าสักทองเป็นวัดราษฎร์ที่สร้างขึ้นในสมัยอยุธยาตอนปลาย
+1	วัด	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ป่าสักทอง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	วัด	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	ราษฎร์	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	obj	_	SpaceAfter=No
+7	สร้าง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	ขึ้น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	สมัย	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	อยุธยา	_	PROPN	_	_	10	nmod	_	SpaceAfter=No
+12	ตอน	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	ปลาย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+
+# sent_id = his-14
+# text = เขาสำเร็จการศึกษาจากมหาวิทยาลัยในกรุงลอนดอน และกลับมารับราชการในกระทรวงการต่างประเทศ
+1	เขา	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	สำเร็จ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ศึกษา	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	จาก	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	มหาวิทยาลัย	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+7	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	กรุง	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	ลอนดอน	_	PROPN	_	_	8	nmod	_	_
+10	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	กลับ	_	VERB	_	_	2	conj	_	SpaceAfter=No
+12	มา	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	รับ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+14	ราชการ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	กระทรวง	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ต่าง	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+19	ประเทศ	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-15
+# text = ภาษาที่ใช้กันมากในภูมิภาคนี้ ได้แก่ ภาษาไทยถิ่นเหนือ ภาษาลาว และภาษาเขมร
+1	ภาษา	_	NOUN	_	_	0	root	_	SpaceAfter=No
+2	ที่	_	PRON	_	_	3	obj	_	SpaceAfter=No
+3	ใช้	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	กัน	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+5	มาก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ภูมิภาค	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+8	นี้	_	DET	_	_	7	det	_	_
+9	ได้แก่	_	SCONJ	_	_	10	mark	_	_
+10	ภาษา	_	NOUN	_	_	1	list	_	SpaceAfter=No
+11	ไทย	_	PROPN	_	_	10	nmod	_	SpaceAfter=No
+12	ถิ่น	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	เหนือ	_	NOUN	_	_	12	nmod	_	_
+14	ภาษา	_	NOUN	_	_	10	list	_	SpaceAfter=No
+15	ลาว	_	PROPN	_	_	14	nmod	_	_
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	ภาษา	_	NOUN	_	_	10	conj	_	SpaceAfter=No
+18	เขมร	_	PROPN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-16
+# text = ในยุคนั้น อาณาจักรแห่งนี้เป็นศูนย์กลางการค้าที่สำคัญระหว่างจีนกับอินเดีย
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ยุค	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+3	นั้น	_	DET	_	_	2	det	_	_
+4	อาณาจักร	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	แห่ง	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	ศูนย์	_	NOUN	_	_	0	root	_	SpaceAfter=No
+9	กลาง	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	การ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	ค้า	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	สำคัญ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+14	ระหว่าง	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	จีน	_	PROPN	_	_	8	nmod	_	SpaceAfter=No
+16	กับ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	อินเดีย	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = his-17
+# text = พลเอกสมบัติ ทองดี ดำรงตำแหน่งผู้บัญชาการทหารบกระหว่างปี พ.ศ. 2501 ถึง 2505
+1	พลเอก	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สมบัติ	_	PROPN	_	_	1	flat	_	_
+3	ทองดี	_	PROPN	_	_	2	flat	_	_
+4	ดำรง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ตำแหน่ง	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ผู้	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	บัญชาการ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ทหาร	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	บก	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ระหว่าง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ปี	_	NOUN	_	_	4	obl	_	_
+12	พ.ศ.	_	NOUN	_	_	11	nmod	_	_
+13	2501	_	NUM	_	_	12	nummod	_	_
+14	ถึง	_	ADP	_	_	15	case	_	_
+15	2505	_	NUM	_	_	13	nmod	_	SpaceAfter=No
+
+# sent_id = his-18
+# text = ตลาดน้ำแห่งนี้เป็นที่รู้จักในหมู่นักท่องเที่ยวชาวต่างชาติ
+1	ตลาด	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	ที่	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	รู้จัก	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	หมู่	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+10	นัก	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	ท่อง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	เที่ยว	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ชาว	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+14	ต่าง	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+15	ชาติ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+
+# sent_id = his-19
+# text = ทะเลสาบเมฆาเกิดจากการยุบตัวของเปลือกโลกเมื่อหลายล้านปีก่อน
+1	ทะเล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สาบ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เมฆา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	จาก	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	ยุบ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ตัว	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	เปลือก	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+11	โลก	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	เมื่อ	_	ADP	_	_	15	case	_	SpaceAfter=No
+13	หลาย	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ล้าน	_	NUM	_	_	15	nummod	_	SpaceAfter=No
+15	ปี	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+16	ก่อน	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+
+# sent_id = his-20
+# text = นางสาวพิมพ์ใจ รัตนกุล ได้รับรางวัลศิลปินแห่งชาติในปี พ.ศ. 2535 จากผลงานด้านวรรณกรรม
+1	นางสาว	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	พิมพ์ใจ	_	PROPN	_	_	1	flat	_	_
+3	รัตนกุล	_	PROPN	_	_	2	flat	_	_
+4	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	รางวัล	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+7	ศิลปิน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	แห่ง	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ชาติ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ปี	_	NOUN	_	_	4	obl	_	_
+12	พ.ศ.	_	NOUN	_	_	11	nmod	_	_
+13	2535	_	NUM	_	_	12	nummod	_	_
+14	จาก	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ผล	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+16	งาน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ด้าน	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	วรรณกรรม	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-21
+# text = ป้อมปราการศิลาแดง (อังกฤษ: Red Stone Fort) ตั้งอยู่ริมแม่น้ำในเขตเมืองเก่าของนครสุวรรณปุระ
+1	ป้อม	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	ปราการ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ศิลาแดง	_	PROPN	_	_	1	nmod	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	อังกฤษ	_	PROPN	_	_	1	appos	_	SpaceAfter=No
+6	:	_	PUNCT	_	_	7	punct	_	_
+7	Red	_	PROPN	_	_	5	nmod	_	_
+8	Stone	_	PROPN	_	_	7	flat	_	_
+9	Fort	_	PROPN	_	_	7	flat	_	SpaceAfter=No
+10	)	_	PUNCT	_	_	5	punct	_	_
+11	ตั้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	อยู่	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ริม	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	แม่	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	น้ำ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	เขต	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+18	เมือง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	เก่า	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	นคร	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+22	สุวรรณปุระ	_	PROPN	_	_	21	nmod	_	SpaceAfter=No
+
+# sent_id = his-22
+# text = หมู่บ้านแห่งนี้ก่อตั้งขึ้นโดยกลุ่มชาวประมงที่อพยพมาจากชายฝั่งทางใต้เมื่อราว 300 ปีก่อน
+1	หมู่บ้าน	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ก่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ตั้ง	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+7	โดย	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	กลุ่ม	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+9	ชาว	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ประมง	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ที่	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	อพยพ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+13	มา	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	จาก	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ชาย	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	ฝั่ง	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ทาง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ใต้	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+19	เมื่อ	_	ADP	_	_	22	case	_	SpaceAfter=No
+20	ราว	_	ADV	_	_	21	advmod	_	_
+21	300	_	NUM	_	_	22	nummod	_	_
+22	ปี	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+23	ก่อน	_	ADJ	_	_	22	amod	_	SpaceAfter=No
+
+# sent_id = his-23
+# text = จ.ลำธารมีอาณาเขตติดต่อกับ จ.ภูผาทางทิศตะวันตก และติดกับทะเลทางทิศตะวันออก
+1	จ.	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ลำธาร	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	อาณาเขต	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ติด	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ต่อ	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	กับ	_	ADP	_	_	8	case	_	_
+8	จ.	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+9	ภูผา	_	PROPN	_	_	8	nmod	_	SpaceAfter=No
+10	ทาง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ทิศ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+12	ตะวันตก	_	NOUN	_	_	11	nmod	_	_
+13	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	ติด	_	VERB	_	_	5	conj	_	SpaceAfter=No
+15	กับ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ทะเล	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ทาง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ทิศ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+19	ตะวันออก	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = his-24
+# text = ศาสตราจารย์มาร์ติน เคลเลอร์ นักภาษาศาสตร์ชาวเยอรมัน กล่าวว่า จารึกหลักนี้เขียนด้วยอักษรโบราณที่เก่าที่สุดในภูมิภาค
+1	ศาสตราจารย์	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	มาร์ติน	_	PROPN	_	_	1	flat	_	_
+3	เคลเลอร์	_	PROPN	_	_	2	flat	_	_
+4	นัก	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	ภาษาศาสตร์	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ชาว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	เยอรมัน	_	PROPN	_	_	6	nmod	_	_
+8	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ว่า	_	SCONJ	_	_	13	mark	_	_
+10	จารึก	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+11	หลัก	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+12	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+13	เขียน	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+14	ด้วย	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	อักษร	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	โบราณ	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ที่	_	PRON	_	_	18	nsubj	_	SpaceAfter=No
+18	เก่า	_	ADJ	_	_	15	acl	_	SpaceAfter=No
+19	ที่สุด	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+20	ใน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ภูมิภาค	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+
+# sent_id = his-25
+# text = ในปี ค.ศ. 1854 เกิดอุทกภัยครั้งใหญ่ ทำให้บ้านเรือนกว่า 2,000 หลังได้รับความเสียหาย
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	5	obl	_	_
+3	ค.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	1854	_	NUM	_	_	3	nummod	_	_
+5	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	อุทกภัย	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ครั้ง	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ใหญ่	_	ADJ	_	_	7	amod	_	_
+9	ทำให้	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+10	บ้านเรือน	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+11	กว่า	_	ADV	_	_	12	advmod	_	_
+12	2,000	_	NUM	_	_	10	nummod	_	_
+13	หลัง	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ได้	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+15	รับ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ความเสียหาย	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+
+# sent_id = his-26
+# text = เขาเป็นบุตรคนที่สามของพระยาราชภักดีกับคุณหญิงบุญมา
+1	เขา	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	บุตร	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	คน	_	NOUN	_	_	3	clf	_	SpaceAfter=No
+5	ที่	_	PART	_	_	3	amod	_	SpaceAfter=No
+6	สาม	_	NUM	_	_	5	nummod	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	พระยา	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+9	ราชภักดี	_	PROPN	_	_	8	flat	_	SpaceAfter=No
+10	กับ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	คุณหญิง	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+12	บุญมา	_	PROPN	_	_	11	flat	_	SpaceAfter=No
+
+# sent_id = his-27
+# text = หอสมุดกลางของเมืองมีหนังสือเก่ามากกว่าหนึ่งแสนเล่ม ซึ่งส่วนหนึ่งเป็นเอกสารภาษาบาลี
+1	หอ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	สมุด	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	กลาง	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	หนังสือ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เก่า	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+9	มาก	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+10	กว่า	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	หนึ่ง	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+12	แสน	_	NUM	_	_	7	nummod	_	SpaceAfter=No
+13	เล่ม	_	NOUN	_	_	12	clf	_	_
+14	ซึ่ง	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+15	ส่วน	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+16	หนึ่ง	_	DET	_	_	15	det	_	SpaceAfter=No
+17	เป็น	_	AUX	_	_	18	cop	_	SpaceAfter=No
+18	เอกสาร	_	NOUN	_	_	7	acl	_	SpaceAfter=No
+19	ภาษา	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	บาลี	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = his-28
+# text = ภูเขาไฟคีรีเพลิงปะทุครั้งล่าสุดเมื่อปี ค.ศ. 1931 และยังคงมีควันลอยขึ้นจากปากปล่องจนถึงปัจจุบัน
+1	ภู	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เขา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ไฟ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+4	คีรีเพลิง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+5	ปะทุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ครั้ง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+7	ล่าสุด	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	เมื่อ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ปี	_	NOUN	_	_	5	obl	_	_
+10	ค.ศ.	_	NOUN	_	_	9	nmod	_	_
+11	1931	_	NUM	_	_	10	nummod	_	_
+12	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+13	ยัง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+14	คง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	มี	_	VERB	_	_	5	conj	_	SpaceAfter=No
+16	ควัน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ลอย	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ขึ้น	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+19	จาก	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ปาก	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+21	ปล่อง	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	จนถึง	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ปัจจุบัน	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+
+# sent_id = his-29
+# text = ต่อมาในปี พ.ศ. 2475 ได้มีการเปลี่ยนชื่อสถานีรถไฟจากสถานีบ้านโคกเป็นสถานีโคกสูง
+1	ต่อมา	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+2	ใน	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	ปี	_	NOUN	_	_	7	obl	_	_
+4	พ.ศ.	_	NOUN	_	_	3	nmod	_	_
+5	2475	_	NUM	_	_	4	nummod	_	_
+6	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เปลี่ยน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ชื่อ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	สถานี	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	รถ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ไฟ	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	จาก	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	สถานี	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+16	บ้านโคก	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+17	เป็น	_	AUX	_	_	18	cop	_	SpaceAfter=No
+18	สถานี	_	NOUN	_	_	9	xcomp	_	SpaceAfter=No
+19	โคกสูง	_	PROPN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = his-30
+# text = อำเภอนี้แบ่งการปกครองออกเป็น 9 ตำบล 87 หมู่บ้าน
+1	อำเภอ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+3	แบ่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ปกครอง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ออก	_	VERB	_	_	3	compound	_	SpaceAfter=No
+7	เป็น	_	VERB	_	_	6	compound	_	_
+8	9	_	NUM	_	_	9	nummod	_	_
+9	ตำบล	_	NOUN	_	_	7	obj	_	_
+10	87	_	NUM	_	_	11	nummod	_	_
+11	หมู่บ้าน	_	NOUN	_	_	9	list	_	SpaceAfter=No
+
+# sent_id = his-31
+# text = ภายหลังการรวมประเทศ พระเจ้าวรเดชได้ทรงสถาปนาราชธานีแห่งใหม่ขึ้นที่ริมทะเลสาบ
+1	ภายหลัง	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+3	รวม	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ประเทศ	_	NOUN	_	_	3	obj	_	_
+5	พระเจ้า	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+6	วรเดช	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+8	ทรง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	สถาปนา	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ราชธานี	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	แห่ง	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+12	ใหม่	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+13	ขึ้น	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+14	ที่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ริม	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+16	ทะเล	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	สาบ	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+
+# sent_id = his-32
+# text = หนังสือพิมพ์ฉบับแรกของประเทศออกจำหน่ายเมื่อเดือนกรกฎาคม ค.ศ. 1868
+1	หนังสือพิมพ์	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ฉบับ	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	แรก	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ประเทศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	จำหน่าย	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	เมื่อ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	เดือน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+10	กรกฎาคม	_	NOUN	_	_	9	nmod	_	_
+11	ค.ศ.	_	NOUN	_	_	10	flat	_	_
+12	1868	_	NUM	_	_	11	nummod	_	SpaceAfter=No
+
+# sent_id = his-33
+# text = นางเอลีนอร์ แกรนท์ เป็นนักสำรวจหญิงคนแรกที่เดินทางข้ามทะเลทรายแห่งนี้ได้สำเร็จ
+1	นาง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เอลีนอร์	_	PROPN	_	_	1	flat	_	_
+3	แกรนท์	_	PROPN	_	_	2	flat	_	_
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	นัก	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	สำรวจ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	หญิง	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	คน	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+9	แรก	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	เดิน	_	VERB	_	_	5	acl	_	SpaceAfter=No
+12	ทาง	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ข้าม	_	VERB	_	_	11	compound	_	SpaceAfter=No
+14	ทะเล	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ทราย	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	แห่ง	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+17	นี้	_	DET	_	_	14	det	_	SpaceAfter=No
+18	ได้	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+19	สำเร็จ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+
+# sent_id = his-34
+# text = ประชากรส่วนใหญ่ของเกาะนับถือศาสนาพุทธ รองลงมาคือศาสนาอิสลามและศาสนาคริสต์
+1	ประชากร	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ใหญ่	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	เกาะ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	นับถือ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ศาสนา	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	พุทธ	_	PROPN	_	_	7	nmod	_	_
+9	รอง	_	VERB	_	_	13	csubj	_	SpaceAfter=No
+10	ลง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	มา	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+12	คือ	_	AUX	_	_	13	cop	_	SpaceAfter=No
+13	ศาสนา	_	NOUN	_	_	6	conj	_	SpaceAfter=No
+14	อิสลาม	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	ศาสนา	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+17	คริสต์	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = his-35
+# text = เมืองนี้ถูกกองทัพข้าศึกยึดครองนานถึง 12 ปี ก่อนจะได้รับเอกราชคืนในปี ค.ศ. 1799
+1	เมือง	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	7	aux	_	SpaceAfter=No
+4	กอง	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+5	ทัพ	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ข้าศึก	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ยึด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ครอง	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	นาน	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+10	ถึง	_	ADP	_	_	12	case	_	_
+11	12	_	NUM	_	_	12	nummod	_	_
+12	ปี	_	NOUN	_	_	7	obl	_	_
+13	ก่อน	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+14	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	ได้	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+16	รับ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	เอกราช	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	คืน	_	VERB	_	_	15	compound	_	SpaceAfter=No
+19	ใน	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ปี	_	NOUN	_	_	15	obl	_	_
+21	ค.ศ.	_	NOUN	_	_	20	nmod	_	_
+22	1799	_	NUM	_	_	21	nummod	_	SpaceAfter=No
+
+# sent_id = his-36
+# text = อาคารหลังนี้ออกแบบโดยสถาปนิกชาวอิตาลี และใช้เวลาก่อสร้างทั้งสิ้น 6 ปี
+1	อาคาร	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	หลัง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	แบบ	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	โดย	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	สถาปนิก	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+8	ชาว	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	อิตาลี	_	PROPN	_	_	8	nmod	_	_
+10	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	ใช้	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	เวลา	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ก่อ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	สร้าง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ทั้งสิ้น	_	ADV	_	_	16	advmod	_	_
+16	6	_	NUM	_	_	12	nummod	_	_
+17	ปี	_	NOUN	_	_	16	clf	_	SpaceAfter=No
+
+# sent_id = his-37
+# text = แม่น้ำสองสายนี้ไหลมาบรรจบกันที่บริเวณหน้าวัด ก่อนจะไหลต่อไปทางทิศใต้
+1	แม่	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สอง	_	NUM	_	_	1	nummod	_	SpaceAfter=No
+4	สาย	_	NOUN	_	_	3	clf	_	SpaceAfter=No
+5	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+6	ไหล	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	มา	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	บรรจบ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	กัน	_	PRON	_	_	8	obl	_	SpaceAfter=No
+10	ที่	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	บริเวณ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	หน้า	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	วัด	_	NOUN	_	_	12	nmod	_	_
+14	ก่อน	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ไหล	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+17	ต่อไป	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+18	ทาง	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ทิศ	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+20	ใต้	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = his-38
+# text = นักประวัติศาสตร์บางคนเชื่อว่า ชื่อของเมืองมาจากคำในภาษาสันสกฤตซึ่งแปลว่า "ดินแดนแห่งทองคำ"
+1	นัก	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ประวัติศาสตร์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	บาง	_	ADV	_	_	1	advmod	_	SpaceAfter=No
+4	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	เชื่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	10	mark	_	_
+7	ชื่อ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	เมือง	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	มา	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	คำ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ภาษา	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	สันสกฤต	_	PROPN	_	_	14	nmod	_	SpaceAfter=No
+16	ซึ่ง	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	แปล	_	VERB	_	_	12	acl	_	SpaceAfter=No
+18	ว่า	_	ADP	_	_	20	case	_	_
+19	"	_	PUNCT	_	_	20	punct	_	SpaceAfter=No
+20	ดินแดน	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+21	แห่ง	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	ทอง	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+23	คำ	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+24	"	_	PUNCT	_	_	20	punct	_	SpaceAfter=No
+
+# sent_id = his-39
+# text = โรงเรียนแห่งนี้เปิดสอนครั้งแรกในปี พ.ศ. 2460 โดยมีนักเรียนเพียง 14 คน
+1	โรง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เรียน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	สอน	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ครั้ง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	แรก	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ปี	_	NOUN	_	_	5	obl	_	_
+11	พ.ศ.	_	NOUN	_	_	10	nmod	_	_
+12	2460	_	NUM	_	_	11	nummod	_	_
+13	โดย	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	มี	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+15	นัก	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	เรียน	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	เพียง	_	ADV	_	_	18	advmod	_	_
+18	14	_	NUM	_	_	15	nummod	_	_
+19	คน	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = his-40
+# text = ระหว่างปี ค.ศ. 1920 ถึง 1935 เขาทำงานเป็นผู้สื่อข่าวให้กับหนังสือพิมพ์หลายฉบับในกรุงปารีส
+1	ระหว่าง	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	8	obl	_	_
+3	ค.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	1920	_	NUM	_	_	3	nummod	_	_
+5	ถึง	_	ADP	_	_	6	case	_	_
+6	1935	_	NUM	_	_	4	nmod	_	_
+7	เขา	_	PRON	_	_	8	nsubj	_	SpaceAfter=No
+8	ทำงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	ผู้	_	NOUN	_	_	8	xcomp	_	SpaceAfter=No
+11	สื่อ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ข่าว	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ให้	_	VERB	_	_	8	compound	_	SpaceAfter=No
+14	กับ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	หนังสือพิมพ์	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	หลาย	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+17	ฉบับ	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	กรุง	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+20	ปารีส	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = his-41
+# text = เจ้าหญิงจันทราวดี (พ.ศ. 2310 - 2372) เป็นพระมเหสีองค์แรกของพระเจ้าวรเดช
+1	เจ้า	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	หญิง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	จันทราวดี	_	PROPN	_	_	1	nmod	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	พ.ศ.	_	NOUN	_	_	1	appos	_	_
+6	2310	_	NUM	_	_	5	nummod	_	_
+7	-	_	PUNCT	_	_	8	punct	_	_
+8	2372	_	NUM	_	_	6	flat	_	SpaceAfter=No
+9	)	_	PUNCT	_	_	5	punct	_	_
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	พระ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+12	มเหสี	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	องค์	_	NOUN	_	_	11	clf	_	SpaceAfter=No
+14	แรก	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+15	ของ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	พระเจ้า	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+17	วรเดช	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = his-42
+# text = นอกจากนี้ เมืองดังกล่าวยังมีชื่อเสียงด้านการทอผ้าไหมและการทำเครื่องปั้นดินเผา
+1	นอกจากนี้	_	CCONJ	_	_	5	cc	_	_
+2	เมือง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	ดังกล่าว	_	DET	_	_	2	det	_	SpaceAfter=No
+4	ยัง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ชื่อ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	เสียง	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ด้าน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	การ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ทอ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ผ้า	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ไหม	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+15	ทำ	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	เครื่อง	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ปั้น	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ดิน	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	เผา	_	VERB	_	_	18	acl	_	SpaceAfter=No
+
+# sent_id = his-43
+# text = ตามบันทึกของนักเดินทางชาวจีน เมืองท่าแห่งนี้เคยมีเรือสินค้าเข้าออกวันละหลายสิบลำ
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	บันทึก	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	นัก	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+5	เดิน	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ทาง	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	จีน	_	PROPN	_	_	7	nmod	_	_
+9	เมือง	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+10	ท่า	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	แห่ง	_	NOUN	_	_	9	clf	_	SpaceAfter=No
+12	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+13	เคย	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+15	เรือ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	สินค้า	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	เข้า	_	VERB	_	_	15	acl	_	SpaceAfter=No
+18	ออก	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	วัน	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+20	ละ	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+21	หลาย	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+22	สิบ	_	NUM	_	_	15	nummod	_	SpaceAfter=No
+23	ลำ	_	NOUN	_	_	22	clf	_	SpaceAfter=No
+
+# sent_id = his-44
+# text = เจดีย์องค์นี้มีความสูง 42 เมตร และภายในประดิษฐานพระพุทธรูปโบราณจำนวนมาก
+1	เจดีย์	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	องค์	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	สูง	_	VERB	_	_	5	acl	_	_
+7	42	_	NUM	_	_	5	nummod	_	_
+8	เมตร	_	NOUN	_	_	7	clf	_	_
+9	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+10	ภายใน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+11	ประดิษฐาน	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	พระพุทธรูป	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	โบราณ	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+14	จำนวน	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	มาก	_	ADJ	_	_	14	amod	_	SpaceAfter=No
+
+# sent_id = his-45
+# text = ในช่วงสงครามโลกครั้งที่สอง พื้นที่ส่วนนี้ถูกใช้เป็นฐานทัพอากาศของฝ่ายสัมพันธมิตร
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ช่วง	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+3	สงคราม	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	โลก	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ครั้ง	_	NOUN	_	_	3	clf	_	SpaceAfter=No
+6	ที่	_	PART	_	_	3	amod	_	SpaceAfter=No
+7	สอง	_	NUM	_	_	6	nummod	_	_
+8	พื้นที่	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+9	ส่วน	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+11	ถูก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	เป็น	_	AUX	_	_	14	cop	_	SpaceAfter=No
+14	ฐาน	_	NOUN	_	_	12	xcomp	_	SpaceAfter=No
+15	ทัพ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	อากาศ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ของ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ฝ่าย	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+19	สัมพันธมิตร	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = his-46
+# text = เขาได้รับการแต่งตั้งเป็นเจ้าเมืองเมื่ออายุเพียง 27 ปี
+1	เขา	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	รับ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+5	แต่ง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ตั้ง	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	เจ้า	_	NOUN	_	_	5	xcomp	_	SpaceAfter=No
+9	เมือง	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	เมื่อ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	อายุ	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+12	เพียง	_	ADV	_	_	13	advmod	_	_
+13	27	_	NUM	_	_	11	nummod	_	_
+14	ปี	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+
+# sent_id = his-47
+# text = ชาวบ้านในแถบนี้เล่าสืบต่อกันมาว่า ถ้ำแห่งนี้เคยเป็นที่หลบซ่อนของกองโจรในอดีต
+1	ชาว	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	บ้าน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	แถบ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+6	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	สืบ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ต่อ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	กัน	_	PRON	_	_	7	obl	_	SpaceAfter=No
+10	มา	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	17	mark	_	_
+12	ถ้ำ	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+13	แห่ง	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	นี้	_	DET	_	_	12	det	_	SpaceAfter=No
+15	เคย	_	AUX	_	_	17	aux	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	ที่	_	NOUN	_	_	6	ccomp	_	SpaceAfter=No
+18	หลบ	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ซ่อน	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	กอง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+22	โจร	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	อดีต	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = his-48
+# text = ทายาทของกวีผู้นี้ได้มอบต้นฉบับลายมือทั้งหมดให้แก่หอจดหมายเหตุในปี พ.ศ. 2551
+1	ทายาท	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ของ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	กวี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+6	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	มอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ต้น	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ฉบับ	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ลาย	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	มือ	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ทั้งหมด	_	DET	_	_	8	det	_	SpaceAfter=No
+13	ให้	_	VERB	_	_	7	compound	_	SpaceAfter=No
+14	แก่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	หอ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	จดหมาย	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	เหตุ	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ปี	_	NOUN	_	_	7	obl	_	_
+20	พ.ศ.	_	NOUN	_	_	19	nmod	_	_
+21	2551	_	NUM	_	_	20	nummod	_	SpaceAfter=No
+
+# sent_id = his-49
+# text = บึงน้ำจืดขนาดใหญ่นี้เป็นแหล่งอาศัยของนกอพยพหลายร้อยชนิดในฤดูหนาว
+1	บึง	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จืด	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	ขนาด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ใหญ่	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+6	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	แหล่ง	_	NOUN	_	_	0	root	_	SpaceAfter=No
+9	อาศัย	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	นก	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+12	อพยพ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	หลาย	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ร้อย	_	NUM	_	_	11	nummod	_	SpaceAfter=No
+15	ชนิด	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ฤดู	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+18	หนาว	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = his-50
+# text = หลังจากพระบิดาสวรรคต เจ้าชายอนันตะจึงขึ้นครองราชย์ขณะมีพระชนมายุ 19 พรรษา
+1	หลังจาก	_	SCONJ	_	_	4	mark	_	SpaceAfter=No
+2	พระ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+3	บิดา	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	สวรรคต	_	VERB	_	_	9	advcl	_	_
+5	เจ้า	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+6	ชาย	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	อนันตะ	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+8	จึง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	ขึ้น	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ครอง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ราชย์	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ขณะ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	มี	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+14	พระชนมายุ	_	NOUN	_	_	13	obj	_	_
+15	19	_	NUM	_	_	14	nummod	_	_
+16	พรรษา	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = his-51
+# text = จากผลการสำรวจสำมะโนครัวในปี ค.ศ. 2010 เมืองนี้มีผู้อยู่อาศัยทั้งสิ้น 126,430 คน
+1	จาก	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ผล	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	สำรวจ	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	สำมะโนครัว	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ปี	_	NOUN	_	_	4	obl	_	_
+8	ค.ศ.	_	NOUN	_	_	7	nmod	_	_
+9	2010	_	NUM	_	_	8	nummod	_	_
+10	เมือง	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+12	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	ผู้	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	อยู่	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	อาศัย	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ทั้งสิ้น	_	ADV	_	_	17	advmod	_	_
+17	126,430	_	NUM	_	_	13	nummod	_	_
+18	คน	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = his-52
+# text = แม้จะเป็นเมืองเล็ก แต่ที่นี่เคยเป็นศูนย์กลางของขบวนการชาตินิยมในช่วงต้นศตวรรษที่ 20
+1	แม้	_	SCONJ	_	_	4	mark	_	SpaceAfter=No
+2	จะ	_	AUX	_	_	4	aux	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	11	advcl	_	SpaceAfter=No
+5	เล็ก	_	ADJ	_	_	4	amod	_	_
+6	แต่	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+7	ที่	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	นี่	_	DET	_	_	7	det	_	SpaceAfter=No
+9	เคย	_	AUX	_	_	11	aux	_	SpaceAfter=No
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	ศูนย์	_	NOUN	_	_	0	root	_	SpaceAfter=No
+12	กลาง	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ขบวน	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	การ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ชาตินิยม	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ช่วง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+19	ต้น	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	ศตวรรษ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	ที่	_	PART	_	_	20	amod	_	_
+22	20	_	NUM	_	_	21	nummod	_	SpaceAfter=No
+
+# sent_id = his-53
+# text = ทั้งนี้ ชื่อ "บ้านหินลาด" มาจากลานหินขนาดใหญ่ที่อยู่กลางหมู่บ้าน
+1	ทั้งนี้	_	CCONJ	_	_	6	cc	_	_
+2	ชื่อ	_	NOUN	_	_	6	nsubj	_	_
+3	"	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	บ้านหินลาด	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+5	"	_	PUNCT	_	_	4	punct	_	_
+6	มา	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	จาก	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ลาน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	หิน	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ขนาด	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	ใหญ่	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	อยู่	_	VERB	_	_	8	acl	_	SpaceAfter=No
+14	กลาง	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	หมู่บ้าน	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+
+# sent_id = his-54
+# text = ช่างฝีมือจากหลายเมืองถูกเกณฑ์มาช่วยกันสร้างโบสถ์หลังนี้
+1	ช่าง	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ฝีมือ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จาก	_	ADP	_	_	5	case	_	SpaceAfter=No
+4	หลาย	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ถูก	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เกณฑ์	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	มา	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ช่วย	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	กัน	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	สร้าง	_	VERB	_	_	9	xcomp	_	SpaceAfter=No
+12	โบสถ์	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	หลัง	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	นี้	_	DET	_	_	12	det	_	SpaceAfter=No
+
+# sent_id = his-55
+# text = บาทหลวงฮันส์ มึลเลอร์ ผู้ก่อตั้งโรงพยาบาลแห่งแรกของจังหวัด เสียชีวิตอย่างสงบเมื่อวันที่ 2 ตุลาคม พ.ศ. 2489
+1	บาทหลวง	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+2	ฮันส์	_	PROPN	_	_	1	flat	_	_
+3	มึลเลอร์	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	ก่อ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ตั้ง	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	โรง	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+8	พยาบาล	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	แห่ง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+10	แรก	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+11	ของ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	จังหวัด	_	NOUN	_	_	7	nmod	_	_
+13	เสีย	_	VERB	_	_	0	root	_	SpaceAfter=No
+14	ชีวิต	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	อย่าง	_	PART	_	_	16	mark	_	SpaceAfter=No
+16	สงบ	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+17	เมื่อ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	วัน	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+19	ที่	_	PART	_	_	18	amod	_	_
+20	2	_	NUM	_	_	19	nummod	_	_
+21	ตุลาคม	_	NOUN	_	_	20	flat	_	_
+22	พ.ศ.	_	NOUN	_	_	21	flat	_	_
+23	2489	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+
+# sent_id = his-56
+# text = เส้นทางสายไหมเชื่อมโยงจีนเข้ากับดินแดนทางตะวันตกมาเป็นเวลาหลายศตวรรษ
+1	เส้น	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ทาง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ไหม	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	เชื่อม	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	โยง	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	จีน	_	PROPN	_	_	5	obj	_	SpaceAfter=No
+8	เข้า	_	VERB	_	_	5	compound	_	SpaceAfter=No
+9	กับ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ดินแดน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	ทาง	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ตะวันตก	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	มา	_	VERB	_	_	5	compound	_	SpaceAfter=No
+14	เป็น	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	เวลา	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	หลาย	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	ศตวรรษ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = his-57
+# text = หอนาฬิกากลางเมืองสร้างขึ้นเพื่อเฉลิมฉลองวาระครบรอบ 100 ปีของการก่อตั้งเมือง
+1	หอ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	นาฬิกา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	กลาง	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	สร้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	เพื่อ	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	เฉลิม	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+9	ฉลอง	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	วาระ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	ครบ	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	รอบ	_	NOUN	_	_	11	obj	_	_
+13	100	_	NUM	_	_	12	nummod	_	_
+14	ปี	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+15	ของ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	การ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+17	ก่อ	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ตั้ง	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	เมือง	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = his-58
+# text = ปราสาทหินแห่งนี้หันหน้าไปทางทิศตะวันออก ตามคติความเชื่อแบบฮินดู
+1	ปราสาท	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	หิน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	หัน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	หน้า	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ไป	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	ทาง	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ทิศ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+10	ตะวันออก	_	NOUN	_	_	9	nmod	_	_
+11	ตาม	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	คติ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+13	ความ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	เชื่อ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	แบบ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+16	ฮินดู	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = his-59
+# text = ภายในพิพิธภัณฑ์จัดแสดงโบราณวัตถุ เช่น เครื่องประดับทองคำ ภาชนะสำริด และใบเสมาหินทราย
+1	ภายใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	พิพิธภัณฑ์	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+3	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	แสดง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	โบราณวัตถุ	_	NOUN	_	_	3	obj	_	_
+6	เช่น	_	PART	_	_	7	mark	_	_
+7	เครื่อง	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ประดับ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ทอง	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	คำ	_	NOUN	_	_	9	compound	_	_
+11	ภาชนะ	_	NOUN	_	_	7	list	_	SpaceAfter=No
+12	สำริด	_	NOUN	_	_	11	nmod	_	_
+13	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	ใบ	_	NOUN	_	_	7	conj	_	SpaceAfter=No
+15	เสมา	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	หิน	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+17	ทราย	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+
+# sent_id = his-60
+# text = ผู้อำนวยการพิพิธภัณฑ์ให้สัมภาษณ์ว่า "ปีนี้เราได้รับโบราณวัตถุคืนมาแล้วกว่า 40 ชิ้น"
+1	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	อำนวย	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	พิพิธภัณฑ์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	สัมภาษณ์	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	12	mark	_	_
+8	"	_	PUNCT	_	_	12	punct	_	SpaceAfter=No
+9	ปี	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+10	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+11	เรา	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	ได้	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+13	รับ	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	โบราณวัตถุ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+15	คืน	_	VERB	_	_	12	compound	_	SpaceAfter=No
+16	มา	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+17	แล้ว	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+18	กว่า	_	ADV	_	_	19	advmod	_	_
+19	40	_	NUM	_	_	14	nummod	_	_
+20	ชิ้น	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+21	"	_	PUNCT	_	_	12	punct	_	SpaceAfter=No
+
+# sent_id = his-61
+# text = เนื่องจากดินบริเวณนี้อุดมสมบูรณ์ ชาวนาจึงปลูกข้าวได้ปีละสองครั้ง
+1	เนื่องจาก	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+2	ดิน	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	บริเวณ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	นี้	_	DET	_	_	3	det	_	SpaceAfter=No
+5	อุดม	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+6	สมบูรณ์	_	VERB	_	_	5	compound	_	_
+7	ชาว	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+8	นา	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	จึง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ปลูก	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ข้าว	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+13	ปี	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	ละ	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+15	สอง	_	NUM	_	_	13	nummod	_	SpaceAfter=No
+16	ครั้ง	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = his-62
+# text = ทะเลสาบแห่งนี้ใหญ่เป็นอันดับสองของประเทศ รองจากบึงบัวหลวง
+1	ทะเล	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	สาบ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ใหญ่	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เป็น	_	AUX	_	_	7	cop	_	SpaceAfter=No
+7	อันดับ	_	NOUN	_	_	5	xcomp	_	SpaceAfter=No
+8	สอง	_	NUM	_	_	7	nummod	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ประเทศ	_	NOUN	_	_	7	nmod	_	_
+11	รอง	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+12	จาก	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	บึง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	บัวหลวง	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+
+# sent_id = his-63
+# text = อย่างไรก็ตาม หลักฐานทางโบราณคดียังไม่สามารถยืนยันได้ว่าพระองค์มีตัวตนจริง
+1	อย่างไร	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+2	ก็	_	CCONJ	_	_	1	fixed	_	SpaceAfter=No
+3	ตาม	_	CCONJ	_	_	1	fixed	_	_
+4	หลักฐาน	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+5	ทาง	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	โบราณคดี	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ยัง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+8	ไม่	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+9	สามารถ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ยืนยัน	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+12	ว่า	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+13	พระองค์	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	มี	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+15	ตัวตน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	จริง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+
+# sent_id = his-64
+# text = วัดแห่งนี้ได้รับความเสียหายอย่างหนักจากแผ่นดินไหวในปี พ.ศ. 2088 และได้รับการบูรณะใหม่ในอีก 30 ปีต่อมา
+1	วัด	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ความเสียหาย	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+7	อย่าง	_	PART	_	_	8	mark	_	SpaceAfter=No
+8	หนัก	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+9	จาก	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	แผ่น	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+11	ดิน	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ไหว	_	VERB	_	_	10	compound	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ปี	_	NOUN	_	_	4	obl	_	_
+15	พ.ศ.	_	NOUN	_	_	14	nmod	_	_
+16	2088	_	NUM	_	_	15	nummod	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	ได้	_	VERB	_	_	4	conj	_	SpaceAfter=No
+19	รับ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+21	บูรณะ	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ใหม่	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	26	case	_	SpaceAfter=No
+24	อีก	_	ADV	_	_	25	advmod	_	_
+25	30	_	NUM	_	_	26	nummod	_	_
+26	ปี	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+27	ต่อมา	_	ADJ	_	_	26	amod	_	SpaceAfter=No
+
+# sent_id = his-65
+# text = ตลอดชีวิตของเขา นายเฉลิม ใจกล้า เขียนนวนิยายไว้ทั้งหมด 47 เรื่อง และบทกวีอีกกว่า 1,000 บท
+1	ตลอด	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ชีวิต	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	เขา	_	PRON	_	_	2	nmod	_	_
+5	นาย	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+6	เฉลิม	_	PROPN	_	_	5	flat	_	_
+7	ใจกล้า	_	PROPN	_	_	6	flat	_	_
+8	เขียน	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	นวนิยาย	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ไว้	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+11	ทั้งหมด	_	ADV	_	_	12	advmod	_	_
+12	47	_	NUM	_	_	9	nummod	_	_
+13	เรื่อง	_	NOUN	_	_	12	clf	_	_
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	บท	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+16	กวี	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	อีก	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+18	กว่า	_	ADV	_	_	19	advmod	_	_
+19	1,000	_	NUM	_	_	15	nummod	_	_
+20	บท	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+
+# sent_id = his-66
+# text = เขตบางพลับเป็นหนึ่งใน 50 เขตของ กทม. และมีประวัติย้อนไปถึงสมัยกรุงธนบุรี
+1	เขต	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	บางพลับ	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	หนึ่ง	_	NUM	_	_	0	root	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	7	case	_	_
+6	50	_	NUM	_	_	7	nummod	_	_
+7	เขต	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	_
+9	กทม.	_	PROPN	_	_	7	nmod	_	_
+10	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	มี	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	ประวัติ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ย้อน	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ไป	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ถึง	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	สมัย	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	กรุง	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ธนบุรี	_	PROPN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-67
+# text = ปราสาทถูกล้อมรอบด้วยคูน้ำกว้างประมาณ 20 เมตร ทั้งสี่ด้าน
+1	ปราสาท	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ถูก	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ล้อม	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	รอบ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ด้วย	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	คู	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+7	น้ำ	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	กว้าง	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+9	ประมาณ	_	ADV	_	_	10	advmod	_	_
+10	20	_	NUM	_	_	6	nummod	_	_
+11	เมตร	_	NOUN	_	_	10	clf	_	_
+12	ทั้ง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	สี่	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+14	ด้าน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+
+# sent_id = his-68
+# text = ในสมัยโบราณ ผู้คนเดินทางระหว่างสองเมืองนี้ด้วยเรือ หรือใช้ช้างบรรทุกสินค้าข้ามภูเขา
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	สมัย	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+3	โบราณ	_	ADJ	_	_	2	amod	_	_
+4	ผู้คน	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+5	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ทาง	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ระหว่าง	_	ADP	_	_	9	case	_	SpaceAfter=No
+8	สอง	_	NUM	_	_	9	nummod	_	SpaceAfter=No
+9	เมือง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+10	นี้	_	DET	_	_	9	det	_	SpaceAfter=No
+11	ด้วย	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	เรือ	_	NOUN	_	_	5	obl	_	_
+13	หรือ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	ใช้	_	VERB	_	_	5	conj	_	SpaceAfter=No
+15	ช้าง	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	บรรทุก	_	VERB	_	_	14	compound	_	SpaceAfter=No
+17	สินค้า	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ข้าม	_	VERB	_	_	16	compound	_	SpaceAfter=No
+19	ภู	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	เขา	_	NOUN	_	_	19	compound	_	SpaceAfter=No
+
+# sent_id = his-69
+# text = ศิลาจารึกหลักนี้ถูกค้นพบโดยชาวนาคนหนึ่งขณะไถนาเมื่อปี พ.ศ. 2476
+1	ศิลา	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	จารึก	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	หลัก	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ถูก	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	ค้น	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	พบ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	โดย	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ชาว	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+10	นา	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	คน	_	NOUN	_	_	9	clf	_	SpaceAfter=No
+12	หนึ่ง	_	DET	_	_	9	det	_	SpaceAfter=No
+13	ขณะ	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ไถ	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+15	นา	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	เมื่อ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ปี	_	NOUN	_	_	6	obl	_	_
+18	พ.ศ.	_	NOUN	_	_	17	nmod	_	_
+19	2476	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+
+# sent_id = his-70
+# text = ภูมิอากาศของภูมิภาคนี้เป็นแบบมรสุมเขตร้อน ซึ่งมีฝนตกชุกระหว่างเดือนพฤษภาคมถึงตุลาคม
+1	ภูมิอากาศ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ของ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	ภูมิภาค	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	นี้	_	DET	_	_	3	det	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	แบบ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	มรสุม	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เขต	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ร้อน	_	ADJ	_	_	8	amod	_	_
+10	ซึ่ง	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	มี	_	VERB	_	_	6	acl	_	SpaceAfter=No
+12	ฝน	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ตก	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ชุก	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ระหว่าง	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เดือน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	พฤษภาคม	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ถึง	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ตุลาคม	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-71
+# text = ตามตำนานพื้นเมือง ผู้สร้างเมืองแห่งนี้คือฤๅษีตนหนึ่งที่บำเพ็ญเพียรอยู่บนยอดเขา
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ตำนาน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+3	พื้น	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	3	compound	_	_
+5	ผู้	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	สร้าง	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	เมือง	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	แห่ง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	นี้	_	DET	_	_	7	det	_	SpaceAfter=No
+10	คือ	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	ฤๅษี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+12	ตน	_	NOUN	_	_	11	clf	_	SpaceAfter=No
+13	หนึ่ง	_	DET	_	_	11	det	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+15	บำเพ็ญ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+16	เพียร	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	อยู่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+18	บน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ยอด	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+20	เขา	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = his-72
+# text = รัฐบาลประกาศให้พื้นที่โดยรอบอุทยานประวัติศาสตร์เป็นเขตอนุรักษ์ตั้งแต่ปี ค.ศ. 1977
+1	รัฐบาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ให้	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+4	พื้นที่	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+5	โดย	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	รอบ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	อุทยาน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ประวัติศาสตร์	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	เขต	_	NOUN	_	_	2	ccomp	_	SpaceAfter=No
+11	อนุรักษ์	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ตั้งแต่	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ปี	_	NOUN	_	_	2	obl	_	_
+14	ค.ศ.	_	NOUN	_	_	13	nmod	_	_
+15	1977	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+
+# sent_id = his-73
+# text = ประตูเมืองทั้งสี่ทิศก่อด้วยอิฐและศิลาแลง โดยประตูด้านทิศเหนือมีขนาดใหญ่ที่สุด
+1	ประตู	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ทั้ง	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	สี่	_	NUM	_	_	1	nummod	_	SpaceAfter=No
+5	ทิศ	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	ก่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ด้วย	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	อิฐ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	และ	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+10	ศิลา	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+11	แลง	_	NOUN	_	_	10	compound	_	_
+12	โดย	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+13	ประตู	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+14	ด้าน	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ทิศ	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	เหนือ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	มี	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+18	ขนาด	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ใหญ่	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+20	ที่สุด	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = his-74
+# text = ศาสตราจารย์ชิดชนก วงศ์ทอง เคยให้ความเห็นไว้ว่า "ประวัติศาสตร์ท้องถิ่นมักถูกมองข้ามในหนังสือเรียน"
+1	ศาสตราจารย์	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ชิดชนก	_	PROPN	_	_	1	flat	_	_
+3	วงศ์ทอง	_	PROPN	_	_	2	flat	_	_
+4	เคย	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ความเห็น	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ไว้	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	14	mark	_	_
+9	"	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+10	ประวัติศาสตร์	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+11	ท้องถิ่น	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	มัก	_	AUX	_	_	14	aux	_	SpaceAfter=No
+13	ถูก	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	มอง	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+15	ข้าม	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	หนังสือ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+18	เรียน	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	"	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+
+# sent_id = his-75
+# text = ช่วงปลายรัชกาล อาณาจักรอ่อนแอลงเพราะเกิดการแย่งชิงอำนาจภายในราชสำนัก
+1	ช่วง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+2	ปลาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	รัชกาล	_	NOUN	_	_	2	nmod	_	_
+4	อาณาจักร	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+5	อ่อนแอ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ลง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	เพราะ	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	เกิด	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+9	การ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	แย่ง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ชิง	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	อำนาจ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+13	ภายใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ราชสำนัก	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+
+# sent_id = his-76
+# text = สนธิสัญญาฉบับนี้ลงนามโดยผู้แทนของทั้งสองฝ่ายที่เมืองท่าเซนต์แอนนา เมื่อวันที่ 9 มิถุนายน ค.ศ. 1823
+1	สนธิ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	สัญญา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ฉบับ	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	นาม	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	โดย	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ผู้	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+9	แทน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+11	ทั้ง	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	สอง	_	NUM	_	_	13	nummod	_	SpaceAfter=No
+13	ฝ่าย	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+14	ที่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	เมือง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+16	ท่า	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	เซนต์แอนนา	_	PROPN	_	_	15	nmod	_	_
+18	เมื่อ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	วัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+20	ที่	_	PART	_	_	19	amod	_	_
+21	9	_	NUM	_	_	20	nummod	_	_
+22	มิถุนายน	_	NOUN	_	_	21	flat	_	_
+23	ค.ศ.	_	NOUN	_	_	22	flat	_	_
+24	1823	_	NUM	_	_	23	nummod	_	SpaceAfter=No
+
+# sent_id = his-77
+# text = คลองสายนี้ขุดขึ้นในสมัยรัชกาลที่ 4 เพื่อใช้เป็นเส้นทางขนส่งสินค้าเกษตรเข้าสู่พระนคร
+1	คลอง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สาย	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ขุด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ขึ้น	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	สมัย	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+8	รัชกาล	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ที่	_	PART	_	_	8	amod	_	_
+10	4	_	NUM	_	_	9	nummod	_	_
+11	เพื่อ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	ใช้	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+13	เป็น	_	AUX	_	_	14	cop	_	SpaceAfter=No
+14	เส้น	_	NOUN	_	_	12	xcomp	_	SpaceAfter=No
+15	ทาง	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ขน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	ส่ง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	สินค้า	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+19	เกษตร	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	เข้า	_	VERB	_	_	16	compound	_	SpaceAfter=No
+21	สู่	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	พระ	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+23	นคร	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+
+# sent_id = his-78
+# text = ตระกูลนี้ปกครองแคว้นทางเหนือสืบต่อกันมาถึงเจ็ดชั่วอายุคน
+1	ตระกูล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+3	ปกครอง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	แคว้น	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ทาง	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	เหนือ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	สืบ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+8	ต่อ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	กัน	_	PRON	_	_	7	obl	_	SpaceAfter=No
+10	มา	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+11	ถึง	_	ADP	_	_	13	case	_	SpaceAfter=No
+12	เจ็ด	_	NUM	_	_	13	nummod	_	SpaceAfter=No
+13	ชั่ว	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+14	อายุ	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	คน	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+
+# sent_id = his-79
+# text = หลังได้รับเอกราช ประเทศได้เปลี่ยนชื่อเมืองหลวงจาก "พอร์ตวิลเลียม" เป็น "นิวฮาเวน"
+1	หลัง	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	ได้	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+3	รับ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	เอกราช	_	NOUN	_	_	2	obj	_	_
+5	ประเทศ	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+6	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เปลี่ยน	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ชื่อ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เมือง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	หลวง	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	13	case	_	_
+12	"	_	PUNCT	_	_	13	punct	_	SpaceAfter=No
+13	พอร์ตวิลเลียม	_	PROPN	_	_	7	obl	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	13	punct	_	_
+15	เป็น	_	AUX	_	_	17	cop	_	_
+16	"	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+17	นิวฮาเวน	_	PROPN	_	_	7	xcomp	_	SpaceAfter=No
+18	"	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+
+# sent_id = his-80
+# text = แหล่งโบราณคดีบ้านโนนกระเบาได้รับการขึ้นทะเบียนเป็นมรดกโลกเมื่อปี ค.ศ. 2004
+1	แหล่ง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	โบราณคดี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	บ้านโนนกระเบา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+7	ขึ้น	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ทะเบียน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	มรดก	_	NOUN	_	_	7	xcomp	_	SpaceAfter=No
+11	โลก	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	เมื่อ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ปี	_	NOUN	_	_	4	obl	_	_
+14	ค.ศ.	_	NOUN	_	_	13	nmod	_	_
+15	2004	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+
+# sent_id = his-81
+# text = กษัตริย์องค์นี้ทรงโปรดให้สร้างถนนเชื่อมระหว่างเมืองหลวงกับเมืองชายแดนทั้งห้าแห่ง
+1	กษัตริย์	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	องค์	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ทรง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	โปรด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+7	สร้าง	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+8	ถนน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เชื่อม	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ระหว่าง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	เมือง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	หลวง	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+13	กับ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	เมือง	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	ชาย	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	แดน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ทั้ง	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	ห้า	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+19	แห่ง	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = his-82
+# text = นายวิลเลียม ฮาร์ต เป็นชาวอังกฤษคนแรกที่ได้รับอนุญาตให้ตั้งสถานีการค้าในเมืองนี้
+1	นาย	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	วิลเลียม	_	PROPN	_	_	1	flat	_	_
+3	ฮาร์ต	_	PROPN	_	_	2	flat	_	_
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	ชาว	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	อังกฤษ	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	คน	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+8	แรก	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+10	ได้	_	VERB	_	_	5	acl	_	SpaceAfter=No
+11	รับ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	อนุญาต	_	VERB	_	_	10	obj	_	SpaceAfter=No
+13	ให้	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ตั้ง	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+15	สถานี	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	การ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ค้า	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	เมือง	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+20	นี้	_	DET	_	_	19	det	_	SpaceAfter=No
+
+# sent_id = his-83
+# text = ประชากรของจังหวัดเพิ่มขึ้นอย่างรวดเร็วหลังจากมีการตัดทางรถไฟผ่านในช่วงทศวรรษ 1920
+1	ประชากร	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ของ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	เพิ่ม	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ขึ้น	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+6	อย่าง	_	PART	_	_	7	mark	_	SpaceAfter=No
+7	รวดเร็ว	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+8	หลังจาก	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+9	มี	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+10	การ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ตัด	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ทาง	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	รถ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ไฟ	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ผ่าน	_	VERB	_	_	11	compound	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ช่วง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+18	ทศวรรษ	_	NOUN	_	_	17	nmod	_	_
+19	1920	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+
+# sent_id = his-84
+# text = ปัจจุบันซากกำแพงเมืองเหลืออยู่เพียงบางส่วนทางด้านทิศใต้เท่านั้น
+1	ปัจจุบัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+2	ซาก	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	กำแพง	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	เหลือ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	อยู่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	เพียง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+8	บาง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	ส่วน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+10	ทาง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ด้าน	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	ทิศ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ใต้	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	เท่านั้น	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+
+# sent_id = his-85
+# text = เธอเกิดในครอบครัวพ่อค้าชาวจีนที่ย่านตลาดเก่า และเป็นบุตรีคนเดียวของครอบครัว
+1	เธอ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ครอบครัว	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+5	พ่อ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ค้า	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	จีน	_	PROPN	_	_	7	nmod	_	SpaceAfter=No
+9	ที่	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ย่าน	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+11	ตลาด	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	เก่า	_	ADJ	_	_	11	amod	_	_
+13	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	15	cop	_	SpaceAfter=No
+15	บุตรี	_	NOUN	_	_	2	conj	_	SpaceAfter=No
+16	คน	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+17	เดียว	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ครอบครัว	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = his-86
+# text = ภาพจิตรกรรมฝาผนังในวิหารเล่าเรื่องราวชาดกและวิถีชีวิตของชาวบ้านในอดีต
+1	ภาพ	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	จิตรกรรม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ฝา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ผนัง	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	วิหาร	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	เรื่องราว	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ชาดก	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	วิถี	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+12	ชีวิต	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ชาว	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	บ้าน	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	อดีต	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = his-87
+# text = ในปี ค.ศ. 1902 เขาเดินทางไปศึกษาต่อด้านวิศวกรรมศาสตร์ที่ประเทศเยอรมนี ก่อนจะกลับมาออกแบบสะพานหลายแห่งในบ้านเกิด
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	6	obl	_	_
+3	ค.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	1902	_	NUM	_	_	3	nummod	_	_
+5	เขา	_	PRON	_	_	6	nsubj	_	SpaceAfter=No
+6	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ทาง	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ไป	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ศึกษา	_	VERB	_	_	6	xcomp	_	SpaceAfter=No
+10	ต่อ	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	ด้าน	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	วิศวกรรมศาสตร์	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ที่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ประเทศ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+15	เยอรมนี	_	PROPN	_	_	14	nmod	_	_
+16	ก่อน	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+17	จะ	_	AUX	_	_	18	aux	_	SpaceAfter=No
+18	กลับ	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+19	มา	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ออก	_	VERB	_	_	18	compound	_	SpaceAfter=No
+21	แบบ	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	สะพาน	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+23	หลาย	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+24	แห่ง	_	NOUN	_	_	22	clf	_	SpaceAfter=No
+25	ใน	_	ADP	_	_	26	case	_	SpaceAfter=No
+26	บ้าน	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+27	เกิด	_	VERB	_	_	26	acl	_	SpaceAfter=No
+
+# sent_id = his-88
+# text = มัสยิดกลางของเมืองสามารถรองรับผู้มาละหมาดได้พร้อมกันถึง 3,000 คน
+1	มัสยิด	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	กลาง	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	สามารถ	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	รอง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	รับ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ผู้	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	มา	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ละหมาด	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ได้	_	AUX	_	_	6	aux	_	SpaceAfter=No
+12	พร้อม	_	VERB	_	_	6	compound	_	SpaceAfter=No
+13	กัน	_	PRON	_	_	12	obj	_	SpaceAfter=No
+14	ถึง	_	ADV	_	_	15	advmod	_	_
+15	3,000	_	NUM	_	_	8	nummod	_	_
+16	คน	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = his-89
+# text = หมู่เกาะแห่งนี้ประกอบด้วยเกาะใหญ่น้อยรวมกันกว่า 60 เกาะ ซึ่งมีผู้อาศัยอยู่เพียง 7 เกาะ
+1	หมู่	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เกาะ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ประกอบด้วย	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เกาะ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ใหญ่	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	น้อย	_	ADJ	_	_	7	compound	_	SpaceAfter=No
+9	รวม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+10	กัน	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	กว่า	_	ADV	_	_	12	advmod	_	_
+12	60	_	NUM	_	_	6	nummod	_	_
+13	เกาะ	_	NOUN	_	_	12	clf	_	_
+14	ซึ่ง	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	มี	_	VERB	_	_	6	acl	_	SpaceAfter=No
+16	ผู้	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	อาศัย	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	อยู่	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	เพียง	_	ADV	_	_	20	advmod	_	_
+20	7	_	NUM	_	_	21	nummod	_	_
+21	เกาะ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+
+# sent_id = his-90
+# text = รูปปั้นสำริดของท่านตั้งอยู่หน้าศาลากลางจังหวัด เพื่อระลึกถึงคุณงามความดีที่ท่านมีต่อบ้านเมือง
+1	รูป	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ปั้น	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	สำริด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ท่าน	_	PRON	_	_	1	nmod	_	SpaceAfter=No
+6	ตั้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	อยู่	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	หน้า	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ศาลา	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+10	กลาง	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	จังหวัด	_	NOUN	_	_	9	nmod	_	_
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	ระลึก	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+14	ถึง	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	คุณ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	งาม	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ความ	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+18	ดี	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ที่	_	PRON	_	_	21	obj	_	SpaceAfter=No
+20	ท่าน	_	PRON	_	_	21	nsubj	_	SpaceAfter=No
+21	มี	_	VERB	_	_	15	acl	_	SpaceAfter=No
+22	ต่อ	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	บ้าน	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+24	เมือง	_	NOUN	_	_	23	compound	_	SpaceAfter=No
+
+# sent_id = his-91
+# text = ภาษาท้องถิ่นของชาวเขาเผ่านี้ไม่มีระบบตัวเขียน จึงใช้อักษรไทยในการบันทึกแทน
+1	ภาษา	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ท้องถิ่น	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ชาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	เขา	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	เผ่า	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+7	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+8	ไม่	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ระบบ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ตัว	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	เขียน	_	VERB	_	_	11	acl	_	_
+13	จึง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ใช้	_	VERB	_	_	9	conj	_	SpaceAfter=No
+15	อักษร	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ไทย	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+19	บันทึก	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	แทน	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+
+# sent_id = his-92
+# text = ตึกแถวเก่าริมถนนสายนี้ส่วนใหญ่ก่อสร้างขึ้นในช่วงปี พ.ศ. 2460 ถึง 2480
+1	ตึก	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	แถว	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เก่า	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+4	ริม	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ถนน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	สาย	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	นี้	_	DET	_	_	5	det	_	SpaceAfter=No
+8	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+9	ใหญ่	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	ก่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	สร้าง	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ขึ้น	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ช่วง	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+15	ปี	_	NOUN	_	_	14	nmod	_	_
+16	พ.ศ.	_	NOUN	_	_	15	nmod	_	_
+17	2460	_	NUM	_	_	16	nummod	_	_
+18	ถึง	_	ADP	_	_	19	case	_	_
+19	2480	_	NUM	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = his-93
+# text = คณะสำรวจของเขาเป็นกลุ่มแรกที่ทำแผนที่แสดงต้นกำเนิดของแม่น้ำสายนี้ได้อย่างถูกต้อง
+1	คณะ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	สำรวจ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	เขา	_	PRON	_	_	1	nmod	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	กลุ่ม	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	แรก	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	ทำ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+10	แผนที่	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	แสดง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ต้น	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	กำเนิด	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ของ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	แม่	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+16	น้ำ	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	สาย	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+18	นี้	_	DET	_	_	15	det	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+20	อย่าง	_	PART	_	_	21	mark	_	SpaceAfter=No
+21	ถูกต้อง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+
+# sent_id = his-94
+# text = ราชวงศ์ใหม่ย้ายศูนย์กลางการปกครองลงมาทางใต้ เพื่อให้ใกล้กับเส้นทางการค้าทางทะเลมากขึ้น
+1	ราชวงศ์	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ใหม่	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	ย้าย	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ศูนย์	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	กลาง	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ปกครอง	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ลง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+9	มา	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ทาง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ใต้	_	NOUN	_	_	8	obl	_	_
+12	เพื่อ	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+13	ให้	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ใกล้	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+15	กับ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เส้น	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ทาง	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+19	ค้า	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	ทาง	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ทะเล	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+22	มาก	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+23	ขึ้น	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+
+# sent_id = his-95
+# text = ตำราประวัติศาสตร์ฉบับนี้ถูกแปลเป็นภาษาอังกฤษ ฝรั่งเศส และญี่ปุ่น
+1	ตำรา	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ประวัติศาสตร์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ฉบับ	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ถูก	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	แปล	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	ภาษา	_	NOUN	_	_	6	xcomp	_	SpaceAfter=No
+9	อังกฤษ	_	PROPN	_	_	8	nmod	_	_
+10	ฝรั่งเศส	_	PROPN	_	_	9	list	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	ญี่ปุ่น	_	PROPN	_	_	9	conj	_	SpaceAfter=No
+
+# sent_id = his-96
+# text = ชุมชนริมน้ำแห่งนี้มีอายุกว่า 150 ปี และยังคงรักษาบ้านไม้แบบดั้งเดิมไว้ได้เป็นอย่างดี
+1	ชุมชน	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ริม	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	น้ำ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	อายุ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	กว่า	_	ADV	_	_	9	advmod	_	_
+9	150	_	NUM	_	_	7	nummod	_	_
+10	ปี	_	NOUN	_	_	9	clf	_	_
+11	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+12	ยัง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+13	คง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	รักษา	_	VERB	_	_	6	conj	_	SpaceAfter=No
+15	บ้าน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ไม้	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	แบบ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	ดั้งเดิม	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+19	ไว้	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+20	ได้	_	AUX	_	_	14	aux	_	SpaceAfter=No
+21	เป็นอย่างดี	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+
+# sent_id = his-97
+# text = ก่อนการปฏิรูปการปกครอง เมืองนี้มีฐานะเป็นเมืองประเทศราชที่ต้องส่งเครื่องบรรณาการทุกสามปี
+1	ก่อน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+3	ปฏิรูป	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ปกครอง	_	VERB	_	_	4	acl	_	_
+6	เมือง	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+7	นี้	_	DET	_	_	6	det	_	SpaceAfter=No
+8	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ฐานะ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	เมือง	_	NOUN	_	_	9	acl	_	SpaceAfter=No
+12	ประเทศ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ราช	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+15	ต้อง	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ส่ง	_	VERB	_	_	11	acl	_	SpaceAfter=No
+17	เครื่อง	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	บรรณาการ	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ทุก	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+20	สาม	_	NUM	_	_	21	nummod	_	SpaceAfter=No
+21	ปี	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = his-98
+# text = เขาถูกจับกุมในข้อหากบฏเมื่อปี พ.ศ. 2482 และถูกคุมขังอยู่บนเกาะห่างไกลนานถึงหกปี
+1	เขา	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+2	ถูก	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	จับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	กุม	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ข้อหา	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+7	กบฏ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เมื่อ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ปี	_	NOUN	_	_	3	obl	_	_
+10	พ.ศ.	_	NOUN	_	_	9	nmod	_	_
+11	2482	_	NUM	_	_	10	nummod	_	_
+12	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+13	ถูก	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	คุม	_	VERB	_	_	3	conj	_	SpaceAfter=No
+15	ขัง	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	อยู่	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+17	บน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เกาะ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+19	ห่างไกล	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+20	นาน	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+21	ถึง	_	ADP	_	_	23	case	_	SpaceAfter=No
+22	หก	_	NUM	_	_	23	nummod	_	SpaceAfter=No
+23	ปี	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+
+# sent_id = his-99
+# text = แม่น้ำสายนี้เป็นเส้นแบ่งพรมแดนระหว่างสองอาณาจักรมาตั้งแต่คริสต์ศตวรรษที่ 12
+1	แม่	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สาย	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	เส้น	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	แบ่ง	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	พรม	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	แดน	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ระหว่าง	_	ADP	_	_	12	case	_	SpaceAfter=No
+11	สอง	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+12	อาณาจักร	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+13	มา	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+14	ตั้งแต่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	คริสต์	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+16	ศตวรรษ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ที่	_	PART	_	_	16	amod	_	_
+18	12	_	NUM	_	_	17	nummod	_	SpaceAfter=No
+
+# sent_id = his-100
+# text = ใครเป็นผู้สร้างพระราชวังแห่งนี้ยังคงเป็นปริศนาที่นักประวัติศาสตร์ถกเถียงกันมาจนถึงทุกวันนี้
+1	ใคร	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	ผู้	_	NOUN	_	_	11	csubj	_	SpaceAfter=No
+4	สร้าง	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	พระราชวัง	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	แห่ง	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	นี้	_	DET	_	_	5	det	_	SpaceAfter=No
+8	ยัง	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+9	คง	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	ปริศนา	_	NOUN	_	_	0	root	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	15	obj	_	SpaceAfter=No
+13	นัก	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+14	ประวัติศาสตร์	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ถกเถียง	_	VERB	_	_	11	acl	_	SpaceAfter=No
+16	กัน	_	PRON	_	_	15	obl	_	SpaceAfter=No
+17	มา	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+18	จนถึง	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ทุกวันนี้	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+

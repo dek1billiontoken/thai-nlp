@@ -1,0 +1,2351 @@
+# sent_id = pol-1
+# text = นายธนากร เพียรสุวรรณ รมว.มหาดไทย เปิดเผยว่า รัฐบาลจะจัดการเลือกตั้งท้องถิ่นทั่วประเทศภายในเดือนมีนาคมปีหน้า
+1	นาย	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ธนากร	_	PROPN	_	_	1	flat	_	_
+3	เพียรสุวรรณ	_	PROPN	_	_	2	flat	_	_
+4	รมว.	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	มหาดไทย	_	NOUN	_	_	4	nmod	_	_
+6	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เผย	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	11	mark	_	_
+9	รัฐบาล	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	จัด	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	เลือกตั้ง	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ท้องถิ่น	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	ทั่ว	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	ประเทศ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	ภายใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เดือน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+19	มีนาคม	_	NOUN	_	_	18	flat	_	SpaceAfter=No
+20	ปี	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+21	หน้า	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+
+# sent_id = pol-2
+# text = ที่ประชุมคณะรัฐมนตรีมีมติอนุมัติงบประมาณ 3,500 ล้านบาท เพื่อช่วยเหลือเกษตรกรที่ได้รับผลกระทบจากภัยแล้ง
+1	ที่	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ประชุม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	คณะ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	รัฐมนตรี	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	มติ	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+7	อนุมัติ	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+8	งบ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ประมาณ	_	NOUN	_	_	8	compound	_	_
+10	3,500	_	NUM	_	_	11	nummod	_	_
+11	ล้าน	_	NUM	_	_	8	nummod	_	SpaceAfter=No
+12	บาท	_	NOUN	_	_	11	clf	_	_
+13	เพื่อ	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ช่วยเหลือ	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+15	เกษตรกร	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	ได้	_	VERB	_	_	15	acl	_	SpaceAfter=No
+18	รับ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ผลกระทบ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+20	จาก	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ภัย	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+22	แล้ง	_	ADJ	_	_	21	amod	_	SpaceAfter=No
+
+# sent_id = pol-3
+# text = ฝ่ายค้านเตรียมยื่นญัตติขอเปิดอภิปรายไม่ไว้วางใจรัฐมนตรี 4 คนในสัปดาห์หน้า
+1	ฝ่าย	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ค้าน	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	เตรียม	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ยื่น	_	VERB	_	_	3	xcomp	_	SpaceAfter=No
+5	ญัตติ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ขอ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	เปิด	_	VERB	_	_	6	xcomp	_	SpaceAfter=No
+8	อภิปราย	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ไม่	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ไว้วางใจ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+11	รัฐมนตรี	_	NOUN	_	_	10	obj	_	_
+12	4	_	NUM	_	_	11	nummod	_	_
+13	คน	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	สัปดาห์	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+16	หน้า	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+
+# sent_id = pol-4
+# text = ผู้ชุมนุมราว 2,000 คนเดินขบวนไปยังทำเนียบรัฐบาลเพื่อเรียกร้องให้นายกรัฐมนตรีลาออก
+1	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ชุมนุม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ราว	_	ADV	_	_	4	advmod	_	_
+4	2,000	_	NUM	_	_	1	nummod	_	_
+5	คน	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ขบวน	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ไป	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ยัง	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ทำเนียบ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	รัฐบาล	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	เรียก	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+14	ร้อง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ให้	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	นายกรัฐมนตรี	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	ลา	_	VERB	_	_	13	ccomp	_	SpaceAfter=No
+18	ออก	_	VERB	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = pol-5
+# text = นางวิไลพร แก้วประเสริฐ โฆษกรัฐบาล กล่าวว่า นายกรัฐมนตรีจะเดินทางเยือนประเทศเพื่อนบ้าน 3 ประเทศในเดือนหน้า
+1	นาง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	วิไลพร	_	PROPN	_	_	1	flat	_	_
+3	แก้วประเสริฐ	_	PROPN	_	_	2	flat	_	_
+4	โฆษก	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	รัฐบาล	_	NOUN	_	_	4	nmod	_	_
+6	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	10	mark	_	_
+8	นายกรัฐมนตรี	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	เดิน	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+11	ทาง	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	เยือน	_	VERB	_	_	10	compound	_	SpaceAfter=No
+13	ประเทศ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	เพื่อน	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	บ้าน	_	NOUN	_	_	14	compound	_	_
+16	3	_	NUM	_	_	13	nummod	_	_
+17	ประเทศ	_	NOUN	_	_	16	clf	_	SpaceAfter=No
+18	ใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	เดือน	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+20	หน้า	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+
+# sent_id = pol-6
+# text = คณะกรรมการการเลือกตั้งประกาศผลการนับคะแนนอย่างเป็นทางการเมื่อวันที่ 14 พฤษภาคม
+1	คณะ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	กรรมการ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	เลือกตั้ง	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ผล	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	นับ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	คะแนน	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	อย่าง	_	PART	_	_	11	mark	_	SpaceAfter=No
+11	เป็น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+12	ทาง	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	เมื่อ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	วัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+16	ที่	_	PART	_	_	15	amod	_	_
+17	14	_	NUM	_	_	16	nummod	_	_
+18	พฤษภาคม	_	NOUN	_	_	17	flat	_	SpaceAfter=No
+
+# sent_id = pol-7
+# text = พรรคธงฟ้าได้ที่นั่งในสภามากที่สุด แต่ยังไม่พอที่จะจัดตั้งรัฐบาลได้ตามลำพัง
+1	พรรค	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ธงฟ้า	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	นั่ง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	สภา	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	มาก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+9	ที่สุด	_	ADV	_	_	8	advmod	_	_
+10	แต่	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+11	ยัง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	พอ	_	VERB	_	_	3	conj	_	SpaceAfter=No
+14	ที่	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	จัด	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+17	ตั้ง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	รัฐบาล	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	16	aux	_	SpaceAfter=No
+20	ตาม	_	PART	_	_	21	mark	_	SpaceAfter=No
+21	ลำพัง	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+
+# sent_id = pol-8
+# text = นายกเทศมนตรีเมืองนาคำสั่งให้เจ้าหน้าที่ตรวจสอบโครงการก่อสร้างถนนที่ล่าช้ากว่ากำหนด
+1	นายกเทศมนตรี	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	เมือง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	นาคำ	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	สั่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+6	เจ้า	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+7	หน้า	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ตรวจ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+10	สอบ	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	โครง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ก่อ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+14	สร้าง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ถนน	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	ล่าช้า	_	VERB	_	_	11	acl	_	SpaceAfter=No
+18	กว่า	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	กำหนด	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = pol-9
+# text = ร่างกฎหมายดังกล่าวผ่านการพิจารณาของสภาผู้แทนราษฎรในวาระแรกด้วยคะแนนเสียง 312 ต่อ 98
+1	ร่าง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กฎหมาย	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ดังกล่าว	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ผ่าน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	การ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	พิจารณา	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	สภา	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	แทน	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ราษฎร	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	วาระ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+14	แรก	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+15	ด้วย	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	คะแนน	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+17	เสียง	_	NOUN	_	_	16	compound	_	_
+18	312	_	NUM	_	_	16	nummod	_	_
+19	ต่อ	_	ADP	_	_	20	case	_	_
+20	98	_	NUM	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = pol-10
+# text = รัฐมนตรีต่างประเทศของทั้งสองประเทศลงนามในข้อตกลงความร่วมมือด้านการค้าและการลงทุน
+1	รัฐมนตรี	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ต่าง	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	ประเทศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	7	case	_	SpaceAfter=No
+5	ทั้ง	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+6	สอง	_	NUM	_	_	7	nummod	_	SpaceAfter=No
+7	ประเทศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+8	ลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	นาม	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ข้อ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	ตกลง	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ความ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ร่วม	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	มือ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ด้าน	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ค้า	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	และ	_	CCONJ	_	_	20	cc	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	17	conj	_	SpaceAfter=No
+21	ลง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ทุน	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+
+# sent_id = pol-11
+# text = ตำรวจกว่า 500 นายถูกส่งไปดูแลความปลอดภัยบริเวณหน้ารัฐสภา
+1	ตำรวจ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	กว่า	_	ADV	_	_	3	advmod	_	_
+3	500	_	NUM	_	_	1	nummod	_	_
+4	นาย	_	NOUN	_	_	3	clf	_	SpaceAfter=No
+5	ถูก	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ไป	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ดู	_	VERB	_	_	7	xcomp	_	SpaceAfter=No
+9	แล	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ความ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	ปลอด	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ภัย	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	บริเวณ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+14	หน้า	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	รัฐสภา	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = pol-12
+# text = "เราจะไม่ยอมให้มีการทุจริตในโครงการนี้เด็ดขาด" นายพงศกร ทองมาก กล่าว
+1	"	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+2	เรา	_	PRON	_	_	5	nsubj	_	SpaceAfter=No
+3	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+4	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	ยอม	_	VERB	_	_	19	dislocated	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+7	มี	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ทุจริต	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	โครง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	นี้	_	DET	_	_	11	det	_	SpaceAfter=No
+14	เด็ดขาด	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+15	"	_	PUNCT	_	_	5	punct	_	_
+16	นาย	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+17	พงศกร	_	PROPN	_	_	16	flat	_	_
+18	ทองมาก	_	PROPN	_	_	17	flat	_	_
+19	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+
+# sent_id = pol-13
+# text = ผู้ว่าราชการจังหวัดได้เรียกประชุมนายอำเภอทุกอำเภอเพื่อเตรียมรับมือกับอุทกภัย
+1	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ว่า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ราชการ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ได้	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	เรียก	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ประชุม	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	นายอำเภอ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	ทุก	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	อำเภอ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	เพื่อ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	เตรียม	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+13	รับมือ	_	VERB	_	_	12	xcomp	_	SpaceAfter=No
+14	กับ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	อุทกภัย	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+
+# sent_id = pol-14
+# text = ประชาชนในต.หนองบัว อ.เมือง จ.ลำปาง ร้องเรียนว่าองค์การบริหารส่วนตำบลไม่ซ่อมแซมถนนมานานกว่า 2 ปี
+1	ประชาชน	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ใน	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	ต.	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	หนองบัว	_	PROPN	_	_	3	nmod	_	_
+5	อ.	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+6	เมือง	_	PROPN	_	_	5	nmod	_	_
+7	จ.	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ลำปาง	_	PROPN	_	_	7	nmod	_	_
+9	ร้อง	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	เรียน	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+12	องค์การ	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+13	บริหาร	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ส่วน	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ตำบล	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	ไม่	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	ซ่อมแซม	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+18	ถนน	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	มา	_	VERB	_	_	17	compound	_	SpaceAfter=No
+20	นาน	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+21	กว่า	_	ADV	_	_	22	advmod	_	_
+22	2	_	NUM	_	_	20	nummod	_	_
+23	ปี	_	NOUN	_	_	22	clf	_	SpaceAfter=No
+
+# sent_id = pol-15
+# text = ทั้งนี้ กระทรวงการคลังคาดว่ามาตรการลดภาษีจะช่วยกระตุ้นเศรษฐกิจได้ในระยะสั้น
+1	ทั้งนี้	_	CCONJ	_	_	4	cc	_	_
+2	กระทรวง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+3	การคลัง	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	คาด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+6	มาตรการ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+7	ลด	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ภาษี	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ช่วย	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+11	กระตุ้น	_	VERB	_	_	10	xcomp	_	SpaceAfter=No
+12	เศรษฐกิจ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ระยะ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+16	สั้น	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+
+# sent_id = pol-16
+# text = นายกรัฐมนตรีปฏิเสธที่จะตอบคำถามของผู้สื่อข่าวเกี่ยวกับการปรับคณะรัฐมนตรี
+1	นายกรัฐมนตรี	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ปฏิเสธ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ที่	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ตอบ	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	คำถาม	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ผู้	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	สื่อ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ข่าว	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	เกี่ยวกับ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+13	ปรับ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	คณะ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	รัฐมนตรี	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = pol-17
+# text = การประชุมสุดยอดผู้นำอาเซียนครั้งที่ 52 จะจัดขึ้นที่จังหวัดภูเก็ต ระหว่างวันที่ 8-10 พฤศจิกายน
+1	การ	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	ประชุม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	สุดยอด	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	นำ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	อาเซียน	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+7	ครั้ง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+8	ที่	_	PART	_	_	7	amod	_	_
+9	52	_	NUM	_	_	8	nummod	_	_
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	ขึ้น	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+13	ที่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	จังหวัด	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+15	ภูเก็ต	_	PROPN	_	_	14	nmod	_	_
+16	ระหว่าง	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	วัน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+18	ที่	_	PART	_	_	17	amod	_	_
+19	8	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+20	-	_	PUNCT	_	_	21	punct	_	SpaceAfter=No
+21	10	_	NUM	_	_	19	flat	_	_
+22	พฤศจิกายน	_	NOUN	_	_	19	flat	_	SpaceAfter=No
+
+# sent_id = pol-18
+# text = สมาชิกวุฒิสภาบางส่วนแสดงความกังวลว่างบประมาณด้านกลาโหมสูงเกินไป
+1	สมาชิก	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	วุฒิสภา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	บาง	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	แสดง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ความ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	กังวล	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+9	งบ	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+10	ประมาณ	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ด้าน	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	กลาโหม	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	สูง	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+14	เกินไป	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+
+# sent_id = pol-19
+# text = นางสาวปรียา ศักดิ์ดี ได้รับเลือกเป็นนายกองค์การบริหารส่วนจังหวัดคนแรกที่เป็นผู้หญิง
+1	นางสาว	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ปรียา	_	PROPN	_	_	1	flat	_	_
+3	ศักดิ์ดี	_	PROPN	_	_	2	flat	_	_
+4	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	เลือก	_	VERB	_	_	4	xcomp	_	SpaceAfter=No
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	นายก	_	NOUN	_	_	6	advcl	_	SpaceAfter=No
+9	องค์การ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	บริหาร	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ส่วน	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	จังหวัด	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	คน	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+14	แรก	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	ผู้หญิง	_	NOUN	_	_	8	acl	_	SpaceAfter=No
+
+# sent_id = pol-20
+# text = อย่างไรก็ตาม แกนนำผู้ชุมนุมยืนยันว่าจะปักหลักชุมนุมต่อไปจนกว่ารัฐบาลจะยุบสภา
+1	อย่างไร	_	CCONJ	_	_	8	cc	_	SpaceAfter=No
+2	ก็	_	CCONJ	_	_	1	fixed	_	SpaceAfter=No
+3	ตาม	_	CCONJ	_	_	1	fixed	_	_
+4	แกน	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	นำ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ผู้	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ชุมนุม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ยืน	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ยัน	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ปัก	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+13	หลัก	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ชุมนุม	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	ต่อไป	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	จน	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+17	กว่า	_	SCONJ	_	_	16	fixed	_	SpaceAfter=No
+18	รัฐบาล	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+19	จะ	_	AUX	_	_	20	aux	_	SpaceAfter=No
+20	ยุบ	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+21	สภา	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+
+# sent_id = pol-21
+# text = นายเควิน ฮาร์ทลีย์ เอกอัครราชทูตแคนาเรีย ประจำประเทศไทย เข้าพบรมว.ต่างประเทศเพื่อหารือเรื่องแรงงานข้ามชาติ
+1	นาย	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	เควิน	_	PROPN	_	_	1	flat	_	_
+3	ฮาร์ทลีย์	_	PROPN	_	_	2	flat	_	_
+4	เอกอัครราชทูต	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	แคนาเรีย	_	PROPN	_	_	4	nmod	_	_
+6	ประจำ	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ประเทศ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	ไทย	_	PROPN	_	_	7	nmod	_	_
+9	เข้า	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	พบ	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	รมว.	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ต่าง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	ประเทศ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	เพื่อ	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	หา	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+16	รือ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	เรื่อง	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	แรง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	งาน	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	ข้าม	_	VERB	_	_	18	acl	_	SpaceAfter=No
+21	ชาติ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+
+# sent_id = pol-22
+# text = ผลสำรวจความคิดเห็นล่าสุดพบว่า ประชาชนร้อยละ 62 สนับสนุนนโยบายค่าแรงขั้นต่ำ 450 บาทต่อวัน
+1	ผล	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	สำรวจ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ความ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	คิด	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	เห็น	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ล่าสุด	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+7	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	12	mark	_	_
+9	ประชาชน	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+10	ร้อยละ	_	NOUN	_	_	9	nmod	_	_
+11	62	_	NUM	_	_	10	nummod	_	_
+12	สนับสนุน	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+13	นโยบาย	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ค่า	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	แรง	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ขั้น	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+17	ต่ำ	_	ADJ	_	_	16	amod	_	_
+18	450	_	NUM	_	_	14	nummod	_	_
+19	บาท	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+20	ต่อ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	วัน	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = pol-23
+# text = ผู้สมัครรับเลือกตั้งนายกเทศมนตรีทั้ง 5 คนจะร่วมเวทีดีเบตที่ศาลากลางจังหวัดในคืนวันศุกร์นี้
+1	ผู้	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	สมัคร	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	รับ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	เลือกตั้ง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	นายกเทศมนตรี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ทั้ง	_	ADV	_	_	7	advmod	_	_
+7	5	_	NUM	_	_	1	nummod	_	_
+8	คน	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ร่วม	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	เวที	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ดีเบต	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ที่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ศาลากลาง	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+15	จังหวัด	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	คืน	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+18	วัน	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ศุกร์	_	PROPN	_	_	18	compound	_	SpaceAfter=No
+20	นี้	_	DET	_	_	17	det	_	SpaceAfter=No
+
+# sent_id = pol-24
+# text = เจ้าหน้าที่ตำรวจควบคุมตัวผู้ประท้วง 12 คน หลังเกิดการปะทะกันบริเวณสะพานศรีนคร
+1	เจ้า	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ตำรวจ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ควบคุม	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ตัว	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ประท้วง	_	VERB	_	_	7	acl	_	_
+9	12	_	NUM	_	_	7	nummod	_	_
+10	คน	_	NOUN	_	_	9	clf	_	_
+11	หลัง	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	เกิด	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ปะทะ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	กัน	_	PRON	_	_	14	obj	_	SpaceAfter=No
+16	บริเวณ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+17	สะพาน	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ศรีนคร	_	PROPN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = pol-25
+# text = รัฐบาลประกาศขยายเวลามาตรการพักหนี้เกษตรกรออกไปอีก 1 ปี โดยจะใช้งบประมาณ 12,000 ล้านบาท
+1	รัฐบาล	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ขยาย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+4	เวลา	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	มาตรการ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	พัก	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	หนี้	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เกษตรกร	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ออก	_	VERB	_	_	3	compound	_	SpaceAfter=No
+10	ไป	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	อีก	_	ADV	_	_	12	advmod	_	_
+12	1	_	NUM	_	_	13	nummod	_	_
+13	ปี	_	NOUN	_	_	3	obl	_	_
+14	โดย	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ใช้	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+17	งบ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ประมาณ	_	NOUN	_	_	17	compound	_	_
+19	12,000	_	NUM	_	_	20	nummod	_	_
+20	ล้าน	_	NUM	_	_	17	nummod	_	SpaceAfter=No
+21	บาท	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+
+# sent_id = pol-26
+# text = ส.ส.พรรคฝ่ายค้านหลายคนวอล์กเอาต์ออกจากห้องประชุม เพื่อประท้วงประธานสภาที่ไม่อนุญาตให้อภิปราย
+1	ส.ส.	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	พรรค	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ฝ่าย	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ค้าน	_	ADJ	_	_	3	amod	_	SpaceAfter=No
+5	หลาย	_	ADV	_	_	1	advmod	_	SpaceAfter=No
+6	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+7	วอล์กเอาต์	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ออก	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	จาก	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ห้อง	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	ประชุม	_	VERB	_	_	10	acl	_	_
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	ประท้วง	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+14	ประธาน	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	สภา	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	18	nsubj	_	SpaceAfter=No
+17	ไม่	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	อนุญาต	_	VERB	_	_	14	acl	_	SpaceAfter=No
+19	ให้	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+20	อภิปราย	_	VERB	_	_	18	ccomp	_	SpaceAfter=No
+
+# sent_id = pol-27
+# text = นายกฯ ระบุว่า ยังไม่มีแนวคิดที่จะยุบสภาก่อนครบวาระ เพราะรัฐบาลยังมีงานที่ต้องทำอีกมาก
+1	นายก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ฯ	_	PUNCT	_	_	1	punct	_	_
+3	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	7	mark	_	_
+5	ยัง	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+6	ไม่	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+7	มี	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+8	แนว	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	คิด	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ที่	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ยุบ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+13	สภา	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ก่อน	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	ครบ	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+16	วาระ	_	NOUN	_	_	15	obj	_	_
+17	เพราะ	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+18	รัฐบาล	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+19	ยัง	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	มี	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+21	งาน	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	ที่	_	PRON	_	_	24	obj	_	SpaceAfter=No
+23	ต้อง	_	AUX	_	_	24	aux	_	SpaceAfter=No
+24	ทำ	_	VERB	_	_	21	acl	_	SpaceAfter=No
+25	อีก	_	ADV	_	_	26	advmod	_	SpaceAfter=No
+26	มาก	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+
+# sent_id = pol-28
+# text = ชาวบ้านกว่า 300 คนรวมตัวกันหน้าที่ว่าการอำเภอ เพื่อคัดค้านโครงการเหมืองแร่โปแตช
+1	ชาว	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	บ้าน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	กว่า	_	ADV	_	_	4	advmod	_	_
+4	300	_	NUM	_	_	1	nummod	_	_
+5	คน	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	รวม	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ตัว	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	กัน	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+9	หน้า	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+10	ที่	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	ว่า	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	อำเภอ	_	NOUN	_	_	10	nmod	_	_
+14	เพื่อ	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	คัดค้าน	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+16	โครง	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	เหมือง	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+19	แร่	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	โปแตช	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = pol-29
+# text = รัฐสภาแห่งสาธารณรัฐโมรานาลงมติรับรองนายเอดูอาร์ด วัลเลน เป็นประธานาธิบดีคนใหม่ด้วยคะแนน 201 เสียง
+1	รัฐสภา	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	แห่ง	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	สาธารณรัฐ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	โมรานา	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+5	ลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	มติ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	รับรอง	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	นาย	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เอดูอาร์ด	_	PROPN	_	_	8	flat	_	_
+10	วัลเลน	_	PROPN	_	_	9	flat	_	_
+11	เป็น	_	AUX	_	_	12	cop	_	SpaceAfter=No
+12	ประธานาธิบดี	_	NOUN	_	_	7	advcl	_	SpaceAfter=No
+13	คน	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ใหม่	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+15	ด้วย	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	คะแนน	_	NOUN	_	_	7	obl	_	_
+17	201	_	NUM	_	_	16	nummod	_	_
+18	เสียง	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = pol-30
+# text = กระทรวงสาธารณสุขถูกวิจารณ์อย่างหนักว่าล่าช้าในการจัดซื้อวัคซีน
+1	กระทรวง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สาธารณสุข	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	วิจารณ์	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	อย่าง	_	PART	_	_	6	mark	_	SpaceAfter=No
+6	หนัก	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	ล่าช้า	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	การ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	จัด	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ซื้อ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	วัคซีน	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+
+# sent_id = pol-31
+# text = ทำไมรัฐบาลจึงไม่เปิดเผยรายละเอียดของสัญญาดังกล่าวต่อสาธารณะ
+1	ทำไม	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+2	รัฐบาล	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	จึง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+4	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เผย	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	รายละเอียด	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	สัญญา	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	ดังกล่าว	_	DET	_	_	9	det	_	SpaceAfter=No
+11	ต่อ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	สาธารณะ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+
+# sent_id = pol-32
+# text = ด้านนายวรวุฒิ ชัยมงคล หัวหน้าพรรคธงฟ้า ออกมาโต้ว่าข้อกล่าวหาทั้งหมดไม่มีมูลความจริง
+1	ด้าน	_	NOUN	_	_	2	case	_	SpaceAfter=No
+2	นาย	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+3	วรวุฒิ	_	PROPN	_	_	2	flat	_	_
+4	ชัยมงคล	_	PROPN	_	_	3	flat	_	_
+5	หัวหน้า	_	NOUN	_	_	2	appos	_	SpaceAfter=No
+6	พรรค	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ธงฟ้า	_	PROPN	_	_	6	nmod	_	_
+8	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	มา	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	โต้	_	VERB	_	_	8	compound	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+12	ข้อ	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+13	กล่าว	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	หา	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ทั้งหมด	_	DET	_	_	12	det	_	SpaceAfter=No
+16	ไม่	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	มี	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+18	มูล	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ความ	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	จริง	_	VERB	_	_	19	acl	_	SpaceAfter=No
+
+# sent_id = pol-33
+# text = งบประมาณรายจ่ายประจำปี 2570 มีวงเงินทั้งสิ้น 3.9 ล้านล้านบาท เพิ่มขึ้นจากปีก่อนร้อยละ 4.2
+1	งบ	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ประมาณ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ราย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จ่าย	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	ประจำ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ปี	_	NOUN	_	_	1	nmod	_	_
+7	2570	_	NUM	_	_	6	nummod	_	_
+8	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	วง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	เงิน	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ทั้งสิ้น	_	ADV	_	_	8	advmod	_	_
+12	3.9	_	NUM	_	_	13	nummod	_	_
+13	ล้าน	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+14	ล้าน	_	NUM	_	_	9	nummod	_	SpaceAfter=No
+15	บาท	_	NOUN	_	_	14	clf	_	_
+16	เพิ่ม	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+17	ขึ้น	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+18	จาก	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ปี	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+20	ก่อน	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+21	ร้อยละ	_	NOUN	_	_	16	obl	_	_
+22	4.2	_	NUM	_	_	21	nummod	_	SpaceAfter=No
+
+# sent_id = pol-34
+# text = คณะกรรมาธิการวิสามัญซึ่งมีนายสุเมธ อินทรพันธ์ เป็นประธาน จะสรุปผลการศึกษาภายใน 90 วัน
+1	คณะ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	กรรมาธิการ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	วิสามัญ	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	ซึ่ง	_	PRON	_	_	5	nsubj	_	SpaceAfter=No
+5	มี	_	VERB	_	_	1	acl	_	SpaceAfter=No
+6	นาย	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	สุเมธ	_	PROPN	_	_	6	flat	_	_
+8	อินทรพันธ์	_	PROPN	_	_	7	flat	_	_
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	ประธาน	_	NOUN	_	_	5	xcomp	_	_
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	สรุป	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	ผล	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ศึกษา	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ภายใน	_	ADP	_	_	18	case	_	_
+17	90	_	NUM	_	_	18	nummod	_	_
+18	วัน	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+
+# sent_id = pol-35
+# text = นอกจากนี้ ที่ประชุมยังเห็นชอบให้จัดตั้งศูนย์ช่วยเหลือผู้ประสบภัยน้ำท่วมใน 7 จังหวัดภาคเหนือ
+1	นอกจากนี้	_	CCONJ	_	_	5	cc	_	_
+2	ที่	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	ประชุม	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ยัง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	เห็นชอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+7	จัด	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+8	ตั้ง	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ศูนย์	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	ช่วยเหลือ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ผู้	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ประสบ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ภัย	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	น้ำ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ท่วม	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	18	case	_	_
+17	7	_	NUM	_	_	18	nummod	_	_
+18	จังหวัด	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+19	ภาค	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	เหนือ	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = pol-36
+# text = กลุ่มนักศึกษาราว 500 คนจัดกิจกรรมอ่านแถลงการณ์ที่ลานหน้ามหาวิทยาลัย เรียกร้องให้แก้ไขรัฐธรรมนูญทั้งฉบับ
+1	กลุ่ม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	นัก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ศึกษา	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ราว	_	ADV	_	_	5	advmod	_	_
+5	500	_	NUM	_	_	1	nummod	_	_
+6	คน	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	กิจกรรม	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	อ่าน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	แถลง	_	VERB	_	_	9	obj	_	SpaceAfter=No
+11	การณ์	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ที่	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ลาน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+14	หน้า	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	มหา	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	วิทยา	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ลัย	_	NOUN	_	_	16	compound	_	_
+18	เรียก	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+19	ร้อง	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ให้	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+21	แก้ไข	_	VERB	_	_	18	ccomp	_	SpaceAfter=No
+22	รัฐธรรมนูญ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ทั้ง	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+24	ฉบับ	_	NOUN	_	_	22	clf	_	SpaceAfter=No
+
+# sent_id = pol-37
+# text = ผู้นำทั้งสองประเทศแถลงข่าวร่วมกันหลังการเจรจานานกว่า 3 ชั่วโมง
+1	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	นำ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ทั้ง	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	สอง	_	NUM	_	_	5	nummod	_	SpaceAfter=No
+5	ประเทศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	แถลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ข่าว	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ร่วม	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	กัน	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+10	หลัง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	การ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+12	เจรจา	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	นาน	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+14	กว่า	_	ADV	_	_	15	advmod	_	_
+15	3	_	NUM	_	_	13	nummod	_	_
+16	ชั่วโมง	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = pol-38
+# text = องค์การบริหารส่วนตำบลบ้านโคกได้รับรางวัลองค์กรปกครองส่วนท้องถิ่นดีเด่นด้านความโปร่งใส ประจำปี 2569
+1	องค์การ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	บริหาร	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ส่วน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ตำบล	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	บ้านโคก	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	รับ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	รางวัล	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	องค์กร	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ปกครอง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ส่วน	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ท้องถิ่น	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ดีเด่น	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+14	ด้าน	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+15	ความ	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	โปร่งใส	_	VERB	_	_	15	acl	_	_
+17	ประจำ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ปี	_	NOUN	_	_	8	nmod	_	_
+19	2569	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+
+# sent_id = pol-39
+# text = นายกรัฐมนตรีมอบหมายให้นายกิตติพัฒน์ บุญเรือง รองนายกรัฐมนตรี ทำหน้าที่รักษาราชการแทนระหว่างเดินทางไปต่างประเทศ
+1	นายกรัฐมนตรี	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	มอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	หมาย	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ให้	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+5	นาย	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+6	กิตติพัฒน์	_	PROPN	_	_	5	flat	_	_
+7	บุญเรือง	_	PROPN	_	_	6	flat	_	_
+8	รอง	_	NOUN	_	_	5	appos	_	SpaceAfter=No
+9	นายกรัฐมนตรี	_	NOUN	_	_	8	compound	_	_
+10	ทำ	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+11	หน้าที่	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	รักษา	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ราชการ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	แทน	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+15	ระหว่าง	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	เดิน	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+17	ทาง	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ไป	_	VERB	_	_	16	compound	_	SpaceAfter=No
+19	ต่าง	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	ประเทศ	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+
+# sent_id = pol-40
+# text = ผู้สื่อข่าวรายงานว่า ผู้ชุมนุมบางส่วนถูกยิงด้วยกระสุนยางขณะพยายามฝ่าแนวกั้นของเจ้าหน้าที่
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สื่อ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ข่าว	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	รายงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	11	mark	_	_
+6	ผู้	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+7	ชุมนุม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	บาง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	ส่วน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+10	ถูก	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	ยิง	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+12	ด้วย	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	กระสุน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	ยาง	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ขณะ	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	พยายาม	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+17	ฝ่า	_	VERB	_	_	16	xcomp	_	SpaceAfter=No
+18	แนว	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	กั้น	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	เจ้า	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+22	หน้า	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+23	ที่	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+
+# sent_id = pol-41
+# text = พรรคแสงตะวัน (Sunlight Party) เป็นพรรคการเมืองที่ก่อตั้งขึ้นเมื่อวันที่ 3 มิถุนายน พ.ศ. 2561
+1	พรรค	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	แสงตะวัน	_	PROPN	_	_	1	nmod	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	Sunlight	_	PROPN	_	_	1	appos	_	_
+5	Party	_	PROPN	_	_	4	flat	_	SpaceAfter=No
+6	)	_	PUNCT	_	_	4	punct	_	_
+7	เป็น	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	พรรค	_	NOUN	_	_	0	root	_	SpaceAfter=No
+9	การเมือง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	ก่อ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+12	ตั้ง	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ขึ้น	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+14	เมื่อ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	วัน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+16	ที่	_	PART	_	_	15	amod	_	_
+17	3	_	NUM	_	_	16	nummod	_	_
+18	มิถุนายน	_	NOUN	_	_	17	flat	_	_
+19	พ.ศ.	_	NOUN	_	_	15	nmod	_	_
+20	2561	_	NUM	_	_	19	nummod	_	SpaceAfter=No
+
+# sent_id = pol-42
+# text = ปัจจุบันพรรคมีสมาชิกราว 85,000 คน และมีสาขาพรรคใน 40 จังหวัด
+1	ปัจจุบัน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+2	พรรค	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	สมาชิก	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ราว	_	ADV	_	_	6	advmod	_	_
+6	85,000	_	NUM	_	_	4	nummod	_	_
+7	คน	_	NOUN	_	_	6	clf	_	_
+8	และ	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	มี	_	VERB	_	_	3	conj	_	SpaceAfter=No
+10	สาขา	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	พรรค	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	14	case	_	_
+13	40	_	NUM	_	_	14	nummod	_	_
+14	จังหวัด	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+
+# sent_id = pol-43
+# text = นายเกรียงศักดิ์ วงศ์ทอง ดำรงตำแหน่งนายกเทศมนตรีนครหาดทรายมาแล้ว 3 สมัย ก่อนจะลงสมัครเป็นส.ส.ในปี 2566
+1	นาย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	เกรียงศักดิ์	_	PROPN	_	_	1	flat	_	_
+3	วงศ์ทอง	_	PROPN	_	_	2	flat	_	_
+4	ดำรง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ตำแหน่ง	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	นายกเทศมนตรี	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	นคร	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	หาดทราย	_	PROPN	_	_	7	nmod	_	SpaceAfter=No
+9	มา	_	VERB	_	_	4	compound	_	SpaceAfter=No
+10	แล้ว	_	AUX	_	_	4	aux	_	_
+11	3	_	NUM	_	_	12	nummod	_	_
+12	สมัย	_	NOUN	_	_	4	obl	_	_
+13	ก่อน	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+14	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	ลง	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+16	สมัคร	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	เป็น	_	AUX	_	_	18	cop	_	SpaceAfter=No
+18	ส.ส.	_	NOUN	_	_	16	advcl	_	SpaceAfter=No
+19	ใน	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ปี	_	NOUN	_	_	15	obl	_	_
+21	2566	_	NUM	_	_	20	nummod	_	SpaceAfter=No
+
+# sent_id = pol-44
+# text = ทั้งนี้ ผู้มีสิทธิเลือกตั้งสามารถตรวจสอบรายชื่อและหน่วยเลือกตั้งของตนได้ทางเว็บไซต์ของ กกต.
+1	ทั้งนี้	_	CCONJ	_	_	7	cc	_	_
+2	ผู้	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+3	มี	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	สิทธิ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เลือกตั้ง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	สามารถ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	ตรวจ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	สอบ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ราย	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	ชื่อ	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	หน่วย	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+13	เลือกตั้ง	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ของ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ตน	_	PRON	_	_	9	nmod	_	SpaceAfter=No
+16	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+17	ทาง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เว็บไซต์	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+19	ของ	_	ADP	_	_	20	case	_	_
+20	กกต.	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = pol-45
+# text = "ผมไม่เคยรับเงินจากใครทั้งนั้นครับ" นายธีรวัฒน์ สุขเจริญ ตอบคำถามผู้สื่อข่าวที่รัฐสภา
+1	"	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+2	ผม	_	PRON	_	_	5	nsubj	_	SpaceAfter=No
+3	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+4	เคย	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	15	dislocated	_	SpaceAfter=No
+6	เงิน	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	จาก	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ใคร	_	PRON	_	_	5	obl	_	SpaceAfter=No
+9	ทั้งนั้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+10	ครับ	_	PART	_	_	5	discourse	_	SpaceAfter=No
+11	"	_	PUNCT	_	_	5	punct	_	_
+12	นาย	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+13	ธีรวัฒน์	_	PROPN	_	_	12	flat	_	_
+14	สุขเจริญ	_	PROPN	_	_	13	flat	_	_
+15	ตอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+16	คำถาม	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ผู้	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	สื่อ	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ข่าว	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ที่	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	รัฐสภา	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+
+# sent_id = pol-46
+# text = มาตรการดังกล่าวโดนวิพากษ์วิจารณ์จากนักวิชาการหลายคนว่าเอื้อประโยชน์ต่อกลุ่มทุนขนาดใหญ่
+1	มาตรการ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ดังกล่าว	_	DET	_	_	1	det	_	SpaceAfter=No
+3	โดน	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	วิพากษ์	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	วิจารณ์	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	จาก	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	นัก	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+8	วิชาการ	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	หลาย	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+10	คน	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	เอื้อ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+13	ประโยชน์	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ต่อ	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	กลุ่ม	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+16	ทุน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ขนาด	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	ใหญ่	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = pol-47
+# text = ในการเลือกตั้งครั้งนี้มีผู้มาใช้สิทธิทั้งสิ้น 38.2 ล้านคน คิดเป็นร้อยละ 74 ของผู้มีสิทธิทั้งหมด
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+3	เลือกตั้ง	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ครั้ง	_	NOUN	_	_	2	clf	_	SpaceAfter=No
+5	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	มา	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ใช้	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	สิทธิ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ทั้งสิ้น	_	ADV	_	_	6	advmod	_	_
+12	38.2	_	NUM	_	_	13	nummod	_	_
+13	ล้าน	_	NUM	_	_	7	nummod	_	SpaceAfter=No
+14	คน	_	NOUN	_	_	13	clf	_	_
+15	คิด	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	ร้อยละ	_	NOUN	_	_	15	ccomp	_	_
+18	74	_	NUM	_	_	17	nummod	_	_
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ผู้	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+21	มี	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	สิทธิ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ทั้งหมด	_	DET	_	_	20	det	_	SpaceAfter=No
+
+# sent_id = pol-48
+# text = รัฐบาลกลางได้โอนอำนาจด้านการศึกษาและสาธารณสุขบางส่วนให้แก่องค์กรปกครองส่วนท้องถิ่น
+1	รัฐบาล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กลาง	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	โอน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	อำนาจ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ด้าน	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ศึกษา	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	และ	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+10	สาธารณสุข	_	NOUN	_	_	7	conj	_	SpaceAfter=No
+11	บาง	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	ส่วน	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+13	ให้	_	VERB	_	_	4	compound	_	SpaceAfter=No
+14	แก่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	องค์กร	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	ปกครอง	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ส่วน	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ท้องถิ่น	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = pol-49
+# text = สถานทูตแคนาเรียออกคำเตือนให้พลเมืองของตนหลีกเลี่ยงพื้นที่ชุมนุมในย่านใจกลางเมือง
+1	สถานทูต	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	แคนาเรีย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	คำ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เตือน	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+7	พลเมือง	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ตน	_	PRON	_	_	7	nmod	_	SpaceAfter=No
+10	หลีกเลี่ยง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+11	พื้นที่	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ชุมนุม	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ย่าน	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	ใจกลาง	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	เมือง	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = pol-50
+# text = ศาลรัฐธรรมนูญมีคำวินิจฉัยว่าพระราชกำหนดฉบับนี้ไม่ขัดต่อรัฐธรรมนูญ
+1	ศาล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	รัฐธรรมนูญ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	คำ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	วินิจฉัย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+7	พระราชกำหนด	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	ฉบับ	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	นี้	_	DET	_	_	7	det	_	SpaceAfter=No
+10	ไม่	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ขัด	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+12	ต่อ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	รัฐธรรมนูญ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+
+# sent_id = pol-51
+# text = นายกรัฐมนตรีของสาธารณรัฐโมรานาจะเดินทางถึงกรุงเทพฯ ในวันอังคาร และมีกำหนดหารือกับนายกรัฐมนตรีไทยที่ทำเนียบรัฐบาล
+1	นายกรัฐมนตรี	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ของ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	สาธารณรัฐ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	โมรานา	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+5	จะ	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ทาง	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ถึง	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	กรุงเทพ	_	PROPN	_	_	6	obl	_	SpaceAfter=No
+10	ฯ	_	PUNCT	_	_	9	punct	_	_
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	วัน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+13	อังคาร	_	PROPN	_	_	12	compound	_	_
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	มี	_	VERB	_	_	6	conj	_	SpaceAfter=No
+16	กำหนด	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	หา	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	รือ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	กับ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	นายกรัฐมนตรี	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+21	ไทย	_	PROPN	_	_	20	nmod	_	SpaceAfter=No
+22	ที่	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ทำเนียบ	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+24	รัฐบาล	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+
+# sent_id = pol-52
+# text = ผู้ใหญ่บ้านหมู่ 4 ต.ท่าข้าม เปิดเผยว่า ชาวบ้านยังไม่ได้รับเงินเยียวยาที่รัฐบาลสัญญาไว้
+1	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ใหญ่	_	ADJ	_	_	1	compound	_	SpaceAfter=No
+3	บ้าน	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	หมู่	_	NOUN	_	_	1	nmod	_	_
+5	4	_	NUM	_	_	4	nummod	_	_
+6	ต.	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ท่าข้าม	_	PROPN	_	_	6	nmod	_	_
+8	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	เผย	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ว่า	_	SCONJ	_	_	15	mark	_	_
+11	ชาว	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+12	บ้าน	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ยัง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	ได้	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+16	รับ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	เงิน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	เยียวยา	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ที่	_	PRON	_	_	21	obj	_	SpaceAfter=No
+20	รัฐบาล	_	NOUN	_	_	21	nsubj	_	SpaceAfter=No
+21	สัญญา	_	VERB	_	_	17	acl	_	SpaceAfter=No
+22	ไว้	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+
+# sent_id = pol-53
+# text = การประท้วงซึ่งยืดเยื้อมานานกว่า 2 สัปดาห์ส่งผลให้การจราจรในกรุงเทพฯ เป็นอัมพาต
+1	การ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	ประท้วง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ซึ่ง	_	PRON	_	_	4	nsubj	_	SpaceAfter=No
+4	ยืดเยื้อ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+5	มา	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	นาน	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	กว่า	_	ADV	_	_	8	advmod	_	_
+8	2	_	NUM	_	_	6	nummod	_	_
+9	สัปดาห์	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ผล	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ให้	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+14	จราจร	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	กรุงเทพ	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+17	ฯ	_	PUNCT	_	_	16	punct	_	_
+18	เป็น	_	AUX	_	_	19	cop	_	SpaceAfter=No
+19	อัมพาต	_	NOUN	_	_	10	ccomp	_	SpaceAfter=No
+
+# sent_id = pol-54
+# text = สภาผู้แทนราษฎรมีสมาชิกทั้งหมด 500 คน แบ่งเป็นส.ส.แบบแบ่งเขต 400 คน และส.ส.บัญชีรายชื่อ 100 คน
+1	สภา	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แทน	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ราษฎร	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	สมาชิก	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ทั้งหมด	_	DET	_	_	6	det	_	_
+8	500	_	NUM	_	_	6	nummod	_	_
+9	คน	_	NOUN	_	_	8	clf	_	_
+10	แบ่ง	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+11	เป็น	_	AUX	_	_	12	cop	_	SpaceAfter=No
+12	ส.ส.	_	NOUN	_	_	10	ccomp	_	SpaceAfter=No
+13	แบบ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	แบ่ง	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เขต	_	NOUN	_	_	14	obj	_	_
+16	400	_	NUM	_	_	12	nummod	_	_
+17	คน	_	NOUN	_	_	16	clf	_	_
+18	และ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	ส.ส.	_	NOUN	_	_	12	conj	_	SpaceAfter=No
+20	บัญชี	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	ราย	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	ชื่อ	_	NOUN	_	_	21	compound	_	_
+23	100	_	NUM	_	_	19	nummod	_	_
+24	คน	_	NOUN	_	_	23	clf	_	SpaceAfter=No
+
+# sent_id = pol-55
+# text = เมื่อเวลา 10.30 น. ผู้ชุมนุมได้ยื่นหนังสือถึงประธานรัฐสภา โดยมีเจ้าหน้าที่มารับหนังสือแทน
+1	เมื่อ	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	เวลา	_	NOUN	_	_	8	obl	_	_
+3	10.30	_	NUM	_	_	2	nummod	_	_
+4	น.	_	NOUN	_	_	3	clf	_	_
+5	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+6	ชุมนุม	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	ยื่น	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	หนังสือ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ถึง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ประธาน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	รัฐสภา	_	NOUN	_	_	11	nmod	_	_
+13	โดย	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	มี	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+15	เจ้า	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+16	หน้า	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ที่	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	มา	_	VERB	_	_	14	ccomp	_	SpaceAfter=No
+19	รับ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	หนังสือ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	แทน	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = pol-56
+# text = แหล่งข่าวจากทำเนียบรัฐบาลระบุว่า การปรับคณะรัฐมนตรีอาจเกิดขึ้นหลังการประชุมงบประมาณเสร็จสิ้น
+1	แหล่ง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ข่าว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	จาก	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ทำเนียบ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	รัฐบาล	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	13	mark	_	_
+8	การ	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+9	ปรับ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	คณะ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	รัฐมนตรี	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	อาจ	_	AUX	_	_	13	aux	_	SpaceAfter=No
+13	เกิด	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+14	ขึ้น	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+15	หลัง	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+16	การ	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+17	ประชุม	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	งบ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ประมาณ	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	เสร็จ	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+21	สิ้น	_	VERB	_	_	20	compound	_	SpaceAfter=No
+
+# sent_id = pol-57
+# text = เขากล่าวด้วยว่า หากร่างงบประมาณไม่ผ่านสภา รัฐบาลก็พร้อมจะลาออกทั้งคณะ
+1	เขา	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ด้วย	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	14	mark	_	_
+5	หาก	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+6	ร่าง	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+7	งบ	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ประมาณ	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ไม่	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ผ่าน	_	VERB	_	_	14	advcl	_	SpaceAfter=No
+11	สภา	_	NOUN	_	_	10	obj	_	_
+12	รัฐบาล	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+13	ก็	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	พร้อม	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ลา	_	VERB	_	_	14	xcomp	_	SpaceAfter=No
+17	ออก	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ทั้ง	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+19	คณะ	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = pol-58
+# text = ความสัมพันธ์ระหว่างไทยกับโมรานาเริ่มต้นขึ้นอย่างเป็นทางการในปี 2498 และดำเนินมาอย่างราบรื่นจนถึงปัจจุบัน
+1	ความ	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	สัมพันธ์	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ระหว่าง	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+5	กับ	_	CCONJ	_	_	6	cc	_	SpaceAfter=No
+6	โมรานา	_	PROPN	_	_	4	conj	_	SpaceAfter=No
+7	เริ่ม	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ต้น	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ขึ้น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+10	อย่าง	_	PART	_	_	11	mark	_	SpaceAfter=No
+11	เป็น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+12	ทาง	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ปี	_	NOUN	_	_	7	obl	_	_
+16	2498	_	NUM	_	_	15	nummod	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	ดำเนิน	_	VERB	_	_	7	conj	_	SpaceAfter=No
+19	มา	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	อย่าง	_	PART	_	_	21	mark	_	SpaceAfter=No
+21	ราบรื่น	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+22	จนถึง	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ปัจจุบัน	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+
+# sent_id = pol-59
+# text = คุณคิดว่ารัฐบาลชุดนี้จะอยู่ครบวาระไหม
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	คิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+4	รัฐบาล	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+5	ชุด	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+7	จะ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	อยู่	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+9	ครบ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	วาระ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ไหม	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+
+# sent_id = pol-60
+# text = เจ้าหน้าที่ กกต. ยืนยันว่าบัตรเลือกตั้งทั้ง 1.2 ล้านใบได้ถูกจัดส่งไปยังหน่วยเลือกตั้งครบถ้วนแล้ว
+1	เจ้า	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	_
+4	กกต.	_	NOUN	_	_	1	nmod	_	_
+5	ยืน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ยัน	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+8	บัตร	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+9	เลือกตั้ง	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ทั้ง	_	ADV	_	_	12	advmod	_	_
+11	1.2	_	NUM	_	_	12	nummod	_	_
+12	ล้าน	_	NUM	_	_	8	nummod	_	SpaceAfter=No
+13	ใบ	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ได้	_	AUX	_	_	16	aux	_	SpaceAfter=No
+15	ถูก	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	จัด	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+17	ส่ง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ไป	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ยัง	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	หน่วย	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+21	เลือกตั้ง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ครบถ้วน	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+23	แล้ว	_	AUX	_	_	16	aux	_	SpaceAfter=No
+
+# sent_id = pol-61
+# text = นายประวิทย์ ศรีสุข อายุ 54 ปี อดีตปลัดกระทรวงพาณิชย์ ถูกจับกุมในข้อหาทุจริตโครงการจัดซื้อรถดับเพลิง
+1	นาย	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	ประวิทย์	_	PROPN	_	_	1	flat	_	_
+3	ศรีสุข	_	PROPN	_	_	2	flat	_	_
+4	อายุ	_	NOUN	_	_	1	nmod	_	_
+5	54	_	NUM	_	_	4	nummod	_	_
+6	ปี	_	NOUN	_	_	5	clf	_	_
+7	อดีต	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+8	ปลัด	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+9	กระทรวง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	พาณิชย์	_	NOUN	_	_	9	nmod	_	_
+11	ถูก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	จับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	กุม	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ข้อหา	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+16	ทุจริต	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	โครง	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	จัด	_	VERB	_	_	17	acl	_	SpaceAfter=No
+20	ซื้อ	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	รถ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+22	ดับ	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	เพลิง	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+
+# sent_id = pol-62
+# text = รัฐบาลได้ประกาศนโยบาย 3 ด้าน ได้แก่ การลดค่าครองชีพ การสร้างงาน และการปฏิรูประบบราชการ
+1	รัฐบาล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	นโยบาย	_	NOUN	_	_	3	obj	_	_
+5	3	_	NUM	_	_	4	nummod	_	_
+6	ด้าน	_	NOUN	_	_	5	clf	_	_
+7	ได้แก่	_	SCONJ	_	_	8	mark	_	_
+8	การ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+9	ลด	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ค่า	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ครอง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ชีพ	_	NOUN	_	_	11	obj	_	_
+13	การ	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+14	สร้าง	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	งาน	_	NOUN	_	_	14	obj	_	_
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+18	ปฏิรูป	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ระบบ	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ราชการ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = pol-63
+# text = นักวิเคราะห์การเมืองมองว่า ผลการเลือกตั้งซ่อมครั้งนี้จะเป็นตัวชี้วัดความนิยมของรัฐบาล
+1	นัก	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	วิเคราะห์	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	การเมือง	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	มอง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	14	mark	_	_
+6	ผล	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เลือกตั้ง	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ซ่อม	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ครั้ง	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+12	จะ	_	AUX	_	_	14	aux	_	SpaceAfter=No
+13	เป็น	_	AUX	_	_	14	cop	_	SpaceAfter=No
+14	ตัว	_	NOUN	_	_	4	ccomp	_	SpaceAfter=No
+15	ชี้	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	วัด	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ความ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	นิยม	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	รัฐบาล	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = pol-64
+# text = ส่วนกรณีที่ผู้ชุมนุมบุกเข้าไปในศาลากลางนั้น ตำรวจกำลังเร่งตรวจสอบภาพจากกล้องวงจรปิด
+1	ส่วน	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+2	กรณี	_	NOUN	_	_	14	dislocated	_	SpaceAfter=No
+3	ที่	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+5	ชุมนุม	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	บุก	_	VERB	_	_	2	acl	_	SpaceAfter=No
+7	เข้า	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ไป	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ศาลากลาง	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	นั้น	_	DET	_	_	2	det	_	_
+12	ตำรวจ	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+13	กำลัง	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	เร่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+15	ตรวจ	_	VERB	_	_	14	xcomp	_	SpaceAfter=No
+16	สอบ	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ภาพ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	จาก	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	กล้อง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+20	วงจร	_	NOUN	_	_	19	compound	_	SpaceAfter=No
+21	ปิด	_	VERB	_	_	20	acl	_	SpaceAfter=No
+
+# sent_id = pol-65
+# text = กระทรวงการต่างประเทศได้เรียกเอกอัครราชทูตของโมรานามาชี้แจง หลังมีรายงานว่าเรือประมงไทย 2 ลำถูกยึด
+1	กระทรวง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ต่าง	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	ประเทศ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+5	ได้	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	เรียก	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เอกอัครราชทูต	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	โมรานา	_	PROPN	_	_	7	nmod	_	SpaceAfter=No
+10	มา	_	VERB	_	_	6	compound	_	SpaceAfter=No
+11	ชี้	_	VERB	_	_	6	xcomp	_	SpaceAfter=No
+12	แจง	_	VERB	_	_	11	compound	_	_
+13	หลัง	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	มี	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+15	รายงาน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ว่า	_	SCONJ	_	_	23	mark	_	SpaceAfter=No
+17	เรือ	_	NOUN	_	_	23	nsubj	_	SpaceAfter=No
+18	ประมง	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ไทย	_	PROPN	_	_	17	nmod	_	_
+20	2	_	NUM	_	_	17	nummod	_	_
+21	ลำ	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+22	ถูก	_	AUX	_	_	23	aux	_	SpaceAfter=No
+23	ยึด	_	VERB	_	_	15	acl	_	SpaceAfter=No
+
+# sent_id = pol-66
+# text = แม้ว่าจะมีฝนตกหนัก แต่ประชาชนจำนวนมากยังคงออกมาใช้สิทธิเลือกตั้งตั้งแต่เช้า
+1	แม้ว่า	_	SCONJ	_	_	3	mark	_	SpaceAfter=No
+2	จะ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	มี	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+4	ฝน	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ตก	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	หนัก	_	ADV	_	_	5	advmod	_	_
+7	แต่	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+8	ประชาชน	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+9	จำนวน	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	มาก	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	ยัง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+12	คง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+14	มา	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ใช้	_	VERB	_	_	13	xcomp	_	SpaceAfter=No
+16	สิทธิ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	เลือกตั้ง	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ตั้งแต่	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	เช้า	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+
+# sent_id = pol-67
+# text = นายกรัฐมนตรีได้แต่งตั้งนางสุภาวดี ทองคำ ให้ดำรงตำแหน่งรมว.คลังคนใหม่
+1	นายกรัฐมนตรี	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	แต่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ตั้ง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	นาง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	สุภาวดี	_	PROPN	_	_	5	flat	_	_
+7	ทองคำ	_	PROPN	_	_	6	flat	_	_
+8	ให้	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+9	ดำรง	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+10	ตำแหน่ง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	รมว.	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	คลัง	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	คน	_	NOUN	_	_	11	clf	_	SpaceAfter=No
+14	ใหม่	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+
+# sent_id = pol-68
+# text = การชุมนุมครั้งนี้เป็นการชุมนุมที่ใหญ่ที่สุดนับตั้งแต่มีการเปลี่ยนแปลงรัฐธรรมนูญเมื่อ 10 ปีก่อน
+1	การ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ชุมนุม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ครั้ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	นี้	_	DET	_	_	3	det	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ชุมนุม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	ใหญ่	_	ADJ	_	_	6	acl	_	SpaceAfter=No
+10	ที่สุด	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	นับ	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+12	ตั้งแต่	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	มี	_	VERB	_	_	11	ccomp	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	เปลี่ยน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	แปลง	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	รัฐธรรมนูญ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	เมื่อ	_	ADP	_	_	20	case	_	_
+19	10	_	NUM	_	_	20	nummod	_	_
+20	ปี	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+21	ก่อน	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+
+# sent_id = pol-69
+# text = ผู้ว่าฯ ระบุว่า ทางจังหวัดได้เตรียมถุงยังชีพไว้แล้วกว่า 20,000 ชุด เพื่อแจกจ่ายให้แก่ผู้ประสบภัย
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ว่า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ฯ	_	PUNCT	_	_	2	punct	_	_
+4	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	9	mark	_	_
+6	ทาง	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+7	จังหวัด	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	เตรียม	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+10	ถุง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ยัง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ชีพ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ไว้	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+14	แล้ว	_	AUX	_	_	9	aux	_	SpaceAfter=No
+15	กว่า	_	ADV	_	_	16	advmod	_	_
+16	20,000	_	NUM	_	_	10	nummod	_	_
+17	ชุด	_	NOUN	_	_	16	clf	_	_
+18	เพื่อ	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+19	แจก	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+20	จ่าย	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	ให้	_	VERB	_	_	19	compound	_	SpaceAfter=No
+22	แก่	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ผู้	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+24	ประสบ	_	VERB	_	_	23	acl	_	SpaceAfter=No
+25	ภัย	_	NOUN	_	_	24	obj	_	SpaceAfter=No
+
+# sent_id = pol-70
+# text = พรรคร่วมรัฐบาลทั้ง 6 พรรคมีมติสนับสนุนนายพิชิต ศรีอรุณ เป็นนายกรัฐมนตรีต่ออีกสมัยหนึ่ง
+1	พรรค	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ร่วม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	รัฐบาล	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ทั้ง	_	ADV	_	_	5	advmod	_	_
+5	6	_	NUM	_	_	1	nummod	_	_
+6	พรรค	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	มติ	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+9	สนับสนุน	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+10	นาย	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	พิชิต	_	PROPN	_	_	10	flat	_	_
+12	ศรีอรุณ	_	PROPN	_	_	11	flat	_	_
+13	เป็น	_	AUX	_	_	14	cop	_	SpaceAfter=No
+14	นายกรัฐมนตรี	_	NOUN	_	_	9	advcl	_	SpaceAfter=No
+15	ต่อ	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	อีก	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	สมัย	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+18	หนึ่ง	_	DET	_	_	17	det	_	SpaceAfter=No
+
+# sent_id = pol-71
+# text = ทว่าข้อเสนอดังกล่าวถูกปฏิเสธโดยวุฒิสภาด้วยคะแนนเสียงที่ห่างกันเพียง 3 เสียง
+1	ทว่า	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+2	ข้อ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+3	เสนอ	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ดังกล่าว	_	DET	_	_	2	det	_	SpaceAfter=No
+5	ถูก	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	ปฏิเสธ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	โดย	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	วุฒิสภา	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	ด้วย	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	คะแนน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+11	เสียง	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	ห่าง	_	VERB	_	_	10	acl	_	SpaceAfter=No
+14	กัน	_	PRON	_	_	13	obl	_	SpaceAfter=No
+15	เพียง	_	ADV	_	_	16	advmod	_	_
+16	3	_	NUM	_	_	17	nummod	_	_
+17	เสียง	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+
+# sent_id = pol-72
+# text = เทศบาลนครหาดทรายเปิดให้ประชาชนแสดงความคิดเห็นต่อร่างผังเมืองใหม่ได้ถึงวันที่ 30 กันยายน
+1	เทศบาล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	นคร	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หาดทราย	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ให้	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+6	ประชาชน	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+7	แสดง	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+8	ความ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	คิด	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	เห็น	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ต่อ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ร่าง	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+13	ผัง	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	เมือง	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ใหม่	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+16	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+17	ถึง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	วัน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+19	ที่	_	PART	_	_	18	amod	_	_
+20	30	_	NUM	_	_	19	nummod	_	_
+21	กันยายน	_	NOUN	_	_	20	flat	_	SpaceAfter=No
+
+# sent_id = pol-73
+# text = ภายใต้ร่างกฎหมายฉบับใหม่ ผู้ที่ซื้อเสียงจะมีโทษจำคุกสูงสุด 10 ปี และถูกตัดสิทธิทางการเมืองตลอดชีวิต
+1	ภายใต้	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ร่าง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+3	กฎหมาย	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ฉบับ	_	NOUN	_	_	2	clf	_	SpaceAfter=No
+5	ใหม่	_	ADJ	_	_	2	amod	_	_
+6	ผู้	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+7	ที่	_	PRON	_	_	8	nsubj	_	SpaceAfter=No
+8	ซื้อ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	เสียง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	โทษ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	จำ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	คุก	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	สูง	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+16	สุด	_	ADV	_	_	15	advmod	_	_
+17	10	_	NUM	_	_	18	nummod	_	_
+18	ปี	_	NOUN	_	_	13	obl	_	_
+19	และ	_	CCONJ	_	_	21	cc	_	SpaceAfter=No
+20	ถูก	_	AUX	_	_	21	aux	_	SpaceAfter=No
+21	ตัด	_	VERB	_	_	11	conj	_	SpaceAfter=No
+22	สิทธิ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ทาง	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	การเมือง	_	NOUN	_	_	22	nmod	_	SpaceAfter=No
+25	ตลอด	_	ADP	_	_	26	case	_	SpaceAfter=No
+26	ชีวิต	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+
+# sent_id = pol-74
+# text = ข้อมูลจากสำนักงานสถิติแห่งชาติระบุว่า หนี้ครัวเรือนของไทยอยู่ที่ร้อยละ 88.5 ของจีดีพี ณ สิ้นไตรมาสที่ 2
+1	ข้อมูล	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	จาก	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	สำนักงาน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	สถิติ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	แห่ง	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ชาติ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+7	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	14	mark	_	_
+9	หนี้	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+10	ครัว	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	เรือน	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ไทย	_	PROPN	_	_	9	nmod	_	SpaceAfter=No
+14	อยู่	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+15	ที่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ร้อยละ	_	NOUN	_	_	14	obl	_	_
+17	88.5	_	NUM	_	_	16	nummod	_	_
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	จีดีพี	_	NOUN	_	_	16	nmod	_	_
+20	ณ	_	ADP	_	_	21	case	_	_
+21	สิ้น	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+22	ไตรมาส	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+23	ที่	_	PART	_	_	22	amod	_	_
+24	2	_	NUM	_	_	23	nummod	_	SpaceAfter=No
+
+# sent_id = pol-75
+# text = "ถ้าไม่มีความโปร่งใส ประชาชนก็จะไม่เชื่อมั่นในรัฐบาล" ดร.อรวรรณ มีสุข นักรัฐศาสตร์จากมหาวิทยาลัยแห่งหนึ่งให้ความเห็น
+1	"	_	PUNCT	_	_	11	punct	_	SpaceAfter=No
+2	ถ้า	_	SCONJ	_	_	4	mark	_	SpaceAfter=No
+3	ไม่	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	มี	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	โปร่งใส	_	VERB	_	_	5	acl	_	_
+7	ประชาชน	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+8	ก็	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+10	ไม่	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	เชื่อมั่น	_	VERB	_	_	26	dislocated	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	รัฐบาล	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	11	punct	_	_
+15	ดร.	_	NOUN	_	_	26	nsubj	_	SpaceAfter=No
+16	อรวรรณ	_	PROPN	_	_	15	flat	_	_
+17	มีสุข	_	PROPN	_	_	16	flat	_	_
+18	นัก	_	NOUN	_	_	15	appos	_	SpaceAfter=No
+19	รัฐศาสตร์	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	จาก	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	มหา	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+22	วิทยา	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+23	ลัย	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+24	แห่ง	_	NOUN	_	_	21	clf	_	SpaceAfter=No
+25	หนึ่ง	_	DET	_	_	21	det	_	SpaceAfter=No
+26	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+27	ความเห็น	_	NOUN	_	_	26	obj	_	SpaceAfter=No
+
+# sent_id = pol-76
+# text = หลังจากที่ประชุมเห็นชอบ ร่างพระราชบัญญัติดังกล่าวจะถูกส่งต่อไปยังวุฒิสภาเพื่อพิจารณาในขั้นต่อไป
+1	หลังจาก	_	SCONJ	_	_	4	mark	_	SpaceAfter=No
+2	ที่	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+3	ประชุม	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	เห็นชอบ	_	VERB	_	_	10	advcl	_	_
+5	ร่าง	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+6	พระราชบัญญัติ	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ดังกล่าว	_	DET	_	_	5	det	_	SpaceAfter=No
+8	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+9	ถูก	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ต่อ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ไป	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ยัง	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	วุฒิสภา	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	เพื่อ	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	พิจารณา	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ขั้น	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	ต่อไป	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+
+# sent_id = pol-77
+# text = ในปี 2567 จังหวัดเชียงรายได้รับงบประมาณพัฒนาจังหวัดทั้งสิ้น 1,240 ล้านบาท ซึ่งส่วนใหญ่ใช้ในโครงการด้านการท่องเที่ยว
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	6	obl	_	_
+3	2567	_	NUM	_	_	2	nummod	_	_
+4	จังหวัด	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+5	เชียงราย	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	รับ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	งบ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	ประมาณ	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	พัฒนา	_	VERB	_	_	8	acl	_	SpaceAfter=No
+11	จังหวัด	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ทั้งสิ้น	_	ADV	_	_	6	advmod	_	_
+13	1,240	_	NUM	_	_	14	nummod	_	_
+14	ล้าน	_	NUM	_	_	8	nummod	_	SpaceAfter=No
+15	บาท	_	NOUN	_	_	14	clf	_	_
+16	ซึ่ง	_	PRON	_	_	19	obj	_	SpaceAfter=No
+17	ส่วน	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+18	ใหญ่	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+19	ใช้	_	VERB	_	_	8	acl	_	SpaceAfter=No
+20	ใน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	โครง	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+22	การ	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+23	ด้าน	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+24	การ	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+25	ท่อง	_	VERB	_	_	24	acl	_	SpaceAfter=No
+26	เที่ยว	_	VERB	_	_	25	compound	_	SpaceAfter=No
+
+# sent_id = pol-78
+# text = ทั้งสองฝ่ายตกลงที่จะเปิดด่านชายแดนอีกครั้ง หลังจากปิดไปนานถึง 8 เดือน
+1	ทั้ง	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+2	สอง	_	NUM	_	_	3	nummod	_	SpaceAfter=No
+3	ฝ่าย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+4	ตกลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ที่	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+6	จะ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เปิด	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+8	ด่าน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ชาย	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	แดน	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	อีก	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	ครั้ง	_	NOUN	_	_	7	obl	_	_
+13	หลังจาก	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ปิด	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+15	ไป	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	นาน	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+17	ถึง	_	ADV	_	_	18	advmod	_	_
+18	8	_	NUM	_	_	16	nummod	_	_
+19	เดือน	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = pol-79
+# text = นายเอกชัย แสงเงิน ส.ส.เขต 3 จ.ขอนแก่น ตั้งกระทู้ถามรัฐมนตรีเกษตรฯ เรื่องราคามันสำปะหลังตกต่ำ
+1	นาย	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	เอกชัย	_	PROPN	_	_	1	flat	_	_
+3	แสงเงิน	_	PROPN	_	_	2	flat	_	_
+4	ส.ส.	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	เขต	_	NOUN	_	_	4	nmod	_	_
+6	3	_	NUM	_	_	5	nummod	_	_
+7	จ.	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ขอนแก่น	_	PROPN	_	_	7	nmod	_	_
+9	ตั้ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	กระทู้	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ถาม	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	รัฐมนตรี	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	เกษตร	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ฯ	_	PUNCT	_	_	13	punct	_	_
+15	เรื่อง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+16	ราคา	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	มัน	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	สำปะหลัง	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ตก	_	VERB	_	_	16	acl	_	SpaceAfter=No
+20	ต่ำ	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = pol-80
+# text = กลุ่มผู้ชุมนุมประกาศยุติการชุมนุมในเวลา 18.00 น. และสลายตัวไปอย่างสงบโดยไม่มีผู้ได้รับบาดเจ็บ
+1	กลุ่ม	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ชุมนุม	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ยุติ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ชุมนุม	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	เวลา	_	NOUN	_	_	5	obl	_	_
+10	18.00	_	NUM	_	_	9	nummod	_	_
+11	น.	_	NOUN	_	_	10	clf	_	_
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	สลาย	_	VERB	_	_	4	conj	_	SpaceAfter=No
+14	ตัว	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ไป	_	VERB	_	_	13	compound	_	SpaceAfter=No
+16	อย่าง	_	PART	_	_	17	mark	_	SpaceAfter=No
+17	สงบ	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+18	โดย	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+19	ไม่	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	มี	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+21	ผู้	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	ได้	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	รับ	_	VERB	_	_	22	compound	_	SpaceAfter=No
+24	บาด	_	VERB	_	_	22	compound	_	SpaceAfter=No
+25	เจ็บ	_	VERB	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = pol-81
+# text = กระทรวงพัฒนาชนบทของโมรานามีหน่วยงานในสังกัด 4 หน่วยงาน ได้แก่ กรมชลประทานท้องถิ่น, กรมถนนชนบท, กรมพัฒนาอาชีพ และสำนักงานปลัดกระทรวง
+1	กระทรวง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	พัฒนา	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ชนบท	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	โมรานา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	หน่วย	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	งาน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	สังกัด	_	NOUN	_	_	7	nmod	_	_
+11	4	_	NUM	_	_	7	nummod	_	_
+12	หน่วย	_	NOUN	_	_	11	clf	_	SpaceAfter=No
+13	งาน	_	NOUN	_	_	12	compound	_	_
+14	ได้แก่	_	SCONJ	_	_	15	mark	_	_
+15	กรม	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+16	ชลประทาน	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ท้องถิ่น	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	,	_	PUNCT	_	_	19	punct	_	_
+19	กรม	_	NOUN	_	_	15	list	_	SpaceAfter=No
+20	ถนน	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	ชนบท	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	กรม	_	NOUN	_	_	15	list	_	SpaceAfter=No
+24	พัฒนา	_	VERB	_	_	23	acl	_	SpaceAfter=No
+25	อาชีพ	_	NOUN	_	_	24	obj	_	_
+26	และ	_	CCONJ	_	_	27	cc	_	SpaceAfter=No
+27	สำนักงาน	_	NOUN	_	_	15	conj	_	SpaceAfter=No
+28	ปลัด	_	NOUN	_	_	27	nmod	_	SpaceAfter=No
+29	กระทรวง	_	NOUN	_	_	28	nmod	_	SpaceAfter=No
+
+# sent_id = pol-82
+# text = การเจรจาการค้าเสรีระหว่างไทยและสหพันธ์ทะเลใต้ซึ่งหยุดชะงักไปตั้งแต่ปี 2557 ได้กลับมาเริ่มต้นอีกครั้งเมื่อต้นปีนี้
+1	การ	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+2	เจรจา	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ค้า	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	เสรี	_	ADJ	_	_	3	amod	_	SpaceAfter=No
+6	ระหว่าง	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+8	และ	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	สหพันธ์	_	NOUN	_	_	7	conj	_	SpaceAfter=No
+10	ทะเลใต้	_	PROPN	_	_	9	nmod	_	SpaceAfter=No
+11	ซึ่ง	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	หยุด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+13	ชะงัก	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ไป	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	ตั้งแต่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ปี	_	NOUN	_	_	12	obl	_	_
+17	2557	_	NUM	_	_	16	nummod	_	_
+18	ได้	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	กลับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+20	มา	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	เริ่ม	_	VERB	_	_	19	compound	_	SpaceAfter=No
+22	ต้น	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+23	อีก	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+24	ครั้ง	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+25	เมื่อ	_	ADP	_	_	26	case	_	SpaceAfter=No
+26	ต้น	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+27	ปี	_	NOUN	_	_	26	nmod	_	SpaceAfter=No
+28	นี้	_	DET	_	_	27	det	_	SpaceAfter=No
+
+# sent_id = pol-83
+# text = ผู้สื่อข่าวถามว่า รัฐบาลจะเยียวยาผู้ได้รับผลกระทบจากการปิดถนนหรือไม่
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สื่อ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ข่าว	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ถาม	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	8	mark	_	_
+6	รัฐบาล	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+7	จะ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	เยียวยา	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ได้	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	รับ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ผลกระทบ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+13	จาก	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+15	ปิด	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ถนน	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	หรือไม่	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+
+# sent_id = pol-84
+# text = นายภูมิพัฒน์ ทองสุข ผู้อำนวยการสำนักงบประมาณ ชี้แจงต่อคณะกรรมาธิการว่า การเบิกจ่ายงบลงทุนล่าช้าเนื่องจากกระบวนการจัดซื้อจัดจ้างใช้เวลานาน
+1	นาย	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	ภูมิพัฒน์	_	PROPN	_	_	1	flat	_	_
+3	ทองสุข	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	อำนวย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	สำนัก	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	งบ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ประมาณ	_	NOUN	_	_	8	compound	_	_
+10	ชี้	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	แจง	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ต่อ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	คณะ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	กรรมาธิการ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ว่า	_	SCONJ	_	_	22	mark	_	_
+16	การ	_	NOUN	_	_	22	nsubj	_	SpaceAfter=No
+17	เบิก	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	จ่าย	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	งบ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+20	ลง	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	ทุน	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	ล่าช้า	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+23	เนื่องจาก	_	SCONJ	_	_	30	mark	_	SpaceAfter=No
+24	กระบวน	_	NOUN	_	_	30	nsubj	_	SpaceAfter=No
+25	การ	_	NOUN	_	_	24	compound	_	SpaceAfter=No
+26	จัด	_	VERB	_	_	24	acl	_	SpaceAfter=No
+27	ซื้อ	_	VERB	_	_	26	compound	_	SpaceAfter=No
+28	จัด	_	VERB	_	_	26	compound	_	SpaceAfter=No
+29	จ้าง	_	VERB	_	_	28	compound	_	SpaceAfter=No
+30	ใช้	_	VERB	_	_	22	advcl	_	SpaceAfter=No
+31	เวลา	_	NOUN	_	_	30	obj	_	SpaceAfter=No
+32	นาน	_	ADV	_	_	30	advmod	_	SpaceAfter=No
+
+# sent_id = pol-85
+# text = ในการลงพื้นที่ครั้งนี้ รัฐมนตรีได้มอบเงินช่วยเหลือจำนวน 5,000 บาทให้แก่ครอบครัวที่บ้านเรือนเสียหายทั้งหลัง
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+3	ลง	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	พื้นที่	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ครั้ง	_	NOUN	_	_	2	clf	_	SpaceAfter=No
+6	นี้	_	DET	_	_	5	det	_	_
+7	รัฐมนตรี	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	มอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	เงิน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ช่วยเหลือ	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	จำนวน	_	NOUN	_	_	10	nmod	_	_
+13	5,000	_	NUM	_	_	12	nummod	_	_
+14	บาท	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+15	ให้	_	VERB	_	_	9	compound	_	SpaceAfter=No
+16	แก่	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ครอบครัว	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	ที่	_	PRON	_	_	20	obl	_	SpaceAfter=No
+19	บ้านเรือน	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+20	เสียหาย	_	VERB	_	_	17	acl	_	SpaceAfter=No
+21	ทั้ง	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+22	หลัง	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+
+# sent_id = pol-86
+# text = สภาเทศบาลนครหาดทรายประกอบด้วยสมาชิกจำนวน 24 คน ซึ่งมาจากการเลือกตั้งโดยตรงของประชาชนในเขตเทศบาล และมีวาระการดำรงตำแหน่ง 4 ปี
+1	สภา	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เทศบาล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	นคร	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	หาดทราย	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+5	ประกอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ด้วย	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	สมาชิก	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	จำนวน	_	NOUN	_	_	7	nmod	_	_
+9	24	_	NUM	_	_	8	nummod	_	_
+10	คน	_	NOUN	_	_	9	clf	_	_
+11	ซึ่ง	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	มา	_	VERB	_	_	7	acl	_	SpaceAfter=No
+13	จาก	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	เลือกตั้ง	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	โดย	_	PART	_	_	17	mark	_	SpaceAfter=No
+17	ตรง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ประชาชน	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+20	ใน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	เขต	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+22	เทศบาล	_	NOUN	_	_	21	nmod	_	_
+23	และ	_	CCONJ	_	_	24	cc	_	SpaceAfter=No
+24	มี	_	VERB	_	_	5	conj	_	SpaceAfter=No
+25	วาระ	_	NOUN	_	_	24	obj	_	SpaceAfter=No
+26	การ	_	NOUN	_	_	25	nmod	_	SpaceAfter=No
+27	ดำรง	_	VERB	_	_	26	acl	_	SpaceAfter=No
+28	ตำแหน่ง	_	NOUN	_	_	27	obj	_	_
+29	4	_	NUM	_	_	30	nummod	_	_
+30	ปี	_	NOUN	_	_	25	nmod	_	SpaceAfter=No
+
+# sent_id = pol-87
+# text = รัฐบาลโมรานาออกแถลงการณ์ประณามการโจมตีด้วยโดรนต่อค่ายผู้ลี้ภัยใกล้ชายแดน ซึ่งทำให้มีผู้เสียชีวิตอย่างน้อย 14 ราย
+1	รัฐบาล	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	โมรานา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	แถลง	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	การณ์	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ประณาม	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	โจมตี	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ด้วย	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	โดรน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	ต่อ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ค่าย	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+13	ผู้	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ลี้ภัย	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ใกล้	_	VERB	_	_	12	acl	_	SpaceAfter=No
+16	ชาย	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	แดน	_	NOUN	_	_	16	compound	_	_
+18	ซึ่ง	_	PRON	_	_	19	nsubj	_	SpaceAfter=No
+19	ทำให้	_	VERB	_	_	7	acl	_	SpaceAfter=No
+20	มี	_	VERB	_	_	19	ccomp	_	SpaceAfter=No
+21	ผู้	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	เสีย	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ชีวิต	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	อย่าง	_	PART	_	_	25	mark	_	SpaceAfter=No
+25	น้อย	_	ADV	_	_	26	advmod	_	_
+26	14	_	NUM	_	_	21	nummod	_	_
+27	ราย	_	NOUN	_	_	26	clf	_	SpaceAfter=No
+
+# sent_id = pol-88
+# text = เมื่อถามว่าจะลงสมัครรับเลือกตั้งอีกหรือไม่ นายเกรียงศักดิ์ตอบเพียงสั้น ๆ ว่า "ขอคิดดูก่อน"
+1	เมื่อ	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	ถาม	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ลง	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	สมัคร	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	รับ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	เลือกตั้ง	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	อีก	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+10	หรือไม่	_	ADV	_	_	5	advmod	_	_
+11	นาย	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+12	เกรียงศักดิ์	_	PROPN	_	_	11	flat	_	SpaceAfter=No
+13	ตอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+14	เพียง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	สั้น	_	ADV	_	_	13	advmod	_	_
+16	ๆ	_	PUNCT	_	_	15	punct	_	_
+17	ว่า	_	SCONJ	_	_	19	mark	_	_
+18	"	_	PUNCT	_	_	19	punct	_	SpaceAfter=No
+19	ขอ	_	VERB	_	_	13	ccomp	_	SpaceAfter=No
+20	คิด	_	VERB	_	_	19	xcomp	_	SpaceAfter=No
+21	ดู	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	ก่อน	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+23	"	_	PUNCT	_	_	19	punct	_	SpaceAfter=No
+
+# sent_id = pol-89
+# text = ทั้งนี้ คาดว่าจะมีผู้ใช้สิทธิเลือกตั้งล่วงหน้าราว 2.5 ล้านคน มากกว่าการเลือกตั้งครั้งที่ผ่านมาเกือบเท่าตัว
+1	ทั้งนี้	_	CCONJ	_	_	2	cc	_	_
+2	คาด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	มี	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	ผู้	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ใช้	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	สิทธิ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เลือกตั้ง	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ล่วงหน้า	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	ราว	_	ADV	_	_	12	advmod	_	_
+12	2.5	_	NUM	_	_	13	nummod	_	_
+13	ล้าน	_	NUM	_	_	6	nummod	_	SpaceAfter=No
+14	คน	_	NOUN	_	_	13	clf	_	_
+15	มาก	_	ADJ	_	_	6	amod	_	SpaceAfter=No
+16	กว่า	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	เลือกตั้ง	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ครั้ง	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+20	ที่	_	PRON	_	_	21	nsubj	_	SpaceAfter=No
+21	ผ่าน	_	VERB	_	_	19	acl	_	SpaceAfter=No
+22	มา	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+23	เกือบ	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+24	เท่า	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+25	ตัว	_	NOUN	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = pol-90
+# text = อัยการสูงสุดมีคำสั่งฟ้องอดีตรัฐมนตรี 2 คน ในคดีทุจริตการก่อสร้างศูนย์ราชการจังหวัด
+1	อัยการ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สูงสุด	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	คำสั่ง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ฟ้อง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	อดีต	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+7	รัฐมนตรี	_	NOUN	_	_	5	obj	_	_
+8	2	_	NUM	_	_	7	nummod	_	_
+9	คน	_	NOUN	_	_	8	clf	_	_
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	คดี	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+12	ทุจริต	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ก่อ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	สร้าง	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ศูนย์	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	ราชการ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	จังหวัด	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = pol-91
+# text = ตามรัฐธรรมนูญ นายกรัฐมนตรีจะดำรงตำแหน่งติดต่อกันเกิน 2 สมัยไม่ได้
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	รัฐธรรมนูญ	_	NOUN	_	_	5	obl	_	_
+3	นายกรัฐมนตรี	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ดำรง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ตำแหน่ง	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ติด	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+8	ต่อ	_	ADV	_	_	7	compound	_	SpaceAfter=No
+9	กัน	_	PRON	_	_	7	discourse	_	SpaceAfter=No
+10	เกิน	_	ADV	_	_	11	advmod	_	_
+11	2	_	NUM	_	_	12	nummod	_	_
+12	สมัย	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+13	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+14	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+
+# sent_id = pol-92
+# text = นางมาลัย ศรีทอง ประธานกลุ่มเกษตรกรชาวสวนยาง กล่าวว่า หากรัฐบาลไม่แก้ปัญหาราคายางภายในสิ้นเดือนนี้ กลุ่มของตนจะนำรถไถออกมาปิดถนนสายหลัก
+1	นาง	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	มาลัย	_	PROPN	_	_	1	flat	_	_
+3	ศรีทอง	_	PROPN	_	_	2	flat	_	_
+4	ประธาน	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	กลุ่ม	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	เกษตรกร	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	สวน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ยาง	_	NOUN	_	_	8	compound	_	_
+10	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	27	mark	_	_
+12	หาก	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+13	รัฐบาล	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	แก้	_	VERB	_	_	27	advcl	_	SpaceAfter=No
+16	ปัญหา	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ราคา	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	ยาง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ภายใน	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	สิ้น	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+21	เดือน	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	นี้	_	DET	_	_	21	det	_	_
+23	กลุ่ม	_	NOUN	_	_	27	nsubj	_	SpaceAfter=No
+24	ของ	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	ตน	_	PRON	_	_	23	nmod	_	SpaceAfter=No
+26	จะ	_	AUX	_	_	27	aux	_	SpaceAfter=No
+27	นำ	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+28	รถ	_	NOUN	_	_	27	obj	_	SpaceAfter=No
+29	ไถ	_	VERB	_	_	28	acl	_	SpaceAfter=No
+30	ออก	_	VERB	_	_	27	compound	_	SpaceAfter=No
+31	มา	_	VERB	_	_	30	compound	_	SpaceAfter=No
+32	ปิด	_	VERB	_	_	27	xcomp	_	SpaceAfter=No
+33	ถนน	_	NOUN	_	_	32	obj	_	SpaceAfter=No
+34	สาย	_	NOUN	_	_	33	clf	_	SpaceAfter=No
+35	หลัก	_	ADJ	_	_	33	amod	_	SpaceAfter=No
+
+# sent_id = pol-93
+# text = นายกฯ ลั่นไม่ยุบสภา
+1	นายก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ฯ	_	PUNCT	_	_	1	punct	_	_
+3	ลั่น	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	ยุบ	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+6	สภา	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+
+# sent_id = pol-94
+# text = ฝ่ายค้านจี้รัฐบาลเร่งแก้ปัญหาหมอกควันภาคเหนือ
+1	ฝ่าย	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ค้าน	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+3	จี้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	รัฐบาล	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เร่ง	_	VERB	_	_	3	xcomp	_	SpaceAfter=No
+6	แก้	_	VERB	_	_	5	xcomp	_	SpaceAfter=No
+7	ปัญหา	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	หมอก	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ควัน	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ภาค	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+11	เหนือ	_	PROPN	_	_	10	nmod	_	SpaceAfter=No
+
+# sent_id = pol-95
+# text = ประชาชนสามารถยื่นคำร้องคัดค้านผลการเลือกตั้งได้ภายใน 30 วัน นับจากวันประกาศผล
+1	ประชาชน	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สามารถ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ยื่น	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	คำ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ร้อง	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	คัดค้าน	_	VERB	_	_	4	acl	_	SpaceAfter=No
+7	ผล	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	เลือกตั้ง	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+11	ภายใน	_	ADP	_	_	13	case	_	_
+12	30	_	NUM	_	_	13	nummod	_	_
+13	วัน	_	NOUN	_	_	3	obl	_	_
+14	นับ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	จาก	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	วัน	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ประกาศ	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ผล	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = pol-96
+# text = ด้านโฆษกกระทรวงกลาโหมยืนยันว่า การซ้อมรบร่วมกับกองทัพโมรานาเป็นไปตามแผนที่วางไว้ตั้งแต่ปีที่แล้ว และไม่ได้มุ่งเป้าไปที่ประเทศใด
+1	ด้าน	_	NOUN	_	_	2	case	_	SpaceAfter=No
+2	โฆษก	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	กระทรวง	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	กลาโหม	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ยืน	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ยัน	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	16	mark	_	_
+8	การ	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+9	ซ้อม	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	รบ	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ร่วม	_	VERB	_	_	9	compound	_	SpaceAfter=No
+12	กับ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	กอง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	ทัพ	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	โมรานา	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+16	เป็น	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+17	ไป	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ตาม	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	แผน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+20	ที่	_	PRON	_	_	21	obj	_	SpaceAfter=No
+21	วาง	_	VERB	_	_	19	acl	_	SpaceAfter=No
+22	ไว้	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+23	ตั้งแต่	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	ปี	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+25	ที่	_	ADJ	_	_	24	amod	_	SpaceAfter=No
+26	แล้ว	_	ADV	_	_	25	advmod	_	_
+27	และ	_	CCONJ	_	_	30	cc	_	SpaceAfter=No
+28	ไม่	_	ADV	_	_	30	advmod	_	SpaceAfter=No
+29	ได้	_	AUX	_	_	30	aux	_	SpaceAfter=No
+30	มุ่ง	_	VERB	_	_	16	conj	_	SpaceAfter=No
+31	เป้า	_	NOUN	_	_	30	obj	_	SpaceAfter=No
+32	ไป	_	VERB	_	_	30	compound	_	SpaceAfter=No
+33	ที่	_	ADP	_	_	34	case	_	SpaceAfter=No
+34	ประเทศ	_	NOUN	_	_	32	obl	_	SpaceAfter=No
+35	ใด	_	DET	_	_	34	det	_	SpaceAfter=No
+
+# sent_id = pol-97
+# text = ผลการเลือกตั้งนายก อบจ. ในหลายจังหวัดสะท้อนให้เห็นว่าบ้านใหญ่ยังคงมีอิทธิพลทางการเมืองสูง
+1	ผล	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	เลือกตั้ง	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	นายก	_	NOUN	_	_	3	obj	_	_
+5	อบจ.	_	NOUN	_	_	4	nmod	_	_
+6	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+7	หลาย	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	จังหวัด	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+9	สะท้อน	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ให้	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+11	เห็น	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+12	ว่า	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+13	บ้าน	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+14	ใหญ่	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+15	ยัง	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+16	คง	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	มี	_	VERB	_	_	11	ccomp	_	SpaceAfter=No
+18	อิทธิพล	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ทาง	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	การเมือง	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+21	สูง	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+
+# sent_id = pol-98
+# text = ร่างงบประมาณฉบับนี้ให้ความสำคัญกับ 3 เรื่องหลัก คือ สาธารณสุข การศึกษา และโครงสร้างพื้นฐาน
+1	ร่าง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	งบ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ประมาณ	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ฉบับ	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+6	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ความ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	สำคัญ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	กับ	_	ADP	_	_	11	case	_	_
+10	3	_	NUM	_	_	11	nummod	_	_
+11	เรื่อง	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+12	หลัก	_	ADJ	_	_	11	amod	_	_
+13	คือ	_	SCONJ	_	_	14	mark	_	_
+14	สาธารณสุข	_	NOUN	_	_	11	nmod	_	_
+15	การ	_	NOUN	_	_	14	conj	_	SpaceAfter=No
+16	ศึกษา	_	VERB	_	_	15	acl	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	โครง	_	NOUN	_	_	14	conj	_	SpaceAfter=No
+19	สร้าง	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	พื้น	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+21	ฐาน	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+
+# sent_id = pol-99
+# text = เทศบาลตำบลบ้านโคกได้รับการยกฐานะจากสุขาภิบาลเมื่อปี พ.ศ. 2542 ปัจจุบันมีพื้นที่ประมาณ 12.5 ตารางกิโลเมตร และมีประชากรราว 9,800 คน
+1	เทศบาล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ตำบล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	บ้านโคก	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	รับ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+7	ยก	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ฐานะ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	จาก	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	สุขาภิบาล	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	เมื่อ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ปี	_	NOUN	_	_	7	obl	_	_
+13	พ.ศ.	_	NOUN	_	_	12	nmod	_	_
+14	2542	_	NUM	_	_	13	nummod	_	_
+15	ปัจจุบัน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+16	มี	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+17	พื้นที่	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ประมาณ	_	ADV	_	_	19	advmod	_	_
+19	12.5	_	NUM	_	_	17	nummod	_	_
+20	ตาราง	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+21	กิโลเมตร	_	NOUN	_	_	20	nmod	_	_
+22	และ	_	CCONJ	_	_	23	cc	_	SpaceAfter=No
+23	มี	_	VERB	_	_	16	conj	_	SpaceAfter=No
+24	ประชากร	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+25	ราว	_	ADV	_	_	26	advmod	_	_
+26	9,800	_	NUM	_	_	24	nummod	_	_
+27	คน	_	NOUN	_	_	26	clf	_	SpaceAfter=No
+
+# sent_id = pol-100
+# text = นายกรัฐมนตรีกล่าวปิดท้ายว่า รัฐบาลพร้อมรับฟังทุกความเห็น แต่จะไม่ยอมให้ผู้ใดใช้ความรุนแรงเพื่อกดดันรัฐบาลอย่างเด็ดขาด
+1	นายกรัฐมนตรี	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ปิด	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ท้าย	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	7	mark	_	_
+6	รัฐบาล	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+7	พร้อม	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+8	รับ	_	VERB	_	_	7	xcomp	_	SpaceAfter=No
+9	ฟัง	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ทุก	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ความเห็น	_	NOUN	_	_	8	obj	_	_
+12	แต่	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+13	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	ยอม	_	VERB	_	_	7	conj	_	SpaceAfter=No
+16	ให้	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+17	ผู้	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+18	ใด	_	DET	_	_	17	det	_	SpaceAfter=No
+19	ใช้	_	VERB	_	_	15	ccomp	_	SpaceAfter=No
+20	ความ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	รุนแรง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	เพื่อ	_	SCONJ	_	_	23	mark	_	SpaceAfter=No
+23	กด	_	VERB	_	_	19	advcl	_	SpaceAfter=No
+24	ดัน	_	VERB	_	_	23	compound	_	SpaceAfter=No
+25	รัฐบาล	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+26	อย่าง	_	PART	_	_	27	mark	_	SpaceAfter=No
+27	เด็ดขาด	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+
