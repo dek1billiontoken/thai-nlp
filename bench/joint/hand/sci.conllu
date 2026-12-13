@@ -1,0 +1,2418 @@
+# sent_id = sci-1
+# text = ไฟโตแพลงก์ตอน (phytoplankton) เป็นสิ่งมีชีวิตขนาดเล็กที่ลอยอยู่ในน้ำ และสามารถสังเคราะห์แสงได้เช่นเดียวกับพืช
+1	ไฟโตแพลงก์ตอน	_	NOUN	_	_	6	nsubj	_	_
+2	(	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	phytoplankton	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+4	)	_	PUNCT	_	_	3	punct	_	_
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	สิ่งมีชีวิต	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ขนาด	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	เล็ก	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+10	ลอย	_	VERB	_	_	6	acl	_	SpaceAfter=No
+11	อยู่	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	10	obl	_	_
+14	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+15	สามารถ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	สังเคราะห์	_	VERB	_	_	10	conj	_	SpaceAfter=No
+17	แสง	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ได้	_	AUX	_	_	16	aux	_	SpaceAfter=No
+19	เช่น	_	ADP	_	_	22	case	_	SpaceAfter=No
+20	เดียว	_	ADP	_	_	19	fixed	_	SpaceAfter=No
+21	กับ	_	ADP	_	_	19	fixed	_	SpaceAfter=No
+22	พืช	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = sci-2
+# text = เทศกาลโคมลอยจัดขึ้นในคืนวันเพ็ญเดือนสิบสอง โดยผู้คนจะปล่อยโคมกระดาษขึ้นสู่ท้องฟ้าเพื่อเป็นการบูชาพระพุทธเจ้า
+1	เทศ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	กาล	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	โคม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ลอย	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	คืน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+9	วัน	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	เพ็ญ	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	เดือน	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	สิบสอง	_	NUM	_	_	11	nummod	_	_
+13	โดย	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+14	ผู้คน	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ปล่อย	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+17	โคม	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	กระดาษ	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ขึ้น	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+20	สู่	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ท้องฟ้า	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+22	เพื่อ	_	SCONJ	_	_	24	mark	_	SpaceAfter=No
+23	เป็น	_	AUX	_	_	24	cop	_	SpaceAfter=No
+24	การ	_	NOUN	_	_	16	advcl	_	SpaceAfter=No
+25	บูชา	_	VERB	_	_	24	acl	_	SpaceAfter=No
+26	พระพุทธเจ้า	_	PROPN	_	_	25	obj	_	SpaceAfter=No
+
+# sent_id = sci-3
+# text = หน่วยประมวลผลกลาง (Central Processing Unit) หรือซีพียู ทำหน้าที่คำนวณและควบคุมการทำงานของคอมพิวเตอร์
+1	หน่วย	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	ประมวล	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ผล	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	กลาง	_	ADJ	_	_	1	amod	_	_
+5	(	_	PUNCT	_	_	6	punct	_	SpaceAfter=No
+6	Central	_	PROPN	_	_	1	appos	_	_
+7	Processing	_	PROPN	_	_	6	flat	_	_
+8	Unit	_	PROPN	_	_	6	flat	_	SpaceAfter=No
+9	)	_	PUNCT	_	_	6	punct	_	_
+10	หรือ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	ซีพียู	_	NOUN	_	_	1	conj	_	_
+12	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	หน้าที่	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	คำนวณ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	ควบคุม	_	VERB	_	_	14	conj	_	SpaceAfter=No
+17	การ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ทำ	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	งาน	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	คอมพิวเตอร์	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = sci-4
+# text = นกเงือกหัวแรดเป็นนกขนาดใหญ่ที่พบในป่าดิบชื้นของคาบสมุทรมลายู และมีโหนกสีแดงอยู่บนจะงอยปาก
+1	นก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	เงือก	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	หัว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	แรด	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	นก	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ขนาด	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ใหญ่	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	obj	_	SpaceAfter=No
+10	พบ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ป่า	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+13	ดิบ	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+14	ชื้น	_	ADJ	_	_	13	compound	_	SpaceAfter=No
+15	ของ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	คาบสมุทร	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+17	มลายู	_	PROPN	_	_	16	nmod	_	_
+18	และ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	มี	_	VERB	_	_	6	conj	_	SpaceAfter=No
+20	โหนก	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	สี	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	แดง	_	ADJ	_	_	21	amod	_	SpaceAfter=No
+23	อยู่	_	VERB	_	_	19	compound	_	SpaceAfter=No
+24	บน	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	จะงอย	_	NOUN	_	_	23	obl	_	SpaceAfter=No
+26	ปาก	_	NOUN	_	_	25	compound	_	SpaceAfter=No
+
+# sent_id = sci-5
+# text = ข้าวเหนียวมะม่วงเป็นขนมหวานที่นิยมรับประทานในฤดูร้อน ประกอบด้วยข้าวเหนียวมูนกะทิ มะม่วงสุก และงาคั่ว
+1	ข้าว	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เหนียว	_	ADJ	_	_	1	compound	_	SpaceAfter=No
+3	มะม่วง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	ขนม	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	หวาน	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+7	ที่	_	PRON	_	_	8	obj	_	SpaceAfter=No
+8	นิยม	_	VERB	_	_	5	acl	_	SpaceAfter=No
+9	รับประทาน	_	VERB	_	_	8	xcomp	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ฤดู	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	ร้อน	_	ADJ	_	_	11	amod	_	_
+13	ประกอบ	_	VERB	_	_	5	conj	_	SpaceAfter=No
+14	ด้วย	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ข้าว	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	เหนียว	_	ADJ	_	_	15	compound	_	SpaceAfter=No
+17	มูน	_	VERB	_	_	15	acl	_	SpaceAfter=No
+18	กะทิ	_	NOUN	_	_	17	obj	_	_
+19	มะม่วง	_	NOUN	_	_	15	conj	_	SpaceAfter=No
+20	สุก	_	ADJ	_	_	19	amod	_	_
+21	และ	_	CCONJ	_	_	22	cc	_	SpaceAfter=No
+22	งา	_	NOUN	_	_	15	conj	_	SpaceAfter=No
+23	คั่ว	_	VERB	_	_	22	acl	_	SpaceAfter=No
+
+# sent_id = sci-6
+# text = ตามความเชื่อของศาสนาฮินดู พระศิวะเป็นเทพเจ้าแห่งการทำลายล้างและการสร้างใหม่
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ความเชื่อ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ศาสนา	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+5	ฮินดู	_	PROPN	_	_	4	nmod	_	_
+6	พระ	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+7	ศิวะ	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+8	เป็น	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	เทพเจ้า	_	NOUN	_	_	0	root	_	SpaceAfter=No
+10	แห่ง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	การ	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	ทำลาย	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ล้าง	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	การ	_	NOUN	_	_	11	conj	_	SpaceAfter=No
+16	สร้าง	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ใหม่	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+
+# sent_id = sci-7
+# text = แบตเตอรี่ลิเทียมไอออนถูกใช้อย่างแพร่หลายในโทรศัพท์มือถือ เนื่องจากมีน้ำหนักเบาและเก็บประจุได้มาก
+1	แบตเตอรี่	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ลิเทียม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ไอออน	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ถูก	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	อย่าง	_	PART	_	_	7	mark	_	SpaceAfter=No
+7	แพร่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+8	หลาย	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	โทรศัพท์มือถือ	_	NOUN	_	_	5	obl	_	_
+11	เนื่องจาก	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	มี	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	หนัก	_	ADJ	_	_	13	compound	_	SpaceAfter=No
+15	เบา	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	เก็บ	_	VERB	_	_	12	conj	_	SpaceAfter=No
+18	ประจุ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	17	aux	_	SpaceAfter=No
+20	มาก	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+
+# sent_id = sci-8
+# text = ในปี ค.ศ. 1928 นักวิทยาศาสตร์ชาวสกอตแลนด์ได้ค้นพบเพนิซิลลิน ซึ่งเป็นยาปฏิชีวนะชนิดแรกของโลก
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	10	obl	_	_
+3	ค.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	1928	_	NUM	_	_	3	nummod	_	_
+5	นัก	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+6	วิทยาศาสตร์	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	สกอตแลนด์	_	PROPN	_	_	7	compound	_	SpaceAfter=No
+9	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ค้น	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	พบ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	เพนิซิลลิน	_	NOUN	_	_	10	obj	_	_
+13	ซึ่ง	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	15	cop	_	SpaceAfter=No
+15	ยา	_	NOUN	_	_	12	acl	_	SpaceAfter=No
+16	ปฏิชีวนะ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ชนิด	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+18	แรก	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	โลก	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = sci-9
+# text = หนังตะลุงเป็นการแสดงพื้นบ้านของภาคใต้ ที่ใช้ตัวหนังฉลุลวดลายประกอบกับแสงไฟและบทเจรจา
+1	หนัง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ตะลุง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	แสดง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	พื้น	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	บ้าน	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ภาค	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+10	ใต้	_	NOUN	_	_	9	nmod	_	_
+11	ที่	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	ใช้	_	VERB	_	_	4	acl	_	SpaceAfter=No
+13	ตัว	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	หนัง	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ฉลุ	_	VERB	_	_	13	acl	_	SpaceAfter=No
+16	ลวด	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ลาย	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ประกอบ	_	VERB	_	_	12	compound	_	SpaceAfter=No
+19	กับ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	แสง	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+21	ไฟ	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	และ	_	CCONJ	_	_	23	cc	_	SpaceAfter=No
+23	บท	_	NOUN	_	_	20	conj	_	SpaceAfter=No
+24	เจรจา	_	VERB	_	_	23	acl	_	SpaceAfter=No
+
+# sent_id = sci-10
+# text = ปะการังจะเกิดการฟอกขาวเมื่ออุณหภูมิของน้ำทะเลสูงขึ้นเกินกว่าระดับปกติเป็นเวลานาน
+1	ปะการัง	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	จะ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ฟอก	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ขาว	_	ADJ	_	_	5	compound	_	SpaceAfter=No
+7	เมื่อ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+8	อุณหภูมิ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	น้ำ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	ทะเล	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	สูง	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+13	ขึ้น	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+14	เกิน	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	กว่า	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ระดับ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ปกติ	_	ADJ	_	_	16	amod	_	SpaceAfter=No
+18	เป็น	_	VERB	_	_	12	advcl	_	SpaceAfter=No
+19	เวลา	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	นาน	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+
+# sent_id = sci-11
+# text = ภาษาไพทอน (Python) เป็นภาษาโปรแกรมระดับสูงที่ออกแบบให้อ่านง่าย และมีผู้ใช้งานจำนวนมากในงานด้านวิทยาการข้อมูล
+1	ภาษา	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ไพทอน	_	PROPN	_	_	1	nmod	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	Python	_	PROPN	_	_	2	appos	_	SpaceAfter=No
+5	)	_	PUNCT	_	_	4	punct	_	_
+6	เป็น	_	AUX	_	_	7	cop	_	SpaceAfter=No
+7	ภาษา	_	NOUN	_	_	0	root	_	SpaceAfter=No
+8	โปรแกรม	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ระดับ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	สูง	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	ที่	_	PRON	_	_	12	obj	_	SpaceAfter=No
+12	ออก	_	VERB	_	_	7	acl	_	SpaceAfter=No
+13	แบบ	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ให้	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+15	อ่าน	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+16	ง่าย	_	ADV	_	_	15	advmod	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	มี	_	VERB	_	_	7	conj	_	SpaceAfter=No
+19	ผู้	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ใช้	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	งาน	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	จำนวน	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+23	มาก	_	ADJ	_	_	22	amod	_	SpaceAfter=No
+24	ใน	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	งาน	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+26	ด้าน	_	NOUN	_	_	25	nmod	_	SpaceAfter=No
+27	วิทยาการ	_	NOUN	_	_	26	nmod	_	SpaceAfter=No
+28	ข้อมูล	_	NOUN	_	_	27	nmod	_	SpaceAfter=No
+
+# sent_id = sci-12
+# text = ช้างเอเชียมีใบหูเล็กกว่าช้างแอฟริกา และเพศเมียส่วนใหญ่ไม่มีงา
+1	ช้าง	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เอเชีย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ใบ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	หู	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	เล็ก	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+7	กว่า	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ช้าง	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	แอฟริกา	_	PROPN	_	_	8	nmod	_	_
+10	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+11	เพศ	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+12	เมีย	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ส่วน	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ใหญ่	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+15	ไม่	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	มี	_	VERB	_	_	3	conj	_	SpaceAfter=No
+17	งา	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+
+# sent_id = sci-13
+# text = พิธีบวชนาคเป็นประเพณีสำคัญของชาวพุทธในประเทศไทย ซึ่งชายที่มีอายุครบ 20 ปีจะเข้ารับการอุปสมบทเป็นพระภิกษุ
+1	พิธี	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	บวช	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	นาค	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	ประเพณี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	สำคัญ	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ชาว	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+9	พุทธ	_	PROPN	_	_	8	compound	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ประเทศ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+12	ไทย	_	PROPN	_	_	11	nmod	_	_
+13	ซึ่ง	_	SCONJ	_	_	22	mark	_	SpaceAfter=No
+14	ชาย	_	NOUN	_	_	22	nsubj	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+16	มี	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	อายุ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ครบ	_	ADV	_	_	19	advmod	_	_
+19	20	_	NUM	_	_	17	nummod	_	_
+20	ปี	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+21	จะ	_	AUX	_	_	22	aux	_	SpaceAfter=No
+22	เข้า	_	VERB	_	_	5	acl	_	SpaceAfter=No
+23	รับ	_	VERB	_	_	22	compound	_	SpaceAfter=No
+24	การ	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+25	อุปสมบท	_	VERB	_	_	24	acl	_	SpaceAfter=No
+26	เป็น	_	AUX	_	_	27	cop	_	SpaceAfter=No
+27	พระ	_	NOUN	_	_	25	xcomp	_	SpaceAfter=No
+28	ภิกษุ	_	NOUN	_	_	27	compound	_	SpaceAfter=No
+
+# sent_id = sci-14
+# text = ฟ้าแลบเกิดจากการคายประจุไฟฟ้าระหว่างก้อนเมฆกับพื้นดิน
+1	ฟ้า	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	แลบ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	จาก	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	การ	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+6	คาย	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ประจุ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ไฟฟ้า	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	ระหว่าง	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ก้อน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+11	เมฆ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	กับ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	พื้นดิน	_	NOUN	_	_	10	conj	_	SpaceAfter=No
+
+# sent_id = sci-15
+# text = เครื่องพิมพ์สามมิติ (3D printer) สร้างวัตถุโดยการพ่นวัสดุทีละชั้นตามแบบที่ออกแบบไว้ในคอมพิวเตอร์
+1	เครื่อง	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	พิมพ์	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	สาม	_	NUM	_	_	4	nummod	_	SpaceAfter=No
+4	มิติ	_	NOUN	_	_	1	nmod	_	_
+5	(	_	PUNCT	_	_	6	punct	_	SpaceAfter=No
+6	3D	_	NOUN	_	_	1	appos	_	_
+7	printer	_	NOUN	_	_	6	flat	_	SpaceAfter=No
+8	)	_	PUNCT	_	_	6	punct	_	_
+9	สร้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	วัตถุ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	โดย	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+13	พ่น	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	วัสดุ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ทีละ	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	ชั้น	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+17	ตาม	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	แบบ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+19	ที่	_	PRON	_	_	20	obj	_	SpaceAfter=No
+20	ออก	_	VERB	_	_	18	acl	_	SpaceAfter=No
+21	แบบ	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	ไว้	_	AUX	_	_	20	aux	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	คอมพิวเตอร์	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+
+# sent_id = sci-16
+# text = ต้มยำกุ้งมีรสเปรี้ยวและเผ็ด โดยมีส่วนผสมหลักคือ ตะไคร้ ข่า ใบมะกรูด และพริก
+1	ต้มยำ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	กุ้ง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	รส	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เปรี้ยว	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+6	และ	_	CCONJ	_	_	7	cc	_	SpaceAfter=No
+7	เผ็ด	_	ADJ	_	_	5	conj	_	_
+8	โดย	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+9	มี	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+10	ส่วนผสม	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	หลัก	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	คือ	_	AUX	_	_	13	cop	_	_
+13	ตะไคร้	_	NOUN	_	_	10	appos	_	_
+14	ข่า	_	NOUN	_	_	13	conj	_	_
+15	ใบ	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+16	มะกรูด	_	NOUN	_	_	15	nmod	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	พริก	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+
+# sent_id = sci-17
+# text = ดาวอังคารได้ชื่อว่าดาวเคราะห์สีแดง เพราะพื้นผิวมีออกไซด์ของเหล็กอยู่เป็นจำนวนมาก
+1	ดาว	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	อังคาร	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ชื่อ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ว่า	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ดาว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	เคราะห์	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	สี	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	แดง	_	ADJ	_	_	8	amod	_	_
+10	เพราะ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+11	พื้น	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+12	ผิว	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	มี	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+14	ออกไซด์	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ของ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เหล็ก	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+17	อยู่	_	VERB	_	_	13	compound	_	SpaceAfter=No
+18	เป็น	_	VERB	_	_	13	compound	_	SpaceAfter=No
+19	จำนวน	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	มาก	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+
+# sent_id = sci-18
+# text = กล้วยไม้สกุลนี้มีประมาณ 40 ชนิด และส่วนใหญ่พบในเขตภูเขาสูงทางภาคเหนือ
+1	กล้วยไม้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สกุล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	นี้	_	DET	_	_	2	det	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ประมาณ	_	ADV	_	_	6	advmod	_	_
+6	40	_	NUM	_	_	7	nummod	_	_
+7	ชนิด	_	NOUN	_	_	4	obj	_	_
+8	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+9	ส่วน	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	ใหญ่	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	พบ	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	เขต	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	ภู	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	เขา	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	สูง	_	ADJ	_	_	14	amod	_	SpaceAfter=No
+17	ทาง	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ภาค	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+19	เหนือ	_	PROPN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = sci-19
+# text = พระอุโบสถของวัดศรีมงคลสร้างขึ้นด้วยศิลปะล้านนา และมีจิตรกรรมฝาผนังที่เล่าเรื่องชาดก
+1	พระ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	อุโบสถ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	วัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ศรีมงคล	_	PROPN	_	_	4	nmod	_	SpaceAfter=No
+6	สร้าง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ขึ้น	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+8	ด้วย	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ศิลปะ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+10	ล้านนา	_	PROPN	_	_	9	nmod	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	มี	_	VERB	_	_	6	conj	_	SpaceAfter=No
+13	จิตรกรรม	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ฝา	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ผนัง	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	เล่า	_	VERB	_	_	13	acl	_	SpaceAfter=No
+18	เรื่อง	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ชาดก	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = sci-20
+# text = วัคซีนทำงานโดยกระตุ้นให้ระบบภูมิคุ้มกันสร้างแอนติบอดีขึ้นมาต่อต้านเชื้อโรค
+1	วัคซีน	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	งาน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	โดย	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+5	กระตุ้น	_	VERB	_	_	2	advcl	_	SpaceAfter=No
+6	ให้	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+7	ระบบ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+8	ภูมิ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	คุ้มกัน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	สร้าง	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+11	แอนติบอดี	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ขึ้น	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+13	มา	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+14	ต่อต้าน	_	VERB	_	_	10	compound	_	SpaceAfter=No
+15	เชื้อโรค	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+
+# sent_id = sci-21
+# text = โฟตอน (photon) คืออนุภาคมูลฐานของแสง ซึ่งไม่มีมวลและเคลื่อนที่ด้วยความเร็วประมาณ 300,000 กิโลเมตรต่อวินาที
+1	โฟตอน	_	NOUN	_	_	6	nsubj	_	_
+2	(	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	photon	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+4	)	_	PUNCT	_	_	3	punct	_	_
+5	คือ	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	อนุภาค	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	มูลฐาน	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	แสง	_	NOUN	_	_	6	nmod	_	_
+10	ซึ่ง	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+11	ไม่	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	มี	_	VERB	_	_	6	acl	_	SpaceAfter=No
+13	มวล	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	เคลื่อนที่	_	VERB	_	_	12	conj	_	SpaceAfter=No
+16	ด้วย	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ความ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	เร็ว	_	VERB	_	_	17	acl	_	SpaceAfter=No
+19	ประมาณ	_	ADV	_	_	20	advmod	_	_
+20	300,000	_	NUM	_	_	17	nummod	_	_
+21	กิโลเมตร	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+22	ต่อ	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	วินาที	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+
+# sent_id = sci-22
+# text = ผีเสื้อจะผ่านการเปลี่ยนแปลงรูปร่าง 4 ระยะ ได้แก่ ไข่ หนอน ดักแด้ และตัวเต็มวัย
+1	ผีเสื้อ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	จะ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ผ่าน	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เปลี่ยนแปลง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	รูป	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ร่าง	_	NOUN	_	_	6	compound	_	_
+8	4	_	NUM	_	_	4	nummod	_	_
+9	ระยะ	_	NOUN	_	_	8	clf	_	_
+10	ได้แก่	_	SCONJ	_	_	11	mark	_	_
+11	ไข่	_	NOUN	_	_	4	nmod	_	_
+12	หนอน	_	NOUN	_	_	11	conj	_	_
+13	ดักแด้	_	NOUN	_	_	11	conj	_	_
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	ตัว	_	NOUN	_	_	11	conj	_	SpaceAfter=No
+16	เต็ม	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	วัย	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+
+# sent_id = sci-23
+# text = ประเพณีสงกรานต์ตรงกับวันที่ 13 เมษายนของทุกปี และถือเป็นวันขึ้นปีใหม่ตามคติไทยโบราณ
+1	ประเพณี	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สงกรานต์	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ตรง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	กับ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	วัน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+6	ที่	_	PART	_	_	5	amod	_	_
+7	13	_	NUM	_	_	6	nummod	_	_
+8	เมษายน	_	NOUN	_	_	7	flat	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+10	ทุก	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ปี	_	NOUN	_	_	5	nmod	_	_
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	ถือ	_	VERB	_	_	3	conj	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	15	cop	_	SpaceAfter=No
+15	วัน	_	NOUN	_	_	13	xcomp	_	SpaceAfter=No
+16	ขึ้น	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ปี	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ใหม่	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+19	ตาม	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	คติ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+21	ไทย	_	PROPN	_	_	20	nmod	_	SpaceAfter=No
+22	โบราณ	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+
+# sent_id = sci-24
+# text = ในศาสนาคริสต์ เทศกาลอีสเตอร์ (Easter) เป็นการเฉลิมฉลองการฟื้นคืนชีพของพระเยซู
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ศาสนา	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+3	คริสต์	_	PROPN	_	_	2	nmod	_	_
+4	เทศ	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+5	กาล	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	อีสเตอร์	_	PROPN	_	_	4	nmod	_	_
+7	(	_	PUNCT	_	_	8	punct	_	SpaceAfter=No
+8	Easter	_	PROPN	_	_	6	appos	_	SpaceAfter=No
+9	)	_	PUNCT	_	_	8	punct	_	_
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	การ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+12	เฉลิม	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ฉลอง	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+15	ฟื้น	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	คืน	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ชีพ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	พระ	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+20	เยซู	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = sci-25
+# text = อัลกอริทึม (algorithm) หมายถึงลำดับขั้นตอนที่ชัดเจนสำหรับแก้ปัญหาหนึ่ง ๆ
+1	อัลกอริทึม	_	NOUN	_	_	5	nsubj	_	_
+2	(	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	algorithm	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+4	)	_	PUNCT	_	_	3	punct	_	_
+5	หมายถึง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ลำดับ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ขั้น	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ตอน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+10	ชัดเจน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+11	สำหรับ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	แก้	_	VERB	_	_	6	acl	_	SpaceAfter=No
+13	ปัญหา	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	หนึ่ง	_	DET	_	_	13	det	_	_
+15	ๆ	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+
+# sent_id = sci-26
+# text = เต่ามะเฟืองเป็นเต่าทะเลที่มีขนาดใหญ่ที่สุดในโลก โดยตัวเต็มวัยอาจยาวได้ถึง 2 เมตร
+1	เต่า	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	มะเฟือง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	เต่า	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	ทะเล	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	มี	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	ขนาด	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ใหญ่	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	ที่สุด	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	โลก	_	NOUN	_	_	7	obl	_	_
+13	โดย	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+14	ตัว	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+15	เต็ม	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	วัย	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	อาจ	_	AUX	_	_	18	aux	_	SpaceAfter=No
+18	ยาว	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	18	aux	_	SpaceAfter=No
+20	ถึง	_	ADP	_	_	22	case	_	_
+21	2	_	NUM	_	_	22	nummod	_	_
+22	เมตร	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+
+# sent_id = sci-27
+# text = ระบำดอกบัวเป็นนาฏศิลป์ที่นางสายสุนีย์ วงศ์ทอง ครูนาฏศิลป์ชาวขอนแก่น ประดิษฐ์ขึ้นในปี พ.ศ. 2510
+1	ระบำ	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ดอก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	บัว	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	นาฏศิลป์	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	14	obj	_	SpaceAfter=No
+7	นาง	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+8	สายสุนีย์	_	PROPN	_	_	7	nmod	_	_
+9	วงศ์ทอง	_	PROPN	_	_	8	flat	_	_
+10	ครู	_	NOUN	_	_	7	appos	_	SpaceAfter=No
+11	นาฏศิลป์	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	ชาว	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	ขอนแก่น	_	PROPN	_	_	12	compound	_	_
+14	ประดิษฐ์	_	VERB	_	_	5	acl	_	SpaceAfter=No
+15	ขึ้น	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ปี	_	NOUN	_	_	14	obl	_	_
+18	พ.ศ.	_	NOUN	_	_	17	nmod	_	_
+19	2510	_	NUM	_	_	18	nummod	_	SpaceAfter=No
+
+# sent_id = sci-28
+# text = กาแฟอาราบิกา (Arabica) ปลูกได้ดีในพื้นที่สูงกว่าระดับน้ำทะเล 1,000 เมตรขึ้นไป
+1	กาแฟ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	อาราบิกา	_	PROPN	_	_	1	nmod	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	Arabica	_	PROPN	_	_	2	appos	_	SpaceAfter=No
+5	)	_	PUNCT	_	_	4	punct	_	_
+6	ปลูก	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	6	aux	_	SpaceAfter=No
+8	ดี	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	พื้นที่	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+11	สูง	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	กว่า	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ระดับ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	น้ำ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ทะเล	_	NOUN	_	_	14	compound	_	_
+16	1,000	_	NUM	_	_	17	nummod	_	_
+17	เมตร	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+18	ขึ้น	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+19	ไป	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+
+# sent_id = sci-29
+# text = เมื่อน้ำได้รับความร้อนจนถึง 100 องศาเซลเซียส ก็จะเปลี่ยนสถานะจากของเหลวกลายเป็นไอ
+1	เมื่อ	_	SCONJ	_	_	3	mark	_	SpaceAfter=No
+2	น้ำ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+3	ได้	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+4	รับ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	ร้อน	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	จนถึง	_	ADP	_	_	9	case	_	_
+8	100	_	NUM	_	_	9	nummod	_	_
+9	องศา	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+10	เซลเซียส	_	PROPN	_	_	9	nmod	_	_
+11	ก็	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+12	จะ	_	AUX	_	_	13	aux	_	SpaceAfter=No
+13	เปลี่ยน	_	VERB	_	_	0	root	_	SpaceAfter=No
+14	สถานะ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	จาก	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ของ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+17	เหลว	_	ADJ	_	_	16	amod	_	SpaceAfter=No
+18	กลาย	_	VERB	_	_	13	compound	_	SpaceAfter=No
+19	เป็น	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ไอ	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+
+# sent_id = sci-30
+# text = ชาวมุสลิมจะถือศีลอดในเดือนรอมฎอน โดยงดรับประทานอาหารและดื่มน้ำตั้งแต่รุ่งอรุณจนถึงพระอาทิตย์ตก
+1	ชาว	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	มุสลิม	_	PROPN	_	_	1	compound	_	SpaceAfter=No
+3	จะ	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	ถือ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ศีล	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	อด	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ใน	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	เดือน	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+9	รอมฎอน	_	PROPN	_	_	8	nmod	_	_
+10	โดย	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+11	งด	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+12	รับประทาน	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	อาหาร	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	ดื่ม	_	VERB	_	_	12	conj	_	SpaceAfter=No
+16	น้ำ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ตั้งแต่	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	รุ่งอรุณ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+19	จนถึง	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	พระ	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+21	อาทิตย์	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	ตก	_	VERB	_	_	20	acl	_	SpaceAfter=No
+
+# sent_id = sci-31
+# text = ดร.สมพงษ์ ใจดี นักฟิสิกส์ชาวไทย กล่าวว่า "พลังงานแสงอาทิตย์จะเป็นแหล่งพลังงานหลักของประเทศในอนาคต"
+1	ดร.	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	สมพงษ์	_	PROPN	_	_	1	nmod	_	_
+3	ใจดี	_	PROPN	_	_	2	flat	_	_
+4	นัก	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	ฟิสิกส์	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ชาว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ไทย	_	PROPN	_	_	6	compound	_	_
+8	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ว่า	_	SCONJ	_	_	17	mark	_	_
+10	"	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+11	พลัง	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+12	งาน	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	แสง	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	อาทิตย์	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	17	aux	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	แหล่ง	_	NOUN	_	_	8	ccomp	_	SpaceAfter=No
+18	พลัง	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	งาน	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	หลัก	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+21	ของ	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	ประเทศ	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	อนาคต	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+25	"	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+
+# sent_id = sci-32
+# text = แผ่นดินไหวเกิดจากการเคลื่อนตัวของแผ่นเปลือกโลก ซึ่งปลดปล่อยพลังงานออกมาในรูปของคลื่นไหวสะเทือน
+1	แผ่น	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ดิน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ไหว	_	VERB	_	_	1	compound	_	SpaceAfter=No
+4	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	จาก	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	เคลื่อน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ตัว	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	แผ่น	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+11	เปลือก	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	โลก	_	NOUN	_	_	11	nmod	_	_
+13	ซึ่ง	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	ปลด	_	VERB	_	_	6	acl	_	SpaceAfter=No
+15	ปล่อย	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	พลัง	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	งาน	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ออก	_	VERB	_	_	14	compound	_	SpaceAfter=No
+19	มา	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ใน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	รูป	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+22	ของ	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	คลื่น	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+24	ไหว	_	VERB	_	_	23	acl	_	SpaceAfter=No
+25	สะเทือน	_	VERB	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = sci-33
+# text = ผ้าไหมมัดหมี่เป็นผ้าทอพื้นเมืองของภาคอีสาน ที่ทำลวดลายโดยการมัดเส้นด้ายก่อนนำไปย้อมสี
+1	ผ้า	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ไหม	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	มัด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	หมี่	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	ผ้า	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ทอ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	พื้น	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	เมือง	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ภาค	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+12	อีสาน	_	PROPN	_	_	11	nmod	_	_
+13	ที่	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	ทำ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+15	ลวด	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ลาย	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	โดย	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+19	มัด	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	เส้น	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	ด้าย	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	ก่อน	_	SCONJ	_	_	23	mark	_	SpaceAfter=No
+23	นำ	_	VERB	_	_	19	advcl	_	SpaceAfter=No
+24	ไป	_	VERB	_	_	23	compound	_	SpaceAfter=No
+25	ย้อม	_	VERB	_	_	23	compound	_	SpaceAfter=No
+26	สี	_	NOUN	_	_	25	obj	_	SpaceAfter=No
+
+# sent_id = sci-34
+# text = ปัญญาประดิษฐ์ (artificial intelligence) คือสาขาหนึ่งของวิทยาการคอมพิวเตอร์ที่มุ่งสร้างระบบให้คิดและเรียนรู้ได้คล้ายมนุษย์
+1	ปัญญา	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ประดิษฐ์	_	VERB	_	_	1	acl	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	artificial	_	NOUN	_	_	1	appos	_	_
+5	intelligence	_	NOUN	_	_	4	flat	_	SpaceAfter=No
+6	)	_	PUNCT	_	_	4	punct	_	_
+7	คือ	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	สาขา	_	NOUN	_	_	0	root	_	SpaceAfter=No
+9	หนึ่ง	_	DET	_	_	8	det	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	วิทยาการ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+12	คอมพิวเตอร์	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ที่	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	มุ่ง	_	VERB	_	_	8	acl	_	SpaceAfter=No
+15	สร้าง	_	VERB	_	_	14	xcomp	_	SpaceAfter=No
+16	ระบบ	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ให้	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+18	คิด	_	VERB	_	_	15	ccomp	_	SpaceAfter=No
+19	และ	_	CCONJ	_	_	20	cc	_	SpaceAfter=No
+20	เรียน	_	VERB	_	_	18	conj	_	SpaceAfter=No
+21	รู้	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	ได้	_	AUX	_	_	18	aux	_	SpaceAfter=No
+23	คล้าย	_	VERB	_	_	18	advcl	_	SpaceAfter=No
+24	มนุษย์	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+
+# sent_id = sci-35
+# text = ต้นโกงกางมีรากค้ำจุนที่แข็งแรง ช่วยยึดดินโคลนบริเวณชายฝั่งไม่ให้ถูกกัดเซาะ
+1	ต้น	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	โกงกาง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ราก	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ค้ำจุน	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	แข็งแรง	_	VERB	_	_	4	acl	_	_
+8	ช่วย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+9	ยึด	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ดิน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	โคลน	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	บริเวณ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	ชาย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ฝั่ง	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ไม่	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+16	ให้	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+17	ถูก	_	AUX	_	_	18	aux	_	SpaceAfter=No
+18	กัด	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+19	เซาะ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = sci-36
+# text = พระพุทธรูปปางมารวิชัยเป็นพระพุทธรูปที่พบมากที่สุดในประเทศไทย
+1	พระพุทธรูป	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ปาง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	มารวิชัย	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	พระพุทธรูป	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	obj	_	SpaceAfter=No
+7	พบ	_	VERB	_	_	5	acl	_	SpaceAfter=No
+8	มาก	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ที่สุด	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ประเทศ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+12	ไทย	_	PROPN	_	_	11	nmod	_	SpaceAfter=No
+
+# sent_id = sci-37
+# text = รถยนต์ไฟฟ้าใช้มอเตอร์แทนเครื่องยนต์สันดาปภายใน จึงไม่ปล่อยไอเสียออกสู่อากาศ
+1	รถ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ยนต์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ไฟฟ้า	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	มอเตอร์	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	แทน	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	เครื่อง	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ยนต์	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	สันดาป	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	ภายใน	_	ADV	_	_	9	advmod	_	_
+11	จึง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	ปล่อย	_	VERB	_	_	4	conj	_	SpaceAfter=No
+14	ไอ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	เสีย	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	ออก	_	VERB	_	_	13	compound	_	SpaceAfter=No
+17	สู่	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	อากาศ	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = sci-38
+# text = ปลาการ์ตูนอาศัยอยู่ร่วมกับดอกไม้ทะเล และไม่ได้รับอันตรายจากเข็มพิษของมัน
+1	ปลา	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	การ์ตูน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	อาศัย	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	อยู่	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ร่วม	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	กับ	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ดอกไม้	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	ทะเล	_	NOUN	_	_	7	nmod	_	_
+9	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+10	ไม่	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ได้	_	VERB	_	_	3	conj	_	SpaceAfter=No
+12	รับ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	อันตราย	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+14	จาก	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	เข็ม	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+16	พิษ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ของ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	มัน	_	PRON	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = sci-39
+# text = ขนมครกทำจากแป้งข้าวเจ้าผสมกับกะทิ แล้วหยอดลงในกระทะหลุมที่ตั้งไฟจนสุก
+1	ขนมครก	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	จาก	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	แป้ง	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+5	ข้าว	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	เจ้า	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ผสม	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	กับ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	กะทิ	_	NOUN	_	_	7	obl	_	_
+10	แล้ว	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	หยอด	_	VERB	_	_	2	conj	_	SpaceAfter=No
+12	ลง	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	กระทะ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	หลุม	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	17	obj	_	SpaceAfter=No
+17	ตั้ง	_	VERB	_	_	14	acl	_	SpaceAfter=No
+18	ไฟ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	จน	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+20	สุก	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+
+# sent_id = sci-40
+# text = ดาวหางประกอบด้วยน้ำแข็ง ฝุ่น และหิน เมื่อเข้าใกล้ดวงอาทิตย์จะเกิดหางที่ยาวหลายล้านกิโลเมตร
+1	ดาว	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	หาง	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ประกอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ด้วย	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	น้ำ	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+6	แข็ง	_	ADJ	_	_	5	compound	_	_
+7	ฝุ่น	_	NOUN	_	_	5	conj	_	_
+8	และ	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	หิน	_	NOUN	_	_	5	conj	_	_
+10	เมื่อ	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+11	เข้า	_	VERB	_	_	16	advcl	_	SpaceAfter=No
+12	ใกล้	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ดวง	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+14	อาทิตย์	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	เกิด	_	VERB	_	_	3	conj	_	SpaceAfter=No
+17	หาง	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ที่	_	PRON	_	_	19	nsubj	_	SpaceAfter=No
+19	ยาว	_	VERB	_	_	17	acl	_	SpaceAfter=No
+20	หลาย	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+21	ล้าน	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+22	กิโลเมตร	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+
+# sent_id = sci-41
+# text = ดีเอ็นเอ (DNA) เป็นโมเลกุลที่เก็บข้อมูลทางพันธุกรรมของสิ่งมีชีวิตเกือบทุกชนิด
+1	ดีเอ็นเอ	_	NOUN	_	_	6	nsubj	_	_
+2	(	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	DNA	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+4	)	_	PUNCT	_	_	3	punct	_	_
+5	เป็น	_	AUX	_	_	6	cop	_	SpaceAfter=No
+6	โมเลกุล	_	NOUN	_	_	0	root	_	SpaceAfter=No
+7	ที่	_	PRON	_	_	8	nsubj	_	SpaceAfter=No
+8	เก็บ	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	ข้อมูล	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ทาง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	พันธุกรรม	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	สิ่งมีชีวิต	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+14	เกือบ	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	ทุก	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	ชนิด	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+
+# sent_id = sci-42
+# text = กล้องโทรทรรศน์อวกาศถูกส่งขึ้นไปโคจรรอบโลกเพื่อหลีกเลี่ยงการรบกวนจากชั้นบรรยากาศ
+1	กล้อง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	โทรทรรศน์	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	อวกาศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ถูก	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ไป	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	โคจร	_	VERB	_	_	5	xcomp	_	SpaceAfter=No
+9	รอบ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	โลก	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	เพื่อ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	หลีกเลี่ยง	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	รบกวน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	จาก	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ชั้น	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	บรรยากาศ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = sci-43
+# text = ประเพณีแห่เทียนพรรษาของจังหวัดอุบลราชธานีจัดขึ้นทุกปีในช่วงเทศกาลเข้าพรรษา
+1	ประเพณี	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	แห่	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	เทียน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	พรรษา	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ของ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	อุบลราชธานี	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+8	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ขึ้น	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+10	ทุก	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	ปี	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	ใน	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ช่วง	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+14	เทศ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	กาล	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	เข้า	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	พรรษา	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+
+# sent_id = sci-44
+# text = นักชีววิทยาแบ่งสัตว์มีกระดูกสันหลังออกเป็น 5 กลุ่ม คือ ปลา สัตว์ครึ่งบกครึ่งน้ำ สัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยนม
+1	นัก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ชีววิทยา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แบ่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	สัตว์	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	มี	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	กระดูก	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	สันหลัง	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ออก	_	VERB	_	_	3	compound	_	SpaceAfter=No
+9	เป็น	_	VERB	_	_	8	compound	_	_
+10	5	_	NUM	_	_	11	nummod	_	_
+11	กลุ่ม	_	NOUN	_	_	9	obj	_	_
+12	คือ	_	SCONJ	_	_	13	mark	_	_
+13	ปลา	_	NOUN	_	_	11	appos	_	_
+14	สัตว์	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+15	ครึ่ง	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	บก	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ครึ่ง	_	NOUN	_	_	15	conj	_	SpaceAfter=No
+18	น้ำ	_	NOUN	_	_	17	nmod	_	_
+19	สัตว์	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+20	เลื้อย	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	คลาน	_	VERB	_	_	20	compound	_	_
+22	นก	_	NOUN	_	_	13	conj	_	_
+23	และ	_	CCONJ	_	_	24	cc	_	SpaceAfter=No
+24	สัตว์	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+25	เลี้ยง	_	VERB	_	_	24	acl	_	SpaceAfter=No
+26	ลูก	_	NOUN	_	_	25	obj	_	SpaceAfter=No
+27	ด้วย	_	ADP	_	_	28	case	_	SpaceAfter=No
+28	นม	_	NOUN	_	_	25	obl	_	SpaceAfter=No
+
+# sent_id = sci-45
+# text = โปรแกรมคอมพิวเตอร์ที่เขียนด้วยภาษาระดับสูงจะต้องถูกแปลเป็นภาษาเครื่องก่อนจึงจะทำงานได้
+1	โปรแกรม	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	คอมพิวเตอร์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ที่	_	PRON	_	_	4	obj	_	SpaceAfter=No
+4	เขียน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+5	ด้วย	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ภาษา	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	ระดับ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	สูง	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+9	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+10	ต้อง	_	AUX	_	_	12	aux	_	SpaceAfter=No
+11	ถูก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	แปล	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	เป็น	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	ภาษา	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	เครื่อง	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	ก่อน	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+17	จึง	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+18	จะ	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	ทำ	_	VERB	_	_	12	conj	_	SpaceAfter=No
+20	งาน	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	ได้	_	AUX	_	_	19	aux	_	SpaceAfter=No
+
+# sent_id = sci-46
+# text = ใบไม้ส่วนใหญ่มีสีเขียวเพราะมีคลอโรฟิลล์ (chlorophyll) ซึ่งดูดกลืนแสงสีแดงและสีน้ำเงินได้ดี
+1	ใบไม้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ใหญ่	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	สี	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	เขียว	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+7	เพราะ	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	มี	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+9	คลอโรฟิลล์	_	NOUN	_	_	8	obj	_	_
+10	(	_	PUNCT	_	_	11	punct	_	SpaceAfter=No
+11	chlorophyll	_	NOUN	_	_	9	appos	_	SpaceAfter=No
+12	)	_	PUNCT	_	_	11	punct	_	_
+13	ซึ่ง	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	ดูด	_	VERB	_	_	9	acl	_	SpaceAfter=No
+15	กลืน	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	แสง	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	สี	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	แดง	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+19	และ	_	CCONJ	_	_	20	cc	_	SpaceAfter=No
+20	สี	_	NOUN	_	_	17	conj	_	SpaceAfter=No
+21	น้ำ	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	เงิน	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+23	ได้	_	AUX	_	_	14	aux	_	SpaceAfter=No
+24	ดี	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+
+# sent_id = sci-47
+# text = แกงมัสมั่นได้รับอิทธิพลมาจากอาหารของชาวเปอร์เซีย และนิยมปรุงด้วยเนื้อไก่หรือเนื้อวัว
+1	แกง	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	มัสมั่น	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	รับ	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	อิทธิพล	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	มา	_	VERB	_	_	3	compound	_	SpaceAfter=No
+7	จาก	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	อาหาร	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+9	ของ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ชาว	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	เปอร์เซีย	_	PROPN	_	_	10	compound	_	_
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	นิยม	_	VERB	_	_	3	conj	_	SpaceAfter=No
+14	ปรุง	_	VERB	_	_	13	xcomp	_	SpaceAfter=No
+15	ด้วย	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เนื้อ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ไก่	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	หรือ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	เนื้อ	_	NOUN	_	_	16	conj	_	SpaceAfter=No
+20	วัว	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = sci-48
+# text = ตามคัมภีร์ของศาสนาพุทธ เจ้าชายสิทธัตถะทรงออกผนวชเมื่อมีพระชนมายุ 29 พรรษา
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	คัมภีร์	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ศาสนา	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+5	พุทธ	_	PROPN	_	_	4	nmod	_	_
+6	เจ้า	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+7	ชาย	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	สิทธัตถะ	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+9	ทรง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ผนวช	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	เมื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	มี	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+14	พระชนมายุ	_	NOUN	_	_	13	obj	_	_
+15	29	_	NUM	_	_	14	nummod	_	_
+16	พรรษา	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = sci-49
+# text = ภูเขาไฟจะปะทุเมื่อแรงดันของแมกมาใต้เปลือกโลกสูงจนหินที่ปิดอยู่ด้านบนรับไม่ไหว
+1	ภู	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	เขา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ไฟ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ปะทุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เมื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+7	แรงดัน	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	แมกมา	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	ใต้	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	เปลือก	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	โลก	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	สูง	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+14	จน	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+15	หิน	_	NOUN	_	_	21	nsubj	_	SpaceAfter=No
+16	ที่	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	ปิด	_	VERB	_	_	15	acl	_	SpaceAfter=No
+18	อยู่	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ด้าน	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+20	บน	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+21	รับ	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+22	ไม่	_	ADV	_	_	23	advmod	_	SpaceAfter=No
+23	ไหว	_	VERB	_	_	21	compound	_	SpaceAfter=No
+
+# sent_id = sci-50
+# text = เซลล์แสงอาทิตย์ (solar cell) ทำหน้าที่เปลี่ยนพลังงานแสงให้เป็นพลังงานไฟฟ้าโดยตรง
+1	เซลล์	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	แสง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	อาทิตย์	_	NOUN	_	_	2	compound	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	solar	_	NOUN	_	_	1	appos	_	_
+6	cell	_	NOUN	_	_	5	flat	_	SpaceAfter=No
+7	)	_	PUNCT	_	_	5	punct	_	_
+8	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	หน้าที่	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	เปลี่ยน	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	พลัง	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	งาน	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	แสง	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ให้	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+15	เป็น	_	AUX	_	_	16	cop	_	SpaceAfter=No
+16	พลัง	_	NOUN	_	_	10	xcomp	_	SpaceAfter=No
+17	งาน	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ไฟฟ้า	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+19	โดย	_	PART	_	_	20	mark	_	SpaceAfter=No
+20	ตรง	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+
+# sent_id = sci-51
+# text = ตุ๊กแกสามารถเกาะผนังได้ด้วยขนขนาดเล็กจำนวนมหาศาลที่อยู่ใต้ฝ่าเท้า
+1	ตุ๊กแก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สามารถ	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	เกาะ	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ผนัง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ได้	_	AUX	_	_	3	aux	_	SpaceAfter=No
+6	ด้วย	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ขน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+8	ขนาด	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	เล็ก	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	จำนวน	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+11	มหาศาล	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	อยู่	_	VERB	_	_	7	acl	_	SpaceAfter=No
+14	ใต้	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ฝ่า	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	เท้า	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+
+# sent_id = sci-52
+# text = เครื่องดนตรีไทยแบ่งออกเป็น 4 ประเภท ได้แก่ เครื่องดีด เครื่องสี เครื่องตี และเครื่องเป่า
+1	เครื่อง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ดนตรี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+4	แบ่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ออก	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	เป็น	_	VERB	_	_	5	compound	_	_
+7	4	_	NUM	_	_	8	nummod	_	_
+8	ประเภท	_	NOUN	_	_	6	obj	_	_
+9	ได้แก่	_	SCONJ	_	_	10	mark	_	_
+10	เครื่อง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	ดีด	_	VERB	_	_	10	acl	_	_
+12	เครื่อง	_	NOUN	_	_	10	conj	_	SpaceAfter=No
+13	สี	_	VERB	_	_	12	acl	_	_
+14	เครื่อง	_	NOUN	_	_	10	conj	_	SpaceAfter=No
+15	ตี	_	VERB	_	_	14	acl	_	_
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	เครื่อง	_	NOUN	_	_	10	conj	_	SpaceAfter=No
+18	เป่า	_	VERB	_	_	17	acl	_	SpaceAfter=No
+
+# sent_id = sci-53
+# text = ศาสตราจารย์มาลินี ศรีสุข แห่งมหาวิทยาลัยเชียงราย ระบุว่า กบชนิดใหม่ที่พบนี้มีลำตัวยาวไม่ถึง 2 เซนติเมตร
+1	ศาสตราจารย์	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	มาลินี	_	PROPN	_	_	1	nmod	_	_
+3	ศรีสุข	_	PROPN	_	_	2	flat	_	_
+4	แห่ง	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	มหา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	วิทยา	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ลัย	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	เชียงราย	_	PROPN	_	_	5	nmod	_	_
+9	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ว่า	_	SCONJ	_	_	17	mark	_	_
+11	กบ	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+12	ชนิด	_	NOUN	_	_	11	clf	_	SpaceAfter=No
+13	ใหม่	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	15	obj	_	SpaceAfter=No
+15	พบ	_	VERB	_	_	11	acl	_	SpaceAfter=No
+16	นี้	_	DET	_	_	11	det	_	SpaceAfter=No
+17	มี	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+18	ลำ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ตัว	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	ยาว	_	VERB	_	_	18	acl	_	SpaceAfter=No
+21	ไม่	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+22	ถึง	_	VERB	_	_	20	compound	_	_
+23	2	_	NUM	_	_	24	nummod	_	_
+24	เซนติเมตร	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+
+# sent_id = sci-54
+# text = อินซูลินเป็นฮอร์โมนที่ผลิตจากตับอ่อน และทำหน้าที่ควบคุมระดับน้ำตาลในเลือด
+1	อินซูลิน	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	ฮอร์โมน	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	PRON	_	_	5	obj	_	SpaceAfter=No
+5	ผลิต	_	VERB	_	_	3	acl	_	SpaceAfter=No
+6	จาก	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ตับ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	อ่อน	_	ADJ	_	_	7	amod	_	_
+9	และ	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+10	ทำ	_	VERB	_	_	3	conj	_	SpaceAfter=No
+11	หน้าที่	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ควบคุม	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ระดับ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	น้ำตาล	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เลือด	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = sci-55
+# text = ในช่วงฤดูฝน ปลาหลายชนิดจะว่ายทวนน้ำขึ้นไปวางไข่ในบริเวณต้นน้ำ
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ช่วง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+3	ฤดู	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ฝน	_	NOUN	_	_	3	nmod	_	_
+5	ปลา	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+6	หลาย	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ชนิด	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+8	จะ	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	ว่าย	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ทวน	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	น้ำ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ขึ้น	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+13	ไป	_	VERB	_	_	9	compound	_	SpaceAfter=No
+14	วาง	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ไข่	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	บริเวณ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+18	ต้น	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	น้ำ	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = sci-56
+# text = โคมไฟฟ้าแบบหลอดแอลอีดี (LED) ใช้พลังงานน้อยกว่าหลอดไส้หลายเท่า และมีอายุการใช้งานยาวนานกว่า
+1	โคม	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ไฟฟ้า	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แบบ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	หลอด	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	แอลอีดี	_	NOUN	_	_	4	nmod	_	_
+6	(	_	PUNCT	_	_	7	punct	_	SpaceAfter=No
+7	LED	_	NOUN	_	_	5	appos	_	SpaceAfter=No
+8	)	_	PUNCT	_	_	7	punct	_	_
+9	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	พลัง	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	งาน	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	น้อย	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+13	กว่า	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	หลอด	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+15	ไส้	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	หลาย	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+17	เท่า	_	NOUN	_	_	9	obl	_	_
+18	และ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+19	มี	_	VERB	_	_	9	conj	_	SpaceAfter=No
+20	อายุ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	การ	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	ใช้	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	งาน	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	ยาวนาน	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+25	กว่า	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+
+# sent_id = sci-57
+# text = เทศกาลกินเจของชาวจีนในภูเก็ตจัดขึ้นเป็นเวลา 9 วันในเดือน 9 ตามปฏิทินจันทรคติ
+1	เทศ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	กาล	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	กิน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	เจ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ของ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ชาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	จีน	_	PROPN	_	_	6	compound	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	ภูเก็ต	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+10	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ขึ้น	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+12	เป็น	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+13	เวลา	_	NOUN	_	_	12	obj	_	_
+14	9	_	NUM	_	_	13	nummod	_	_
+15	วัน	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	เดือน	_	NOUN	_	_	10	obl	_	_
+18	9	_	NUM	_	_	17	nummod	_	_
+19	ตาม	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ปฏิทิน	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+21	จันทรคติ	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+
+# sent_id = sci-58
+# text = รหัสผ่านที่ปลอดภัยควรมีความยาวอย่างน้อย 12 ตัวอักษร และประกอบด้วยตัวอักษร ตัวเลข และสัญลักษณ์
+1	รหัส	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ผ่าน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ที่	_	PRON	_	_	4	nsubj	_	SpaceAfter=No
+4	ปลอด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+5	ภัย	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ควร	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ความ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ยาว	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	อย่าง	_	PART	_	_	11	mark	_	SpaceAfter=No
+11	น้อย	_	ADV	_	_	12	advmod	_	_
+12	12	_	NUM	_	_	8	nummod	_	_
+13	ตัว	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	อักษร	_	NOUN	_	_	13	compound	_	_
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	ประกอบ	_	VERB	_	_	7	conj	_	SpaceAfter=No
+17	ด้วย	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ตัว	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	อักษร	_	NOUN	_	_	18	compound	_	_
+20	ตัว	_	NOUN	_	_	18	conj	_	SpaceAfter=No
+21	เลข	_	NOUN	_	_	20	compound	_	_
+22	และ	_	CCONJ	_	_	23	cc	_	SpaceAfter=No
+23	สัญลักษณ์	_	NOUN	_	_	18	conj	_	SpaceAfter=No
+
+# sent_id = sci-59
+# text = หมีแพนด้ายักษ์กินไผ่เป็นอาหารหลัก แม้ว่าระบบย่อยอาหารของมันจะเหมือนกับสัตว์กินเนื้อ
+1	หมี	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	แพนด้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ยักษ์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	กิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ไผ่	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	เป็น	_	AUX	_	_	7	cop	_	SpaceAfter=No
+7	อาหาร	_	NOUN	_	_	4	xcomp	_	SpaceAfter=No
+8	หลัก	_	ADJ	_	_	7	amod	_	_
+9	แม้ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+10	ระบบ	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+11	ย่อย	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	อาหาร	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	มัน	_	PRON	_	_	10	nmod	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	เหมือน	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+17	กับ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	สัตว์	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	กิน	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	เนื้อ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+
+# sent_id = sci-60
+# text = สถาปัตยกรรมแบบโกธิก (Gothic) มีลักษณะเด่นคือหลังคาแหลมสูง หน้าต่างกระจกสี และค้ำยันแบบลอย
+1	สถาปัตยกรรม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	แบบ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	โกธิก	_	PROPN	_	_	2	nmod	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	Gothic	_	PROPN	_	_	3	appos	_	SpaceAfter=No
+6	)	_	PUNCT	_	_	5	punct	_	_
+7	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ลักษณะ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เด่น	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	คือ	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	หลังคา	_	NOUN	_	_	8	appos	_	SpaceAfter=No
+12	แหลม	_	ADJ	_	_	11	amod	_	SpaceAfter=No
+13	สูง	_	ADJ	_	_	11	amod	_	_
+14	หน้าต่าง	_	NOUN	_	_	11	conj	_	SpaceAfter=No
+15	กระจก	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	สี	_	NOUN	_	_	15	compound	_	_
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	ค้ำยัน	_	NOUN	_	_	11	conj	_	SpaceAfter=No
+19	แบบ	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	ลอย	_	VERB	_	_	19	acl	_	SpaceAfter=No
+
+# sent_id = sci-61
+# text = ไวรัสเป็นจุลชีพที่ไม่สามารถเพิ่มจำนวนได้ด้วยตัวเอง จึงต้องอาศัยเซลล์ของสิ่งมีชีวิตอื่นในการแบ่งตัว
+1	ไวรัส	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	จุลชีพ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+5	ไม่	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+6	สามารถ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เพิ่ม	_	VERB	_	_	3	acl	_	SpaceAfter=No
+8	จำนวน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ได้	_	AUX	_	_	7	aux	_	SpaceAfter=No
+10	ด้วย	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ตัวเอง	_	PRON	_	_	7	obl	_	_
+12	จึง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+13	ต้อง	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	อาศัย	_	VERB	_	_	3	conj	_	SpaceAfter=No
+15	เซลล์	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ของ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	สิ่งมีชีวิต	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+18	อื่น	_	DET	_	_	17	det	_	SpaceAfter=No
+19	ใน	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+21	แบ่ง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ตัว	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+
+# sent_id = sci-62
+# text = โทมัส เอดิสัน (ค.ศ. 1847-1931) เป็นนักประดิษฐ์ชาวอเมริกันที่จดสิทธิบัตรไว้มากกว่า 1,000 รายการ
+1	โทมัส	_	PROPN	_	_	10	nsubj	_	_
+2	เอดิสัน	_	PROPN	_	_	1	flat	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	ค.ศ.	_	NOUN	_	_	1	nmod	_	_
+5	1847	_	NUM	_	_	4	nummod	_	SpaceAfter=No
+6	-	_	PUNCT	_	_	7	punct	_	SpaceAfter=No
+7	1931	_	NUM	_	_	5	flat	_	SpaceAfter=No
+8	)	_	PUNCT	_	_	4	punct	_	_
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	นัก	_	NOUN	_	_	0	root	_	SpaceAfter=No
+11	ประดิษฐ์	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ชาว	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	อเมริกัน	_	PROPN	_	_	12	compound	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+15	จด	_	VERB	_	_	10	acl	_	SpaceAfter=No
+16	สิทธิบัตร	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ไว้	_	AUX	_	_	15	aux	_	SpaceAfter=No
+18	มาก	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+19	กว่า	_	ADV	_	_	18	advmod	_	_
+20	1,000	_	NUM	_	_	21	nummod	_	_
+21	รายการ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+
+# sent_id = sci-63
+# text = พระธาตุเป็นสิ่งก่อสร้างทางศาสนาที่ใช้บรรจุพระบรมสารีริกธาตุหรือวัตถุมงคลอื่น ๆ
+1	พระธาตุ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	สิ่งก่อสร้าง	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ทาง	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ศาสนา	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	obj	_	SpaceAfter=No
+7	ใช้	_	VERB	_	_	3	acl	_	SpaceAfter=No
+8	บรรจุ	_	VERB	_	_	7	xcomp	_	SpaceAfter=No
+9	พระบรมสารีริกธาตุ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	หรือ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	วัตถุ	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+12	มงคล	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	อื่น	_	DET	_	_	11	det	_	_
+14	ๆ	_	PUNCT	_	_	13	punct	_	SpaceAfter=No
+
+# sent_id = sci-64
+# text = นกกระจอกเทศวิ่งได้เร็วถึง 70 กิโลเมตรต่อชั่วโมง แต่ไม่สามารถบินได้เพราะปีกมีขนาดเล็กเกินไป
+1	นก	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กระจอก	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เทศ	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	วิ่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+6	เร็ว	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+7	ถึง	_	ADP	_	_	9	case	_	_
+8	70	_	NUM	_	_	9	nummod	_	_
+9	กิโลเมตร	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+10	ต่อ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ชั่วโมง	_	NOUN	_	_	9	nmod	_	_
+12	แต่	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+13	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+14	สามารถ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	บิน	_	VERB	_	_	4	conj	_	SpaceAfter=No
+16	ได้	_	AUX	_	_	15	aux	_	SpaceAfter=No
+17	เพราะ	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+18	ปีก	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+19	มี	_	VERB	_	_	15	advcl	_	SpaceAfter=No
+20	ขนาด	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	เล็ก	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+22	เกินไป	_	ADV	_	_	21	advmod	_	SpaceAfter=No
+
+# sent_id = sci-65
+# text = ระบบปฏิบัติการ (operating system) เป็นซอฟต์แวร์ที่จัดการทรัพยากรของเครื่อง เช่น หน่วยความจำ หน่วยประมวลผล และอุปกรณ์ต่อพ่วง
+1	ระบบ	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	ปฏิบัติ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	operating	_	NOUN	_	_	1	appos	_	_
+6	system	_	NOUN	_	_	5	flat	_	SpaceAfter=No
+7	)	_	PUNCT	_	_	5	punct	_	_
+8	เป็น	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	ซอฟต์แวร์	_	NOUN	_	_	0	root	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	จัดการ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+12	ทรัพยากร	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	เครื่อง	_	NOUN	_	_	12	nmod	_	_
+15	เช่น	_	PART	_	_	16	mark	_	_
+16	หน่วย	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+17	ความ	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	จำ	_	VERB	_	_	17	acl	_	_
+19	หน่วย	_	NOUN	_	_	16	conj	_	SpaceAfter=No
+20	ประมวล	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	ผล	_	NOUN	_	_	20	obj	_	_
+22	และ	_	CCONJ	_	_	23	cc	_	SpaceAfter=No
+23	อุปกรณ์	_	NOUN	_	_	16	conj	_	SpaceAfter=No
+24	ต่อ	_	VERB	_	_	23	acl	_	SpaceAfter=No
+25	พ่วง	_	VERB	_	_	24	compound	_	SpaceAfter=No
+
+# sent_id = sci-66
+# text = ส้มตำมีต้นกำเนิดจากภาคตะวันออกเฉียงเหนือ และมักรับประทานคู่กับข้าวเหนียวและไก่ย่าง
+1	ส้ม	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ตำ	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ต้น	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	กำเนิด	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	จาก	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ภาค	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	ตะวันออกเฉียงเหนือ	_	NOUN	_	_	7	nmod	_	_
+9	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+10	มัก	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	รับประทาน	_	VERB	_	_	3	conj	_	SpaceAfter=No
+12	คู่	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	กับ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ข้าว	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	เหนียว	_	ADJ	_	_	14	compound	_	SpaceAfter=No
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	ไก่	_	NOUN	_	_	14	conj	_	SpaceAfter=No
+18	ย่าง	_	VERB	_	_	17	acl	_	SpaceAfter=No
+
+# sent_id = sci-67
+# text = ลมมรสุมตะวันตกเฉียงใต้จะพัดพาความชื้นจากมหาสมุทรอินเดียเข้าสู่ประเทศไทยในช่วงเดือนพฤษภาคมถึงตุลาคม
+1	ลม	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	มรสุม	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ตะวันตกเฉียงใต้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จะ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	พัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	พา	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	ความ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+8	ชื้น	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	จาก	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	มหาสมุทร	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+11	อินเดีย	_	PROPN	_	_	10	nmod	_	SpaceAfter=No
+12	เข้า	_	VERB	_	_	5	compound	_	SpaceAfter=No
+13	สู่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ประเทศ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ไทย	_	PROPN	_	_	14	nmod	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ช่วง	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+18	เดือน	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	พฤษภาคม	_	PROPN	_	_	18	nmod	_	SpaceAfter=No
+20	ถึง	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	ตุลาคม	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = sci-68
+# text = โขนเป็นนาฏกรรมชั้นสูงของไทยที่ผู้แสดงต้องสวมหัวโขน และมักแสดงเรื่องรามเกียรติ์
+1	โขน	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	นาฏกรรม	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ชั้น	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	สูง	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+6	ของ	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ไทย	_	PROPN	_	_	3	nmod	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	12	obl	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+10	แสดง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ต้อง	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	สวม	_	VERB	_	_	3	acl	_	SpaceAfter=No
+13	หัว	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	โขน	_	NOUN	_	_	13	compound	_	_
+15	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+16	มัก	_	AUX	_	_	17	aux	_	SpaceAfter=No
+17	แสดง	_	VERB	_	_	3	conj	_	SpaceAfter=No
+18	เรื่อง	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	รามเกียรติ์	_	PROPN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = sci-69
+# text = ต้นไม้ดูดซับก๊าซคาร์บอนไดออกไซด์จากอากาศ แล้วปล่อยออกซิเจนออกมาในกระบวนการสังเคราะห์ด้วยแสง
+1	ต้นไม้	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ดูด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ซับ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ก๊าซ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+5	คาร์บอนไดออกไซด์	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	จาก	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	อากาศ	_	NOUN	_	_	2	obl	_	_
+8	แล้ว	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	ปล่อย	_	VERB	_	_	2	conj	_	SpaceAfter=No
+10	ออกซิเจน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ออก	_	VERB	_	_	9	compound	_	SpaceAfter=No
+12	มา	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	กระบวน	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+15	การ	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	สังเคราะห์	_	VERB	_	_	14	acl	_	SpaceAfter=No
+17	ด้วย	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	แสง	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = sci-70
+# text = ตามตำนานพื้นบ้าน บั้งไฟถูกจุดขึ้นฟ้าเพื่อขอฝนจากพญาแถน ก่อนเริ่มฤดูทำนา
+1	ตาม	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ตำนาน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+3	พื้น	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	บ้าน	_	NOUN	_	_	3	compound	_	_
+5	บั้ง	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+6	ไฟ	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ถูก	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	จุด	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ขึ้น	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ฟ้า	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	เพื่อ	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	ขอ	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+13	ฝน	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	จาก	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	พญา	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+16	แถน	_	PROPN	_	_	15	nmod	_	_
+17	ก่อน	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+18	เริ่ม	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+19	ฤดู	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ทำ	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	นา	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+
+# sent_id = sci-71
+# text = ในปี ค.ศ. 1969 นักบินอวกาศ 2 คนได้ลงเหยียบพื้นผิวดวงจันทร์เป็นครั้งแรก
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	11	obl	_	_
+3	ค.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	1969	_	NUM	_	_	3	nummod	_	_
+5	นัก	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	บิน	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	อวกาศ	_	NOUN	_	_	5	nmod	_	_
+8	2	_	NUM	_	_	5	nummod	_	_
+9	คน	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	ได้	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	ลง	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	เหยียบ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	พื้น	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ผิว	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ดวงจันทร์	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	เป็น	_	AUX	_	_	17	cop	_	SpaceAfter=No
+17	ครั้ง	_	NOUN	_	_	11	advcl	_	SpaceAfter=No
+18	แรก	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = sci-72
+# text = ยางพาราเป็นพืชเศรษฐกิจที่สำคัญของภาคใต้ โดยน้ำยางที่กรีดได้จะถูกนำไปแปรรูปเป็นยางแผ่น
+1	ยางพารา	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	พืช	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	เศรษฐกิจ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ที่	_	PRON	_	_	6	nsubj	_	SpaceAfter=No
+6	สำคัญ	_	VERB	_	_	3	acl	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ภาค	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+9	ใต้	_	NOUN	_	_	8	nmod	_	_
+10	โดย	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+11	น้ำ	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+12	ยาง	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ที่	_	PRON	_	_	14	obj	_	SpaceAfter=No
+14	กรีด	_	VERB	_	_	11	acl	_	SpaceAfter=No
+15	ได้	_	AUX	_	_	14	aux	_	SpaceAfter=No
+16	จะ	_	AUX	_	_	18	aux	_	SpaceAfter=No
+17	ถูก	_	AUX	_	_	18	aux	_	SpaceAfter=No
+18	นำ	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+19	ไป	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	แปรรูป	_	VERB	_	_	18	compound	_	SpaceAfter=No
+21	เป็น	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	ยาง	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	แผ่น	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+
+# sent_id = sci-73
+# text = การเข้ารหัส (encryption) คือการแปลงข้อมูลให้อยู่ในรูปแบบที่ผู้อื่นอ่านไม่ออก หากไม่มีกุญแจสำหรับถอดรหัส
+1	การ	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	เข้า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	รหัส	_	NOUN	_	_	2	obj	_	_
+4	(	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	encryption	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+6	)	_	PUNCT	_	_	5	punct	_	_
+7	คือ	_	AUX	_	_	8	cop	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+9	แปลง	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ข้อมูล	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ให้	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	อยู่	_	VERB	_	_	9	ccomp	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	รูปแบบ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	18	obj	_	SpaceAfter=No
+16	ผู้	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+17	อื่น	_	DET	_	_	16	det	_	SpaceAfter=No
+18	อ่าน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+19	ไม่	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	ออก	_	VERB	_	_	18	compound	_	_
+21	หาก	_	SCONJ	_	_	23	mark	_	SpaceAfter=No
+22	ไม่	_	ADV	_	_	23	advmod	_	SpaceAfter=No
+23	มี	_	VERB	_	_	18	advcl	_	SpaceAfter=No
+24	กุญแจ	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+25	สำหรับ	_	SCONJ	_	_	26	mark	_	SpaceAfter=No
+26	ถอด	_	VERB	_	_	24	acl	_	SpaceAfter=No
+27	รหัส	_	NOUN	_	_	26	obj	_	SpaceAfter=No
+
+# sent_id = sci-74
+# text = ฉลามวาฬเป็นปลาที่ใหญ่ที่สุดในโลก แต่กินเพียงแพลงก์ตอนและปลาตัวเล็ก ๆ เป็นอาหาร
+1	ฉลาม	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	วาฬ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	ปลา	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	ที่	_	PRON	_	_	6	nsubj	_	SpaceAfter=No
+6	ใหญ่	_	ADJ	_	_	4	acl	_	SpaceAfter=No
+7	ที่สุด	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	โลก	_	NOUN	_	_	6	obl	_	_
+10	แต่	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+11	กิน	_	VERB	_	_	4	conj	_	SpaceAfter=No
+12	เพียง	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	แพลงก์ตอน	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	ปลา	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+16	ตัว	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	เล็ก	_	ADJ	_	_	15	amod	_	_
+18	ๆ	_	PUNCT	_	_	17	punct	_	_
+19	เป็น	_	AUX	_	_	20	cop	_	SpaceAfter=No
+20	อาหาร	_	NOUN	_	_	11	xcomp	_	SpaceAfter=No
+
+# sent_id = sci-75
+# text = วันวิสาขบูชาเป็นวันสำคัญที่ระลึกถึงการประสูติ การตรัสรู้ และการปรินิพพานของพระพุทธเจ้า
+1	วัน	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	วิสาขบูชา	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	วัน	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	สำคัญ	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	ระลึก	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	ถึง	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	การ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+10	ประสูติ	_	VERB	_	_	9	acl	_	_
+11	การ	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+12	ตรัสรู้	_	VERB	_	_	11	acl	_	_
+13	และ	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	9	conj	_	SpaceAfter=No
+15	ปรินิพพาน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ของ	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	พระพุทธเจ้า	_	PROPN	_	_	9	nmod	_	SpaceAfter=No
+
+# sent_id = sci-76
+# text = นายวิชัย ทองดี ผู้เชี่ยวชาญด้านพลังงานลม อธิบายว่า กังหันลมหนึ่งต้นสามารถผลิตไฟฟ้าได้เพียงพอสำหรับบ้านหลายร้อยหลัง
+1	นาย	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	วิชัย	_	PROPN	_	_	1	nmod	_	_
+3	ทองดี	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	เชี่ยวชาญ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ด้าน	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	พลัง	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	งาน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ลม	_	NOUN	_	_	7	nmod	_	_
+10	อธิบาย	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	17	mark	_	_
+12	กังหัน	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+13	ลม	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	หนึ่ง	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+15	ต้น	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+16	สามารถ	_	AUX	_	_	17	aux	_	SpaceAfter=No
+17	ผลิต	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+18	ไฟฟ้า	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	17	aux	_	SpaceAfter=No
+20	เพียงพอ	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+21	สำหรับ	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	บ้าน	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+23	หลาย	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+24	ร้อย	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+25	หลัง	_	NOUN	_	_	24	clf	_	SpaceAfter=No
+
+# sent_id = sci-77
+# text = เครื่องปั้นดินเผาบ้านเชียงมีลวดลายเขียนสีแดงเป็นรูปก้นหอย ซึ่งถือเป็นเอกลักษณ์ของวัฒนธรรมนี้
+1	เครื่อง	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ปั้น	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	ดิน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เผา	_	VERB	_	_	2	compound	_	SpaceAfter=No
+5	บ้านเชียง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ลวด	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ลาย	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	เขียน	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	สี	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	แดง	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	เป็น	_	AUX	_	_	13	cop	_	SpaceAfter=No
+13	รูป	_	NOUN	_	_	9	xcomp	_	SpaceAfter=No
+14	ก้น	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	หอย	_	NOUN	_	_	14	compound	_	_
+16	ซึ่ง	_	PRON	_	_	17	nsubj	_	SpaceAfter=No
+17	ถือ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+18	เป็น	_	AUX	_	_	19	cop	_	SpaceAfter=No
+19	เอกลักษณ์	_	NOUN	_	_	17	xcomp	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	วัฒนธรรม	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+22	นี้	_	DET	_	_	21	det	_	SpaceAfter=No
+
+# sent_id = sci-78
+# text = หากร่างกายขาดวิตามินซีเป็นเวลานาน อาจทำให้เกิดโรคลักปิดลักเปิด
+1	หาก	_	SCONJ	_	_	3	mark	_	SpaceAfter=No
+2	ร่างกาย	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+3	ขาด	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+4	วิตามิน	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ซี	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	เป็น	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+7	เวลา	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	นาน	_	ADJ	_	_	7	amod	_	_
+9	อาจ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ทำให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	เกิด	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+12	โรค	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ลักปิดลักเปิด	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+
+# sent_id = sci-79
+# text = สมาร์ตโฟนรุ่นใหม่ส่วนใหญ่มีเซ็นเซอร์ตรวจจับลายนิ้วมือ ซึ่งช่วยให้ผู้ใช้ปลดล็อกเครื่องได้อย่างรวดเร็ว
+1	สมาร์ตโฟน	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	รุ่น	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ใหม่	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	ส่วน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ใหญ่	_	ADJ	_	_	4	amod	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เซ็นเซอร์	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ตรวจ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	จับ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ลาย	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	นิ้ว	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	มือ	_	NOUN	_	_	11	compound	_	_
+13	ซึ่ง	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	ช่วย	_	VERB	_	_	7	acl	_	SpaceAfter=No
+15	ให้	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+16	ผู้	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+17	ใช้	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ปลดล็อก	_	VERB	_	_	14	ccomp	_	SpaceAfter=No
+19	เครื่อง	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ได้	_	AUX	_	_	18	aux	_	SpaceAfter=No
+21	อย่าง	_	PART	_	_	22	mark	_	SpaceAfter=No
+22	รวดเร็ว	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+
+# sent_id = sci-80
+# text = ป่าชายเลนเป็นแหล่งอนุบาลสัตว์น้ำวัยอ่อนหลายชนิด เช่น กุ้ง ปู และปลากะพง
+1	ป่า	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ชาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	เลน	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	แหล่ง	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	อนุบาล	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	สัตว์	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	น้ำ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	วัย	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	อ่อน	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	หลาย	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+12	ชนิด	_	NOUN	_	_	7	clf	_	_
+13	เช่น	_	PART	_	_	14	mark	_	_
+14	กุ้ง	_	NOUN	_	_	7	nmod	_	_
+15	ปู	_	NOUN	_	_	14	conj	_	_
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	ปลา	_	NOUN	_	_	14	conj	_	SpaceAfter=No
+18	กะพง	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = sci-81
+# text = ภาษาเอชทีเอ็มแอล (HTML) ใช้สำหรับกำหนดโครงสร้างของหน้าเว็บ ขณะที่ซีเอสเอส (CSS) ใช้กำหนดรูปแบบการแสดงผล เช่น สี ขนาดตัวอักษร และตำแหน่งขององค์ประกอบต่าง ๆ
+1	ภาษา	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	เอชทีเอ็มแอล	_	PROPN	_	_	1	nmod	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	HTML	_	PROPN	_	_	2	appos	_	SpaceAfter=No
+5	)	_	PUNCT	_	_	4	punct	_	_
+6	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	สำหรับ	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	กำหนด	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+9	โครงสร้าง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	หน้า	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	เว็บ	_	NOUN	_	_	11	compound	_	_
+13	ขณะที่	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+14	ซีเอสเอส	_	PROPN	_	_	18	nsubj	_	_
+15	(	_	PUNCT	_	_	16	punct	_	SpaceAfter=No
+16	CSS	_	PROPN	_	_	14	appos	_	SpaceAfter=No
+17	)	_	PUNCT	_	_	16	punct	_	_
+18	ใช้	_	VERB	_	_	6	conj	_	SpaceAfter=No
+19	กำหนด	_	VERB	_	_	18	xcomp	_	SpaceAfter=No
+20	รูปแบบ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	การ	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	แสดง	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	ผล	_	NOUN	_	_	22	obj	_	_
+24	เช่น	_	PART	_	_	25	mark	_	_
+25	สี	_	NOUN	_	_	20	nmod	_	_
+26	ขนาด	_	NOUN	_	_	25	conj	_	SpaceAfter=No
+27	ตัว	_	NOUN	_	_	26	nmod	_	SpaceAfter=No
+28	อักษร	_	NOUN	_	_	27	compound	_	_
+29	และ	_	CCONJ	_	_	30	cc	_	SpaceAfter=No
+30	ตำแหน่ง	_	NOUN	_	_	25	conj	_	SpaceAfter=No
+31	ของ	_	ADP	_	_	32	case	_	SpaceAfter=No
+32	องค์ประกอบ	_	NOUN	_	_	30	nmod	_	SpaceAfter=No
+33	ต่าง	_	DET	_	_	32	det	_	_
+34	ๆ	_	PUNCT	_	_	33	punct	_	SpaceAfter=No
+
+# sent_id = sci-82
+# text = ค้างคาวใช้คลื่นเสียงความถี่สูงในการหาตำแหน่งของเหยื่อในเวลากลางคืน
+1	ค้างคาว	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	คลื่น	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เสียง	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ความ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+6	ถี่	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	สูง	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	การ	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+10	หา	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ตำแหน่ง	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	เหยื่อ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	เวลา	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+16	กลางคืน	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = sci-83
+# text = ลอยกระทงเป็นประเพณีที่ชาวไทยปล่อยกระทงลงในแม่น้ำ เพื่อขอขมาพระแม่คงคาที่ได้ใช้น้ำมาตลอดทั้งปี
+1	ลอยกระทง	_	PROPN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	ประเพณี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	PRON	_	_	7	obl	_	SpaceAfter=No
+5	ชาว	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+6	ไทย	_	PROPN	_	_	5	compound	_	SpaceAfter=No
+7	ปล่อย	_	VERB	_	_	3	acl	_	SpaceAfter=No
+8	กระทง	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ลง	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	แม่น้ำ	_	NOUN	_	_	9	obl	_	_
+12	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+13	ขอ	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+14	ขมา	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	พระ	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+16	แม่	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	คงคา	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+18	ที่	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+19	ได้	_	AUX	_	_	20	aux	_	SpaceAfter=No
+20	ใช้	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+21	น้ำ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	มา	_	AUX	_	_	20	aux	_	SpaceAfter=No
+23	ตลอด	_	ADP	_	_	25	case	_	SpaceAfter=No
+24	ทั้ง	_	ADV	_	_	25	advmod	_	SpaceAfter=No
+25	ปี	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+
+# sent_id = sci-84
+# text = มะพร้าวเป็นพืชที่ใช้ประโยชน์ได้แทบทุกส่วน ตั้งแต่ลำต้น ใบ ไปจนถึงผล
+1	มะพร้าว	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	พืช	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	PRON	_	_	5	obl	_	SpaceAfter=No
+5	ใช้	_	VERB	_	_	3	acl	_	SpaceAfter=No
+6	ประโยชน์	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+8	แทบ	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	ทุก	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ส่วน	_	NOUN	_	_	5	obl	_	_
+11	ตั้งแต่	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ลำ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	ต้น	_	NOUN	_	_	12	compound	_	_
+14	ใบ	_	NOUN	_	_	12	conj	_	_
+15	ไป	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+16	จนถึง	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ผล	_	NOUN	_	_	12	conj	_	SpaceAfter=No
+
+# sent_id = sci-85
+# text = คณะนักวิจัยของมหาวิทยาลัยแห่งหนึ่งในภาคเหนือได้พัฒนาวัสดุชีวภาพจากเปลือกกุ้ง ซึ่งสามารถย่อยสลายได้ภายใน 6 เดือน
+1	คณะ	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+2	นัก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	วิจัย	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	มหา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	วิทยา	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ลัย	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	แห่ง	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+9	หนึ่ง	_	DET	_	_	5	det	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ภาค	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+12	เหนือ	_	PROPN	_	_	11	nmod	_	SpaceAfter=No
+13	ได้	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	พัฒนา	_	VERB	_	_	0	root	_	SpaceAfter=No
+15	วัสดุ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ชีวภาพ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	จาก	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เปลือก	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+19	กุ้ง	_	NOUN	_	_	18	nmod	_	_
+20	ซึ่ง	_	PRON	_	_	22	nsubj	_	SpaceAfter=No
+21	สามารถ	_	AUX	_	_	22	aux	_	SpaceAfter=No
+22	ย่อย	_	VERB	_	_	15	acl	_	SpaceAfter=No
+23	สลาย	_	VERB	_	_	22	compound	_	SpaceAfter=No
+24	ได้	_	AUX	_	_	22	aux	_	SpaceAfter=No
+25	ภายใน	_	ADP	_	_	27	case	_	_
+26	6	_	NUM	_	_	27	nummod	_	_
+27	เดือน	_	NOUN	_	_	22	obl	_	SpaceAfter=No
+
+# sent_id = sci-86
+# text = ในพระพุทธศาสนา อริยสัจ 4 ประกอบด้วยทุกข์ สมุทัย นิโรธ และมรรค
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	พระ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+3	พุทธศาสนา	_	NOUN	_	_	2	compound	_	_
+4	อริยสัจ	_	NOUN	_	_	6	nsubj	_	_
+5	4	_	NUM	_	_	4	nummod	_	_
+6	ประกอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ด้วย	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	ทุกข์	_	NOUN	_	_	6	obl	_	_
+9	สมุทัย	_	NOUN	_	_	8	conj	_	_
+10	นิโรธ	_	NOUN	_	_	8	conj	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	มรรค	_	NOUN	_	_	8	conj	_	SpaceAfter=No
+
+# sent_id = sci-87
+# text = รุ้งกินน้ำเกิดจากการหักเหของแสงอาทิตย์ผ่านหยดน้ำในอากาศ ทำให้แสงสีขาวแยกออกเป็นหลายสี
+1	รุ้ง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กิน	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	น้ำ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เกิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	จาก	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+7	หักเห	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ของ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	แสง	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+10	อาทิตย์	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ผ่าน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+12	หยด	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	น้ำ	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	อากาศ	_	NOUN	_	_	12	nmod	_	_
+16	ทำให้	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+17	แสง	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+18	สี	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ขาว	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+20	แยก	_	VERB	_	_	16	ccomp	_	SpaceAfter=No
+21	ออก	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	เป็น	_	VERB	_	_	21	compound	_	SpaceAfter=No
+23	หลาย	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+24	สี	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+
+# sent_id = sci-88
+# text = ช้างไทยถูกใช้งานในการลากซุงมาเป็นเวลาหลายร้อยปี ก่อนที่จะมีการห้ามทำไม้ในป่าธรรมชาติ
+1	ช้าง	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	งาน	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	4	obl	_	SpaceAfter=No
+8	ลาก	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ซุง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	มา	_	AUX	_	_	4	aux	_	SpaceAfter=No
+11	เป็น	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+12	เวลา	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	หลาย	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	ร้อย	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+15	ปี	_	NOUN	_	_	14	clf	_	_
+16	ก่อน	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+17	ที่	_	SCONJ	_	_	16	fixed	_	SpaceAfter=No
+18	จะ	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	มี	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	ห้าม	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ทำ	_	VERB	_	_	21	compound	_	SpaceAfter=No
+23	ไม้	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	ใน	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	ป่า	_	NOUN	_	_	22	obl	_	SpaceAfter=No
+26	ธรรมชาติ	_	NOUN	_	_	25	nmod	_	SpaceAfter=No
+
+# sent_id = sci-89
+# text = หุ่นยนต์ (robot) ในโรงงานอุตสาหกรรมมักถูกโปรแกรมให้ทำงานซ้ำ ๆ อย่างแม่นยำ เช่น การเชื่อมโลหะหรือการพ่นสี
+1	หุ่น	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	ยนต์	_	NOUN	_	_	1	compound	_	_
+3	(	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	robot	_	NOUN	_	_	1	appos	_	SpaceAfter=No
+5	)	_	PUNCT	_	_	4	punct	_	_
+6	ใน	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	โรง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+8	งาน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	อุตสาหกรรม	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	มัก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+11	ถูก	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	โปรแกรม	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	ให้	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	ทำ	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+15	งาน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ซ้ำ	_	ADV	_	_	14	advmod	_	_
+17	ๆ	_	PUNCT	_	_	16	punct	_	_
+18	อย่าง	_	PART	_	_	19	mark	_	SpaceAfter=No
+19	แม่นยำ	_	ADV	_	_	14	advmod	_	_
+20	เช่น	_	PART	_	_	21	mark	_	_
+21	การ	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+22	เชื่อม	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	โลหะ	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	หรือ	_	CCONJ	_	_	25	cc	_	SpaceAfter=No
+25	การ	_	NOUN	_	_	21	conj	_	SpaceAfter=No
+26	พ่น	_	VERB	_	_	25	acl	_	SpaceAfter=No
+27	สี	_	NOUN	_	_	26	obj	_	SpaceAfter=No
+
+# sent_id = sci-90
+# text = ผ้าบาติกเป็นงานหัตถกรรมที่ใช้เทียนเขียนลวดลายลงบนผ้าก่อนนำไปย้อม เพื่อกันไม่ให้สีซึมเข้าไปในบริเวณนั้น
+1	ผ้า	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	บาติก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	งาน	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	หัตถกรรม	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	ใช้	_	VERB	_	_	4	acl	_	SpaceAfter=No
+8	เทียน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เขียน	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	ลวด	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ลาย	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ลง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+13	บน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ผ้า	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ก่อน	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+16	นำ	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+17	ไป	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ย้อม	_	VERB	_	_	16	compound	_	_
+19	เพื่อ	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+20	กัน	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+21	ไม่	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+22	ให้	_	SCONJ	_	_	24	mark	_	SpaceAfter=No
+23	สี	_	NOUN	_	_	24	nsubj	_	SpaceAfter=No
+24	ซึม	_	VERB	_	_	20	ccomp	_	SpaceAfter=No
+25	เข้า	_	VERB	_	_	24	compound	_	SpaceAfter=No
+26	ไป	_	VERB	_	_	25	compound	_	SpaceAfter=No
+27	ใน	_	ADP	_	_	28	case	_	SpaceAfter=No
+28	บริเวณ	_	NOUN	_	_	25	obl	_	SpaceAfter=No
+29	นั้น	_	DET	_	_	28	det	_	SpaceAfter=No
+
+# sent_id = sci-91
+# text = ไข่มดแดงเป็นอาหารพื้นเมืองที่หาได้ในช่วงฤดูร้อน และนิยมนำมาทำแกงหรือยำ
+1	ไข่	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	มด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แดง	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	อาหาร	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	พื้น	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	เมือง	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	obj	_	SpaceAfter=No
+9	หา	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ช่วง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+13	ฤดู	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ร้อน	_	ADJ	_	_	13	amod	_	_
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	นิยม	_	VERB	_	_	5	conj	_	SpaceAfter=No
+17	นำ	_	VERB	_	_	16	xcomp	_	SpaceAfter=No
+18	มา	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ทำ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+20	แกง	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	หรือ	_	CCONJ	_	_	22	cc	_	SpaceAfter=No
+22	ยำ	_	NOUN	_	_	20	conj	_	SpaceAfter=No
+
+# sent_id = sci-92
+# text = ดาวพฤหัสบดีเป็นดาวเคราะห์ที่ใหญ่ที่สุดในระบบสุริยะ และมีดวงจันทร์บริวารมากกว่า 90 ดวง
+1	ดาว	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	พฤหัสบดี	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เป็น	_	AUX	_	_	4	cop	_	SpaceAfter=No
+4	ดาว	_	NOUN	_	_	0	root	_	SpaceAfter=No
+5	เคราะห์	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ที่	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	ใหญ่	_	ADJ	_	_	4	acl	_	SpaceAfter=No
+8	ที่สุด	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ระบบ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	สุริยะ	_	NOUN	_	_	10	nmod	_	_
+12	และ	_	CCONJ	_	_	13	cc	_	SpaceAfter=No
+13	มี	_	VERB	_	_	4	conj	_	SpaceAfter=No
+14	ดวงจันทร์	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	บริวาร	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	มาก	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+17	กว่า	_	ADV	_	_	16	advmod	_	_
+18	90	_	NUM	_	_	14	nummod	_	_
+19	ดวง	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = sci-93
+# text = เมื่อถูกถามว่าเหตุใดปะการังจึงสำคัญ ดร.อรุณี แสงทอง ตอบว่า "แนวปะการังเป็นที่อยู่ของสัตว์ทะเลจำนวนมหาศาล แม้จะครอบคลุมพื้นที่ไม่ถึงร้อยละ 1 ของมหาสมุทร"
+1	เมื่อ	_	SCONJ	_	_	3	mark	_	SpaceAfter=No
+2	ถูก	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	ถาม	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+5	เหตุ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+6	ใด	_	DET	_	_	5	det	_	SpaceAfter=No
+7	ปะการัง	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+8	จึง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	สำคัญ	_	VERB	_	_	3	ccomp	_	_
+10	ดร.	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+11	อรุณี	_	PROPN	_	_	10	nmod	_	_
+12	แสงทอง	_	PROPN	_	_	11	flat	_	_
+13	ตอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+14	ว่า	_	SCONJ	_	_	19	mark	_	_
+15	"	_	PUNCT	_	_	19	punct	_	SpaceAfter=No
+16	แนว	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+17	ปะการัง	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	เป็น	_	AUX	_	_	19	cop	_	SpaceAfter=No
+19	ที่อยู่	_	NOUN	_	_	13	ccomp	_	SpaceAfter=No
+20	ของ	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	สัตว์	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+22	ทะเล	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+23	จำนวน	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+24	มหาศาล	_	ADJ	_	_	23	amod	_	_
+25	แม้	_	SCONJ	_	_	27	mark	_	SpaceAfter=No
+26	จะ	_	AUX	_	_	27	aux	_	SpaceAfter=No
+27	ครอบคลุม	_	VERB	_	_	19	advcl	_	SpaceAfter=No
+28	พื้นที่	_	NOUN	_	_	27	obj	_	SpaceAfter=No
+29	ไม่	_	ADV	_	_	30	advmod	_	SpaceAfter=No
+30	ถึง	_	VERB	_	_	27	compound	_	SpaceAfter=No
+31	ร้อยละ	_	NOUN	_	_	30	obj	_	_
+32	1	_	NUM	_	_	31	nummod	_	_
+33	ของ	_	ADP	_	_	34	case	_	SpaceAfter=No
+34	มหาสมุทร	_	NOUN	_	_	31	nmod	_	SpaceAfter=No
+35	"	_	PUNCT	_	_	19	punct	_	SpaceAfter=No
+
+# sent_id = sci-94
+# text = เครือข่าย 5G ใช้คลื่นความถี่ที่สูงกว่าเครือข่ายรุ่นก่อน จึงส่งข้อมูลได้เร็วขึ้น แต่ครอบคลุมพื้นที่ได้น้อยกว่า
+1	เครือ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ข่าย	_	NOUN	_	_	1	compound	_	_
+3	5G	_	NOUN	_	_	1	nmod	_	_
+4	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	คลื่น	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ความ	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ถี่	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	สูง	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	กว่า	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	เครือ	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	ข่าย	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	รุ่น	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ก่อน	_	ADJ	_	_	13	amod	_	_
+15	จึง	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	ส่ง	_	VERB	_	_	4	conj	_	SpaceAfter=No
+17	ข้อมูล	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ได้	_	AUX	_	_	16	aux	_	SpaceAfter=No
+19	เร็ว	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+20	ขึ้น	_	ADV	_	_	19	advmod	_	_
+21	แต่	_	CCONJ	_	_	22	cc	_	SpaceAfter=No
+22	ครอบคลุม	_	VERB	_	_	16	conj	_	SpaceAfter=No
+23	พื้นที่	_	NOUN	_	_	22	obj	_	SpaceAfter=No
+24	ได้	_	AUX	_	_	22	aux	_	SpaceAfter=No
+25	น้อย	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+26	กว่า	_	ADV	_	_	25	advmod	_	SpaceAfter=No
+
+# sent_id = sci-95
+# text = ประเพณีชักพระของจังหวัดสุราษฎร์ธานีจัดขึ้นหลังวันออกพรรษา โดยชาวบ้านจะช่วยกันลากเรือพระไปตามถนนและลำน้ำ
+1	ประเพณี	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ชัก	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	พระ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	สุราษฎร์ธานี	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ขึ้น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	หลัง	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	วัน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	ออก	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	พรรษา	_	NOUN	_	_	11	obj	_	_
+13	โดย	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+14	ชาว	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+15	บ้าน	_	NOUN	_	_	14	compound	_	SpaceAfter=No
+16	จะ	_	AUX	_	_	17	aux	_	SpaceAfter=No
+17	ช่วย	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+18	กัน	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+19	ลาก	_	VERB	_	_	17	compound	_	SpaceAfter=No
+20	เรือ	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+21	พระ	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	ไป	_	VERB	_	_	19	compound	_	SpaceAfter=No
+23	ตาม	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	ถนน	_	NOUN	_	_	22	obl	_	SpaceAfter=No
+25	และ	_	CCONJ	_	_	26	cc	_	SpaceAfter=No
+26	ลำ	_	NOUN	_	_	24	conj	_	SpaceAfter=No
+27	น้ำ	_	NOUN	_	_	26	compound	_	SpaceAfter=No
+
+# sent_id = sci-96
+# text = ตะขาบมีขาข้างละหนึ่งคู่ในแต่ละปล้อง และมีเขี้ยวพิษที่ใช้ล่าเหยื่อ
+1	ตะขาบ	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ขา	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	ข้าง	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ละ	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+6	หนึ่ง	_	NUM	_	_	3	nummod	_	SpaceAfter=No
+7	คู่	_	NOUN	_	_	6	clf	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+9	แต่ละ	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ปล้อง	_	NOUN	_	_	2	obl	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	มี	_	VERB	_	_	2	conj	_	SpaceAfter=No
+13	เขี้ยว	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	พิษ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	ที่	_	PRON	_	_	16	obj	_	SpaceAfter=No
+16	ใช้	_	VERB	_	_	13	acl	_	SpaceAfter=No
+17	ล่า	_	VERB	_	_	16	xcomp	_	SpaceAfter=No
+18	เหยื่อ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = sci-97
+# text = ระฆังในวัดมักหล่อจากสำริด ซึ่งเป็นโลหะผสมระหว่างทองแดงกับดีบุก
+1	ระฆัง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ใน	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	วัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	มัก	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	หล่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	จาก	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	สำริด	_	NOUN	_	_	5	obl	_	_
+8	ซึ่ง	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+9	เป็น	_	AUX	_	_	10	cop	_	SpaceAfter=No
+10	โลหะ	_	NOUN	_	_	7	acl	_	SpaceAfter=No
+11	ผสม	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ระหว่าง	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	ทองแดง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	กับ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	ดีบุก	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+
+# sent_id = sci-98
+# text = ในปี พ.ศ. 2565 ทีมวิศวกรชาวไทยได้ออกแบบโดรน (drone) สำหรับพ่นยาในแปลงนาขนาดใหญ่ โดยโดรนหนึ่งลำสามารถทำงานได้วันละ 100 ไร่
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	10	obl	_	_
+3	พ.ศ.	_	NOUN	_	_	2	nmod	_	_
+4	2565	_	NUM	_	_	3	nummod	_	_
+5	ทีม	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+6	วิศวกร	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ชาว	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	ไทย	_	PROPN	_	_	7	compound	_	SpaceAfter=No
+9	ได้	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	แบบ	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	โดรน	_	NOUN	_	_	10	obj	_	_
+13	(	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+14	drone	_	NOUN	_	_	12	appos	_	SpaceAfter=No
+15	)	_	PUNCT	_	_	14	punct	_	_
+16	สำหรับ	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+17	พ่น	_	VERB	_	_	12	acl	_	SpaceAfter=No
+18	ยา	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ใน	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	แปลง	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+21	นา	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+22	ขนาด	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+23	ใหญ่	_	ADJ	_	_	22	amod	_	_
+24	โดย	_	SCONJ	_	_	29	mark	_	SpaceAfter=No
+25	โดรน	_	NOUN	_	_	29	nsubj	_	SpaceAfter=No
+26	หนึ่ง	_	NUM	_	_	25	nummod	_	SpaceAfter=No
+27	ลำ	_	NOUN	_	_	26	clf	_	SpaceAfter=No
+28	สามารถ	_	AUX	_	_	29	aux	_	SpaceAfter=No
+29	ทำ	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+30	งาน	_	NOUN	_	_	29	obj	_	SpaceAfter=No
+31	ได้	_	AUX	_	_	29	aux	_	SpaceAfter=No
+32	วัน	_	NOUN	_	_	29	obl	_	SpaceAfter=No
+33	ละ	_	ADV	_	_	32	advmod	_	_
+34	100	_	NUM	_	_	35	nummod	_	_
+35	ไร่	_	NOUN	_	_	29	obl	_	SpaceAfter=No
+
+# sent_id = sci-99
+# text = น้ำปลาผลิตจากการหมักปลากับเกลือในถังเป็นเวลาอย่างน้อย 1 ปี
+1	น้ำ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ปลา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ผลิต	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	จาก	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	การ	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+6	หมัก	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ปลา	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	กับ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	เกลือ	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ถัง	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+12	เป็น	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+13	เวลา	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	อย่าง	_	PART	_	_	15	mark	_	SpaceAfter=No
+15	น้อย	_	ADV	_	_	16	advmod	_	_
+16	1	_	NUM	_	_	13	nummod	_	_
+17	ปี	_	NOUN	_	_	16	clf	_	SpaceAfter=No
+
+# sent_id = sci-100
+# text = ศิลปะการต่อสู้มวยไทย (Muay Thai) ได้รับการยกย่องว่าเป็นศิลปะแห่งแปดอาวุธ เพราะใช้หมัด เท้า เข่า และศอกในการต่อสู้
+1	ศิลปะ	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ต่อสู้	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	มวย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ไทย	_	PROPN	_	_	4	nmod	_	_
+6	(	_	PUNCT	_	_	7	punct	_	SpaceAfter=No
+7	Muay	_	PROPN	_	_	4	appos	_	_
+8	Thai	_	PROPN	_	_	7	flat	_	SpaceAfter=No
+9	)	_	PUNCT	_	_	7	punct	_	_
+10	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	รับ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	การ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+13	ยกย่อง	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+15	เป็น	_	AUX	_	_	16	cop	_	SpaceAfter=No
+16	ศิลปะ	_	NOUN	_	_	13	ccomp	_	SpaceAfter=No
+17	แห่ง	_	ADP	_	_	19	case	_	SpaceAfter=No
+18	แปด	_	NUM	_	_	19	nummod	_	SpaceAfter=No
+19	อาวุธ	_	NOUN	_	_	16	nmod	_	_
+20	เพราะ	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+21	ใช้	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+22	หมัด	_	NOUN	_	_	21	obj	_	_
+23	เท้า	_	NOUN	_	_	22	conj	_	_
+24	เข่า	_	NOUN	_	_	22	conj	_	_
+25	และ	_	CCONJ	_	_	26	cc	_	SpaceAfter=No
+26	ศอก	_	NOUN	_	_	22	conj	_	SpaceAfter=No
+27	ใน	_	ADP	_	_	28	case	_	SpaceAfter=No
+28	การ	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+29	ต่อสู้	_	VERB	_	_	28	acl	_	SpaceAfter=No
+

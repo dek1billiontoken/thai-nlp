@@ -1,0 +1,2287 @@
+# sent_id = soc-1
+# text = ทีมฟุตบอลหญิงทีมชาติไทยเอาชนะทีมเยือนจากลาวไป 3-1 ในการแข่งขันนัดแรก
+1	ทีม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ฟุตบอล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หญิง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ทีม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ชาติ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ไทย	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	เอา	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ชนะ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ทีม	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	เยือน	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	จาก	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ลาว	_	PROPN	_	_	9	nmod	_	SpaceAfter=No
+13	ไป	_	VERB	_	_	8	compound	_	_
+14	3	_	NUM	_	_	13	obj	_	SpaceAfter=No
+15	-	_	PUNCT	_	_	14	punct	_	SpaceAfter=No
+16	1	_	NUM	_	_	14	flat	_	_
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+19	แข่งขัน	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	นัด	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+21	แรก	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+
+# sent_id = soc-2
+# text = "ผมดีใจมากครับที่ได้ยิงประตูชัยให้ทีม" นายกฤษดา วงศ์ทองดี กองหน้าวัย 22 ปี กล่าวหลังจบเกม
+1	"	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+2	ผม	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	ดี	_	VERB	_	_	23	dislocated	_	SpaceAfter=No
+4	ใจ	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	มาก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+6	ครับ	_	PART	_	_	3	discourse	_	SpaceAfter=No
+7	ที่	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	ยิง	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+10	ประตู	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ชัย	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ให้	_	VERB	_	_	9	compound	_	SpaceAfter=No
+13	ทีม	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	3	punct	_	_
+15	นาย	_	NOUN	_	_	23	nsubj	_	SpaceAfter=No
+16	กฤษดา	_	PROPN	_	_	15	flat	_	_
+17	วงศ์ทองดี	_	PROPN	_	_	16	flat	_	_
+18	กอง	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+19	หน้า	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	วัย	_	NOUN	_	_	18	nmod	_	_
+21	22	_	NUM	_	_	20	nummod	_	_
+22	ปี	_	NOUN	_	_	21	clf	_	_
+23	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+24	หลัง	_	SCONJ	_	_	25	mark	_	SpaceAfter=No
+25	จบ	_	VERB	_	_	23	advcl	_	SpaceAfter=No
+26	เกม	_	NOUN	_	_	25	obj	_	SpaceAfter=No
+
+# sent_id = soc-3
+# text = โค้ชทีมชาติระบุว่า นักกีฬาทุกคนต้องฝึกซ้อมวันละ 6 ชั่วโมงก่อนเดินทางไปแข่งขันที่ญี่ปุ่น
+1	โค้ช	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ทีม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ชาติ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	11	mark	_	_
+6	นัก	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+7	กีฬา	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ทุก	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	คน	_	NOUN	_	_	6	clf	_	SpaceAfter=No
+10	ต้อง	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	ฝึก	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+12	ซ้อม	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	วัน	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+14	ละ	_	ADV	_	_	13	advmod	_	_
+15	6	_	NUM	_	_	16	nummod	_	_
+16	ชั่วโมง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+17	ก่อน	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+18	เดิน	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+19	ทาง	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	ไป	_	VERB	_	_	18	compound	_	SpaceAfter=No
+21	แข่งขัน	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	ที่	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ญี่ปุ่น	_	PROPN	_	_	21	obl	_	SpaceAfter=No
+
+# sent_id = soc-4
+# text = คุณคิดว่าทีมของคุณมีโอกาสคว้าแชมป์ในฤดูกาลนี้มากน้อยแค่ไหนครับ
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	คิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+4	ทีม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+5	ของ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	คุณ	_	PRON	_	_	4	nmod	_	SpaceAfter=No
+7	มี	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+8	โอกาส	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	คว้า	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	แชมป์	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	ฤดูกาล	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+13	นี้	_	DET	_	_	12	det	_	SpaceAfter=No
+14	มาก	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+15	น้อย	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	แค่ไหน	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+17	ครับ	_	PART	_	_	2	discourse	_	SpaceAfter=No
+
+# sent_id = soc-5
+# text = เราต้องเล่นให้ดีกว่านี้ค่ะ แต่ดิฉันเชื่อว่าน้องๆ ทุกคนทำได้แน่นอน
+1	เรา	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+2	ต้อง	_	AUX	_	_	3	aux	_	SpaceAfter=No
+3	เล่น	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ให้	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+5	ดี	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+6	กว่า	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	นี้	_	DET	_	_	6	det	_	SpaceAfter=No
+8	ค่ะ	_	PART	_	_	3	discourse	_	_
+9	แต่	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+10	ดิฉัน	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	เชื่อ	_	VERB	_	_	3	conj	_	SpaceAfter=No
+12	ว่า	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+13	น้อง	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+14	ๆ	_	PUNCT	_	_	13	punct	_	_
+15	ทุก	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	คน	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+17	ทำ	_	VERB	_	_	11	ccomp	_	SpaceAfter=No
+18	ได้	_	AUX	_	_	17	aux	_	SpaceAfter=No
+19	แน่นอน	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+
+# sent_id = soc-6
+# text = สมาคมกีฬาวอลเลย์บอลแห่งประเทศไทยประกาศรายชื่อนักกีฬา 14 คนที่จะเข้าร่วมการแข่งขันชิงแชมป์เอเชียในเดือนสิงหาคม
+1	สมาคม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	กีฬา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	วอลเลย์บอล	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	แห่ง	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ประเทศ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ไทย	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ราย	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ชื่อ	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	นัก	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	กีฬา	_	NOUN	_	_	10	compound	_	_
+12	14	_	NUM	_	_	10	nummod	_	_
+13	คน	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ที่	_	PRON	_	_	16	nsubj	_	SpaceAfter=No
+15	จะ	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	เข้า	_	VERB	_	_	10	acl	_	SpaceAfter=No
+17	ร่วม	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+19	แข่งขัน	_	VERB	_	_	18	acl	_	SpaceAfter=No
+20	ชิง	_	VERB	_	_	18	acl	_	SpaceAfter=No
+21	แชมป์	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	เอเชีย	_	PROPN	_	_	21	nmod	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	เดือน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+25	สิงหาคม	_	NOUN	_	_	24	nmod	_	SpaceAfter=No
+
+# sent_id = soc-7
+# text = นักมวยหนุ่มจาก จ.สุรินทร์ ถูกตัดสินแพ้คะแนนอย่างค้านสายตาแฟนมวยที่เข้ามาชมข้างเวที
+1	นัก	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	มวย	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	หนุ่ม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จาก	_	ADP	_	_	5	case	_	_
+5	จ.	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	สุรินทร์	_	PROPN	_	_	5	nmod	_	_
+7	ถูก	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	ตัดสิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	แพ้	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	คะแนน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	อย่าง	_	PART	_	_	12	mark	_	SpaceAfter=No
+12	ค้าน	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+13	สาย	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ตา	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	แฟน	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	มวย	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ที่	_	PRON	_	_	18	nsubj	_	SpaceAfter=No
+18	เข้า	_	VERB	_	_	15	acl	_	SpaceAfter=No
+19	มา	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	ชม	_	VERB	_	_	18	compound	_	SpaceAfter=No
+21	ข้าง	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	เวที	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+
+# sent_id = soc-8
+# text = ภาพยนตร์เรื่อง "บ้านริมคลอง" ของผู้กำกับหน้าใหม่ทำรายได้กว่า 80 ล้านบาทภายในสองสัปดาห์แรก
+1	ภาพยนตร์	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	เรื่อง	_	NOUN	_	_	1	clf	_	_
+3	"	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	บ้านริมคลอง	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+5	"	_	PUNCT	_	_	4	punct	_	_
+6	ของ	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+8	กำกับ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	หน้า	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	ใหม่	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	รายได้	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	กว่า	_	ADV	_	_	14	advmod	_	_
+14	80	_	NUM	_	_	15	nummod	_	_
+15	ล้าน	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+16	บาท	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+17	ภายใน	_	ADP	_	_	19	case	_	SpaceAfter=No
+18	สอง	_	NUM	_	_	19	nummod	_	SpaceAfter=No
+19	สัปดาห์	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+20	แรก	_	ADJ	_	_	19	amod	_	SpaceAfter=No
+
+# sent_id = soc-9
+# text = นักร้องสาววัย 19 ปีเปิดเผยว่าเพลงใหม่ของเธอแต่งขึ้นจากเรื่องจริงของครอบครัว
+1	นัก	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ร้อง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	สาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	วัย	_	NOUN	_	_	1	nmod	_	_
+5	19	_	NUM	_	_	4	nummod	_	_
+6	ปี	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	เผย	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ว่า	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+10	เพลง	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+11	ใหม่	_	ADJ	_	_	10	amod	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	เธอ	_	PRON	_	_	10	nmod	_	SpaceAfter=No
+14	แต่ง	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+15	ขึ้น	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	จาก	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	เรื่อง	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+18	จริง	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ครอบครัว	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = soc-10
+# text = คอนเสิร์ตการกุศลซึ่งจัดขึ้นที่สวนสาธารณะกลางเมืองมีผู้ชมมากกว่า 5,000 คน
+1	คอนเสิร์ต	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	กุศล	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ซึ่ง	_	PRON	_	_	5	nsubj	_	SpaceAfter=No
+5	จัด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+6	ขึ้น	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ที่	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	สวน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+9	สาธารณะ	_	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	กลาง	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	เมือง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+12	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+13	ผู้	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ชม	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	มาก	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+16	กว่า	_	ADV	_	_	15	advmod	_	_
+17	5,000	_	NUM	_	_	13	nummod	_	_
+18	คน	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = soc-11
+# text = รายได้ทั้งหมดจากการขายบัตรจะมอบให้แก่โรงพยาบาลเด็กในภาคอีสาน
+1	รายได้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ทั้งหมด	_	DET	_	_	1	det	_	SpaceAfter=No
+3	จาก	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ขาย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	บัตร	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	จะ	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	มอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ให้	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	แก่	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	โรง	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	พยาบาล	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	เด็ก	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	ภาค	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+16	อีสาน	_	PROPN	_	_	15	nmod	_	SpaceAfter=No
+
+# sent_id = soc-12
+# text = กระทรวงศึกษาธิการเตรียมปรับหลักสูตรวิชาประวัติศาสตร์สำหรับนักเรียนชั้นมัธยมศึกษาตอนต้น
+1	กระทรวง	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ศึกษาธิการ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เตรียม	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ปรับ	_	VERB	_	_	3	xcomp	_	SpaceAfter=No
+5	หลักสูตร	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	วิชา	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	ประวัติศาสตร์	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	สำหรับ	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	นัก	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+10	เรียน	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ชั้น	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+12	มัธยม	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ศึกษา	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	ตอน	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	ต้น	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+
+# sent_id = soc-13
+# text = ครูหลายคนกังวลว่าการบ้านที่มากเกินไปจะทำให้เด็กไม่มีเวลาพักผ่อน
+1	ครู	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	หลาย	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	กังวล	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+7	บ้าน	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	มาก	_	VERB	_	_	6	acl	_	SpaceAfter=No
+10	เกินไป	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	จะ	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	ทำให้	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+13	เด็ก	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	มี	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+16	เวลา	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	พัก	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	ผ่อน	_	VERB	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = soc-14
+# text = นางสาวพิมพ์ชนก ศรีสุข นักศึกษาชั้นปีที่ 3 ได้รับทุนการศึกษาไปเรียนต่อที่ประเทศเยอรมนี
+1	นางสาว	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	พิมพ์ชนก	_	PROPN	_	_	1	flat	_	_
+3	ศรีสุข	_	PROPN	_	_	2	flat	_	_
+4	นัก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ศึกษา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	ชั้น	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	ปี	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ที่	_	PART	_	_	6	amod	_	_
+9	3	_	NUM	_	_	8	nummod	_	_
+10	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	รับ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ทุน	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ศึกษา	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ไป	_	VERB	_	_	12	acl	_	SpaceAfter=No
+16	เรียน	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ต่อ	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+18	ที่	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ประเทศ	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+20	เยอรมนี	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = soc-15
+# text = "หนูอยากเป็นหมอค่ะ จะได้กลับมาดูแลคนในหมู่บ้าน" เด็กหญิงวัย 12 ปีตอบผู้สื่อข่าว
+1	"	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+2	หนู	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+3	อยาก	_	VERB	_	_	23	dislocated	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	หมอ	_	NOUN	_	_	3	xcomp	_	SpaceAfter=No
+6	ค่ะ	_	PART	_	_	3	discourse	_	_
+7	จะ	_	AUX	_	_	9	aux	_	SpaceAfter=No
+8	ได้	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	กลับ	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+10	มา	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ดู	_	VERB	_	_	9	compound	_	SpaceAfter=No
+12	แล	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	คน	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	หมู่	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	บ้าน	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	"	_	PUNCT	_	_	3	punct	_	_
+18	เด็ก	_	NOUN	_	_	23	nsubj	_	SpaceAfter=No
+19	หญิง	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	วัย	_	NOUN	_	_	18	nmod	_	_
+21	12	_	NUM	_	_	20	nummod	_	_
+22	ปี	_	NOUN	_	_	21	clf	_	SpaceAfter=No
+23	ตอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+24	ผู้	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+25	สื่อ	_	VERB	_	_	24	compound	_	SpaceAfter=No
+26	ข่าว	_	NOUN	_	_	25	compound	_	SpaceAfter=No
+
+# sent_id = soc-16
+# text = ผู้ปกครองจำนวนมากมารอรับบุตรหลานที่หน้าประตูโรงเรียนตั้งแต่เวลา 15.00 น.
+1	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ปกครอง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	จำนวน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	มาก	_	ADJ	_	_	3	amod	_	SpaceAfter=No
+5	มา	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	รอ	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	รับ	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	บุตร	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	หลาน	_	NOUN	_	_	8	compound	_	SpaceAfter=No
+10	ที่	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	หน้า	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+12	ประตู	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	โรง	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	เรียน	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ตั้งแต่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	เวลา	_	NOUN	_	_	7	obl	_	_
+17	15.00	_	NUM	_	_	16	nummod	_	_
+18	น.	_	NOUN	_	_	17	clf	_	SpaceAfter=No
+
+# sent_id = soc-17
+# text = เทศบาลตำบลหนองบัวทองเปิดห้องสมุดชุมชนแห่งใหม่ซึ่งมีหนังสือมากกว่าหนึ่งหมื่นเล่ม
+1	เทศบาล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ตำบล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หนองบัวทอง	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ห้อง	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	สมุด	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ชุมชน	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+8	แห่ง	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+9	ใหม่	_	ADJ	_	_	5	amod	_	SpaceAfter=No
+10	ซึ่ง	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	มี	_	VERB	_	_	5	acl	_	SpaceAfter=No
+12	หนังสือ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	มาก	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+14	กว่า	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+15	หนึ่ง	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+16	หมื่น	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+17	เล่ม	_	NOUN	_	_	16	clf	_	SpaceAfter=No
+
+# sent_id = soc-18
+# text = อาสาสมัครกลุ่มหนึ่งออกไปแจกอาหารให้ผู้สูงอายุที่อาศัยอยู่ตามลำพังทุกวันอาทิตย์
+1	อาสาสมัคร	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	กลุ่ม	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ไป	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	แจก	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	อาหาร	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ให้	_	VERB	_	_	6	compound	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	สูง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	อายุ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ที่	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	อาศัย	_	VERB	_	_	9	acl	_	SpaceAfter=No
+14	อยู่	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ตาม	_	PART	_	_	16	mark	_	SpaceAfter=No
+16	ลำพัง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+17	ทุก	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	วัน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+19	อาทิตย์	_	PROPN	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = soc-19
+# text = ทำไมถึงตัดสินใจกลับมาเล่นละครอีกครั้งคะ
+1	ทำไม	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+2	ถึง	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	ตัดสิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ใจ	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	กลับ	_	VERB	_	_	3	xcomp	_	SpaceAfter=No
+6	มา	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	เล่น	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	ละคร	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	อีก	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+10	ครั้ง	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	คะ	_	PART	_	_	3	discourse	_	SpaceAfter=No
+
+# sent_id = soc-20
+# text = ผมว่างานนี้ท้าทายดีครับ และบทก็เขียนมาได้น่าสนใจมาก
+1	ผม	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	ว่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	งาน	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+4	นี้	_	DET	_	_	3	det	_	SpaceAfter=No
+5	ท้าทาย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	ดี	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+7	ครับ	_	PART	_	_	2	discourse	_	_
+8	และ	_	CCONJ	_	_	11	cc	_	SpaceAfter=No
+9	บท	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	ก็	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	เขียน	_	VERB	_	_	5	conj	_	SpaceAfter=No
+12	มา	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+13	ได้	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+14	น่า	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	สนใจ	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+16	มาก	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+
+# sent_id = soc-21
+# text = ผู้สื่อข่าวถามว่า นักกีฬาจะกลับมาฟิตทันการแข่งขันซีเกมส์หรือไม่
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สื่อ	_	VERB	_	_	1	compound	_	SpaceAfter=No
+3	ข่าว	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	ถาม	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	9	mark	_	_
+6	นัก	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+7	กีฬา	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	จะ	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	กลับ	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+10	มา	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ฟิต	_	VERB	_	_	9	compound	_	SpaceAfter=No
+12	ทัน	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	แข่งขัน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ซีเกมส์	_	PROPN	_	_	13	nmod	_	SpaceAfter=No
+16	หรือไม่	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+
+# sent_id = soc-22
+# text = แพทย์ประจำทีมยืนยันว่าอาการบาดเจ็บที่หัวเข่าของเขาไม่ร้ายแรงนัก และน่าจะพักเพียงสองสัปดาห์
+1	แพทย์	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ประจำ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	ทีม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ยืนยัน	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+6	อาการ	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+7	บาด	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	เจ็บ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ที่	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	หัว	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	เข่า	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	ของ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	เขา	_	PRON	_	_	10	nmod	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	ร้ายแรง	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+16	นัก	_	ADV	_	_	15	advmod	_	_
+17	และ	_	CCONJ	_	_	19	cc	_	SpaceAfter=No
+18	น่าจะ	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	พัก	_	VERB	_	_	15	conj	_	SpaceAfter=No
+20	เพียง	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+21	สอง	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+22	สัปดาห์	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+
+# sent_id = soc-23
+# text = "ตอนนี้ยังตอบไม่ได้ครับ ต้องรอผลสแกนก่อน" ผู้จัดการทีมกล่าวกับสื่อมวลชน
+1	"	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+2	ตอน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+3	นี้	_	DET	_	_	2	det	_	SpaceAfter=No
+4	ยัง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	ตอบ	_	VERB	_	_	18	dislocated	_	SpaceAfter=No
+6	ไม่	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+7	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+8	ครับ	_	PART	_	_	5	discourse	_	_
+9	ต้อง	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	รอ	_	VERB	_	_	5	parataxis	_	SpaceAfter=No
+11	ผล	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	สแกน	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ก่อน	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	5	punct	_	_
+15	ผู้	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+16	จัดการ	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ทีม	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+19	กับ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	สื่อ	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+21	มวล	_	NOUN	_	_	20	compound	_	SpaceAfter=No
+22	ชน	_	NOUN	_	_	21	compound	_	SpaceAfter=No
+
+# sent_id = soc-24
+# text = นักวิ่งชาวเคนยาคว้าเหรียญทองในรายการมาราธอนนานาชาติซึ่งมีผู้สมัครเข้าร่วมกว่า 30,000 คน
+1	นัก	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	วิ่ง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ชาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	เคนยา	_	PROPN	_	_	3	compound	_	SpaceAfter=No
+5	คว้า	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เหรียญ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ทอง	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ใน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	รายการ	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+10	มาราธอน	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	นานา	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+12	ชาติ	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+13	ซึ่ง	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+14	มี	_	VERB	_	_	9	acl	_	SpaceAfter=No
+15	ผู้	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	สมัคร	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	เข้า	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ร่วม	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	กว่า	_	ADV	_	_	20	advmod	_	_
+20	30,000	_	NUM	_	_	15	nummod	_	_
+21	คน	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+
+# sent_id = soc-25
+# text = การแข่งขันต้องหยุดชั่วคราวเป็นเวลา 40 นาทีเนื่องจากฝนตกหนักและมีฟ้าผ่าใกล้สนาม
+1	การ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	แข่งขัน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ต้อง	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	หยุด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ชั่วคราว	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+6	เป็น	_	AUX	_	_	7	cop	_	SpaceAfter=No
+7	เวลา	_	NOUN	_	_	4	advcl	_	_
+8	40	_	NUM	_	_	7	nummod	_	_
+9	นาที	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	เนื่องจาก	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+11	ฝน	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+12	ตก	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+13	หนัก	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+14	และ	_	CCONJ	_	_	15	cc	_	SpaceAfter=No
+15	มี	_	VERB	_	_	12	conj	_	SpaceAfter=No
+16	ฟ้าผ่า	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ใกล้	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	สนาม	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = soc-26
+# text = ละครโทรทัศน์เรื่องใหม่ของช่อง 9 ได้รับความนิยมอย่างมากในกลุ่มผู้ชมวัยรุ่น
+1	ละคร	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	โทรทัศน์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	เรื่อง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	ใหม่	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+5	ของ	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ช่อง	_	NOUN	_	_	1	nmod	_	_
+7	9	_	NUM	_	_	6	nummod	_	_
+8	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	รับ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ความ	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+11	นิยม	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	อย่าง	_	PART	_	_	13	mark	_	SpaceAfter=No
+13	มาก	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	กลุ่ม	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+16	ผู้	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ชม	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	วัยรุ่น	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = soc-27
+# text = นักแสดงนำทั้งสองคนเคยร่วมงานกันมาแล้วในภาพยนตร์เมื่อปี 2562
+1	นัก	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	แสดง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	นำ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	ทั้ง	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	สอง	_	NUM	_	_	1	nummod	_	SpaceAfter=No
+6	คน	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	เคย	_	AUX	_	_	8	aux	_	SpaceAfter=No
+8	ร่วม	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	งาน	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	กัน	_	PRON	_	_	8	obl	_	SpaceAfter=No
+11	มา	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+12	แล้ว	_	AUX	_	_	8	aux	_	SpaceAfter=No
+13	ใน	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ภาพยนตร์	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+15	เมื่อ	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ปี	_	NOUN	_	_	8	obl	_	_
+17	2562	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+
+# sent_id = soc-28
+# text = วงดนตรีอินดี้จากเชียงใหม่จะออกทัวร์คอนเสิร์ต 12 จังหวัดตลอดเดือนพฤศจิกายน
+1	วง	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ดนตรี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	อินดี้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	จาก	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	เชียงใหม่	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+6	จะ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ทัวร์	_	VERB	_	_	7	xcomp	_	SpaceAfter=No
+9	คอนเสิร์ต	_	NOUN	_	_	8	obj	_	_
+10	12	_	NUM	_	_	11	nummod	_	_
+11	จังหวัด	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+12	ตลอด	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	เดือน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+14	พฤศจิกายน	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+
+# sent_id = soc-29
+# text = "พวกเราตื่นเต้นมากค่ะ เพราะนี่เป็นครั้งแรกที่ได้เล่นในเวทีใหญ่ขนาดนี้" นักร้องนำของวงกล่าว
+1	"	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+2	พวกเรา	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	ตื่นเต้น	_	VERB	_	_	25	dislocated	_	SpaceAfter=No
+4	มาก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+5	ค่ะ	_	PART	_	_	3	discourse	_	_
+6	เพราะ	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+7	นี่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+8	เป็น	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	ครั้ง	_	NOUN	_	_	3	advcl	_	SpaceAfter=No
+10	แรก	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+11	ที่	_	PRON	_	_	13	obl	_	SpaceAfter=No
+12	ได้	_	AUX	_	_	13	aux	_	SpaceAfter=No
+13	เล่น	_	VERB	_	_	9	acl	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	เวที	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	ใหญ่	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ขนาด	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+18	นี้	_	DET	_	_	17	det	_	SpaceAfter=No
+19	"	_	PUNCT	_	_	3	punct	_	_
+20	นัก	_	NOUN	_	_	25	nsubj	_	SpaceAfter=No
+21	ร้อง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	นำ	_	VERB	_	_	20	acl	_	SpaceAfter=No
+23	ของ	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	วง	_	NOUN	_	_	20	nmod	_	SpaceAfter=No
+25	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+
+# sent_id = soc-30
+# text = เทศกาลภาพยนตร์สั้นปีนี้มีผลงานส่งเข้าประกวดทั้งหมด 245 เรื่องจาก 18 ประเทศ
+1	เทศกาล	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ภาพยนตร์	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	สั้น	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	ปี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	นี้	_	DET	_	_	4	det	_	SpaceAfter=No
+6	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ผล	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	งาน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ส่ง	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	เข้า	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ประกวด	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ทั้งหมด	_	ADV	_	_	13	advmod	_	_
+13	245	_	NUM	_	_	7	nummod	_	_
+14	เรื่อง	_	NOUN	_	_	13	clf	_	SpaceAfter=No
+15	จาก	_	ADP	_	_	17	case	_	_
+16	18	_	NUM	_	_	17	nummod	_	_
+17	ประเทศ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+
+# sent_id = soc-31
+# text = มหาวิทยาลัยแห่งหนึ่งในภาคเหนือประกาศงดเก็บค่าเทอมสำหรับนักศึกษาที่ครอบครัวได้รับผลกระทบจากน้ำท่วม
+1	มหาวิทยาลัย	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+4	ใน	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ภาค	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	เหนือ	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	งด	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+9	เก็บ	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ค่า	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	เทอม	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	สำหรับ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	นัก	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+14	ศึกษา	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ที่	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	ครอบครัว	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	ได้	_	VERB	_	_	13	acl	_	SpaceAfter=No
+18	รับ	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ผลกระทบ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+20	จาก	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	น้ำท่วม	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = soc-32
+# text = อาจารย์สมศักดิ์ ใจดี ผู้อำนวยการโรงเรียนบ้านห้วยทราย เล่าว่านักเรียนส่วนใหญ่ต้องเดินเท้ามาเรียนวันละหลายกิโลเมตร
+1	อาจารย์	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	สมศักดิ์	_	PROPN	_	_	1	flat	_	_
+3	ใจดี	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	อำนวย	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	การ	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	โรง	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	เรียน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	บ้านห้วยทราย	_	PROPN	_	_	7	nmod	_	_
+10	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+12	นัก	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+13	เรียน	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	ส่วนใหญ่	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+15	ต้อง	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	เดิน	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+17	เท้า	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	มา	_	VERB	_	_	16	compound	_	SpaceAfter=No
+19	เรียน	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	วัน	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+21	ละ	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+22	หลาย	_	ADV	_	_	23	advmod	_	SpaceAfter=No
+23	กิโลเมตร	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+
+# sent_id = soc-33
+# text = ผลการสอบวัดระดับความรู้ภาษาอังกฤษของนักเรียนไทยปีนี้ดีขึ้นเล็กน้อยเมื่อเทียบกับปีที่แล้ว
+1	ผล	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	สอบ	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	วัด	_	VERB	_	_	3	compound	_	SpaceAfter=No
+5	ระดับ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ความ	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	รู้	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ภาษา	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	อังกฤษ	_	PROPN	_	_	8	nmod	_	SpaceAfter=No
+10	ของ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	นัก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+12	เรียน	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ไทย	_	PROPN	_	_	11	nmod	_	SpaceAfter=No
+14	ปี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+15	นี้	_	DET	_	_	14	det	_	SpaceAfter=No
+16	ดี	_	VERB	_	_	0	root	_	SpaceAfter=No
+17	ขึ้น	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+18	เล็ก	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+19	น้อย	_	ADV	_	_	18	compound	_	SpaceAfter=No
+20	เมื่อ	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+21	เทียบ	_	VERB	_	_	16	advcl	_	SpaceAfter=No
+22	กับ	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ปี	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+24	ที่	_	PART	_	_	23	amod	_	SpaceAfter=No
+25	แล้ว	_	ADV	_	_	24	advmod	_	SpaceAfter=No
+
+# sent_id = soc-34
+# text = ครูอาสาคนหนึ่งถามเด็ก ๆ ว่าโตขึ้นอยากทำอาชีพอะไร
+1	ครู	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	อาสา	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ถาม	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	เด็ก	_	NOUN	_	_	5	obj	_	_
+7	ๆ	_	PUNCT	_	_	6	punct	_	_
+8	ว่า	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+9	โต	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+10	ขึ้น	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	อยาก	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+12	ทำ	_	VERB	_	_	11	xcomp	_	SpaceAfter=No
+13	อาชีพ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	อะไร	_	DET	_	_	13	det	_	SpaceAfter=No
+
+# sent_id = soc-35
+# text = นักวิชาการด้านการศึกษาเสนอให้รัฐบาลเพิ่มงบประมาณสำหรับโรงเรียนขนาดเล็กในพื้นที่ห่างไกล
+1	นัก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	วิชาการ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ด้าน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ศึกษา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	เสนอ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ให้	_	SCONJ	_	_	9	mark	_	SpaceAfter=No
+8	รัฐบาล	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+9	เพิ่ม	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+10	งบ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ประมาณ	_	NOUN	_	_	10	compound	_	SpaceAfter=No
+12	สำหรับ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	โรง	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+14	เรียน	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ขนาด	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	เล็ก	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	พื้นที่	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+19	ห่างไกล	_	ADJ	_	_	18	amod	_	SpaceAfter=No
+
+# sent_id = soc-36
+# text = ชาวบ้านในชุมชนริมทางรถไฟรวมตัวกันยื่นหนังสือคัดค้านโครงการรื้อย้ายที่อยู่อาศัย
+1	ชาว	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	บ้าน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	ชุมชน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ริม	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ทาง	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	รถ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ไฟ	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	รวม	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	ตัว	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	กัน	_	PRON	_	_	9	obl	_	SpaceAfter=No
+12	ยื่น	_	VERB	_	_	9	compound	_	SpaceAfter=No
+13	หนังสือ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	คัดค้าน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	โครงการ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	รื้อ	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	ย้าย	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ที่อยู่	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+19	อาศัย	_	VERB	_	_	18	acl	_	SpaceAfter=No
+
+# sent_id = soc-37
+# text = ตำรวจระบุว่าผู้ต้องหาทั้งสามคนขายบัตรคอนเสิร์ตปลอมผ่านทางออนไลน์ให้แก่ผู้เสียหายกว่า 200 ราย
+1	ตำรวจ	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+4	ผู้	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+5	ต้อง	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	หา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+7	ทั้ง	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	สาม	_	NUM	_	_	4	nummod	_	SpaceAfter=No
+9	คน	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	ขาย	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+11	บัตร	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	คอนเสิร์ต	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+13	ปลอม	_	VERB	_	_	11	acl	_	SpaceAfter=No
+14	ผ่าน	_	VERB	_	_	10	advcl	_	SpaceAfter=No
+15	ทาง	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ออนไลน์	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ให้	_	VERB	_	_	10	compound	_	SpaceAfter=No
+18	แก่	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ผู้	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+20	เสีย	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	หาย	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	กว่า	_	ADV	_	_	23	advmod	_	_
+23	200	_	NUM	_	_	19	nummod	_	_
+24	ราย	_	NOUN	_	_	23	clf	_	SpaceAfter=No
+
+# sent_id = soc-38
+# text = คุณมีอะไรอยากฝากถึงแฟนเพลงที่รอชมคอนเสิร์ตบ้างไหมครับ
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	อะไร	_	PRON	_	_	2	obj	_	SpaceAfter=No
+4	อยาก	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	ฝาก	_	VERB	_	_	4	xcomp	_	SpaceAfter=No
+6	ถึง	_	ADP	_	_	7	case	_	SpaceAfter=No
+7	แฟน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+8	เพลง	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ที่	_	PRON	_	_	10	nsubj	_	SpaceAfter=No
+10	รอ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+11	ชม	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	คอนเสิร์ต	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	บ้าง	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+14	ไหม	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+15	ครับ	_	PART	_	_	2	discourse	_	SpaceAfter=No
+
+# sent_id = soc-39
+# text = อยากให้ทุกคนดูแลสุขภาพและมาสนุกด้วยกันค่ะ
+1	อยาก	_	VERB	_	_	0	root	_	SpaceAfter=No
+2	ให้	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+3	ทุก	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	คน	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+5	ดู	_	VERB	_	_	1	ccomp	_	SpaceAfter=No
+6	แล	_	VERB	_	_	5	compound	_	SpaceAfter=No
+7	สุขภาพ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+8	และ	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	มา	_	VERB	_	_	5	conj	_	SpaceAfter=No
+10	สนุก	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ด้วยกัน	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+12	ค่ะ	_	PART	_	_	1	discourse	_	SpaceAfter=No
+
+# sent_id = soc-40
+# text = ผลสำรวจล่าสุดพบว่า ผู้สูงอายุร้อยละ 35 ยังไม่เคยใช้บริการธนาคารผ่านโทรศัพท์มือถือ
+1	ผล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	สำรวจ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ล่าสุด	_	ADJ	_	_	1	amod	_	SpaceAfter=No
+4	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	14	mark	_	_
+6	ผู้	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+7	สูง	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	อายุ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ร้อยละ	_	NOUN	_	_	6	nmod	_	_
+10	35	_	NUM	_	_	9	nummod	_	_
+11	ยัง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+13	เคย	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	ใช้	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+15	บริการ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ธนาคาร	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ผ่าน	_	VERB	_	_	14	advcl	_	SpaceAfter=No
+18	โทรศัพท์มือถือ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = soc-41
+# text = ดร.วรรณา ทองประเสริฐ คณบดีคณะครุศาสตร์ กล่าวว่า มหาวิทยาลัยจะเปิดหลักสูตรครูสองภาษาในปีการศึกษา 2570
+1	ดร.	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	วรรณา	_	PROPN	_	_	1	flat	_	_
+3	ทองประเสริฐ	_	PROPN	_	_	2	flat	_	_
+4	คณบดี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	คณะ	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ครุศาสตร์	_	NOUN	_	_	5	nmod	_	_
+7	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	11	mark	_	_
+9	มหาวิทยาลัย	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	จะ	_	AUX	_	_	11	aux	_	SpaceAfter=No
+11	เปิด	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+12	หลักสูตร	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ครู	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	สอง	_	NUM	_	_	15	nummod	_	SpaceAfter=No
+15	ภาษา	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ปี	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+18	การ	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+19	ศึกษา	_	VERB	_	_	18	acl	_	_
+20	2570	_	NUM	_	_	17	nummod	_	SpaceAfter=No
+
+# sent_id = soc-42
+# text = นักเรียนชั้นมัธยมศึกษาปีที่ 5 จำนวน 3 คนจากโรงเรียนในจังหวัดลำปางคว้ารางวัลชนะเลิศการแข่งขันหุ่นยนต์ระดับประเทศ
+1	นัก	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+2	เรียน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ชั้น	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	มัธยม	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ศึกษา	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ปี	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+7	ที่	_	PART	_	_	6	amod	_	_
+8	5	_	NUM	_	_	7	nummod	_	_
+9	จำนวน	_	NOUN	_	_	1	nmod	_	_
+10	3	_	NUM	_	_	9	nummod	_	_
+11	คน	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+12	จาก	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	โรง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+14	เรียน	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	จังหวัด	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+17	ลำปาง	_	PROPN	_	_	16	nmod	_	SpaceAfter=No
+18	คว้า	_	VERB	_	_	0	root	_	SpaceAfter=No
+19	รางวัล	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	ชนะเลิศ	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	การ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+22	แข่งขัน	_	VERB	_	_	21	acl	_	SpaceAfter=No
+23	หุ่นยนต์	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+24	ระดับ	_	NOUN	_	_	21	nmod	_	SpaceAfter=No
+25	ประเทศ	_	NOUN	_	_	24	nmod	_	SpaceAfter=No
+
+# sent_id = soc-43
+# text = "เราซ้อมกันทุกวันหลังเลิกเรียนจนถึงสองทุ่มเลยครับ" หนึ่งในสมาชิกทีมเล่าด้วยรอยยิ้ม
+1	"	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+2	เรา	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	ซ้อม	_	VERB	_	_	20	dislocated	_	SpaceAfter=No
+4	กัน	_	PRON	_	_	3	obl	_	SpaceAfter=No
+5	ทุก	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+6	วัน	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+7	หลัง	_	SCONJ	_	_	8	mark	_	SpaceAfter=No
+8	เลิก	_	VERB	_	_	3	advcl	_	SpaceAfter=No
+9	เรียน	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	จนถึง	_	ADP	_	_	12	case	_	SpaceAfter=No
+11	สอง	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+12	ทุ่ม	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+13	เลย	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+14	ครับ	_	PART	_	_	3	discourse	_	SpaceAfter=No
+15	"	_	PUNCT	_	_	3	punct	_	_
+16	หนึ่ง	_	NUM	_	_	20	nsubj	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	สมาชิก	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+19	ทีม	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+21	ด้วย	_	ADP	_	_	22	case	_	SpaceAfter=No
+22	รอยยิ้ม	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+
+# sent_id = soc-44
+# text = ทีมบาสเกตบอลชายของมหาวิทยาลัยถูกปรับแพ้ เพราะส่งผู้เล่นที่ไม่มีสิทธิ์ลงแข่งขัน
+1	ทีม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	บาสเกตบอล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ชาย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ของ	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	มหาวิทยาลัย	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ถูก	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	ปรับ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	แพ้	_	VERB	_	_	7	compound	_	_
+9	เพราะ	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+10	ส่ง	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+11	ผู้	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	เล่น	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ที่	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+15	มี	_	VERB	_	_	11	acl	_	SpaceAfter=No
+16	สิทธิ์	_	NOUN	_	_	15	obj	_	SpaceAfter=No
+17	ลง	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	แข่งขัน	_	VERB	_	_	17	compound	_	SpaceAfter=No
+
+# sent_id = soc-45
+# text = ศิลปินลูกทุ่งชื่อดังโดนวิจารณ์อย่างหนักหลังโพสต์ข้อความเกี่ยวกับแฟนคลับในโซเชียลมีเดีย
+1	ศิลปิน	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ลูกทุ่ง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ชื่อ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ดัง	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	โดน	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	วิจารณ์	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	อย่าง	_	PART	_	_	8	mark	_	SpaceAfter=No
+8	หนัก	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+9	หลัง	_	SCONJ	_	_	10	mark	_	SpaceAfter=No
+10	โพสต์	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+11	ข้อความ	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	เกี่ยวกับ	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	แฟนคลับ	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	โซเชียลมีเดีย	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+
+# sent_id = soc-46
+# text = ต่อมาเขาได้ออกมาขอโทษผ่านวิดีโอสั้น ๆ และยืนยันว่าไม่ได้มีเจตนาจะดูถูกใคร
+1	ต่อมา	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+2	เขา	_	PRON	_	_	4	nsubj	_	SpaceAfter=No
+3	ได้	_	AUX	_	_	4	aux	_	SpaceAfter=No
+4	ออก	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	มา	_	VERB	_	_	4	compound	_	SpaceAfter=No
+6	ขอโทษ	_	VERB	_	_	4	compound	_	SpaceAfter=No
+7	ผ่าน	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+8	วิดีโอ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	สั้น	_	ADJ	_	_	8	amod	_	_
+10	ๆ	_	PUNCT	_	_	9	punct	_	_
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	ยืนยัน	_	VERB	_	_	4	conj	_	SpaceAfter=No
+13	ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+15	ได้	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	มี	_	VERB	_	_	12	ccomp	_	SpaceAfter=No
+17	เจตนา	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	จะ	_	AUX	_	_	19	aux	_	SpaceAfter=No
+19	ดูถูก	_	VERB	_	_	17	acl	_	SpaceAfter=No
+20	ใคร	_	PRON	_	_	19	obj	_	SpaceAfter=No
+
+# sent_id = soc-47
+# text = ค่ายเพลง "สตาร์ไลท์ เรคคอร์ดส" เปิดออดิชันหาศิลปินหน้าใหม่ อายุระหว่าง 15-22 ปี
+1	ค่าย	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	เพลง	_	NOUN	_	_	1	nmod	_	_
+3	"	_	PUNCT	_	_	4	punct	_	SpaceAfter=No
+4	สตาร์ไลท์	_	PROPN	_	_	1	nmod	_	_
+5	เรคคอร์ดส	_	PROPN	_	_	4	flat	_	SpaceAfter=No
+6	"	_	PUNCT	_	_	4	punct	_	_
+7	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ออดิชัน	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	หา	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ศิลปิน	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	หน้า	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	ใหม่	_	ADJ	_	_	11	amod	_	_
+13	อายุ	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+14	ระหว่าง	_	ADP	_	_	15	case	_	_
+15	15	_	NUM	_	_	13	nmod	_	SpaceAfter=No
+16	-	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+17	22	_	NUM	_	_	15	flat	_	_
+18	ปี	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+
+# sent_id = soc-48
+# text = ผู้ที่สนใจสามารถส่งคลิปการร้องเพลงความยาวไม่เกิน 3 นาทีมาได้จนถึงวันที่ 30 มิถุนายน
+1	ผู้	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ที่	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+3	สนใจ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+4	สามารถ	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	คลิป	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	การ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	ร้อง	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	เพลง	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ความ	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+11	ยาว	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	เกิน	_	VERB	_	_	10	acl	_	_
+14	3	_	NUM	_	_	15	nummod	_	_
+15	นาที	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+16	มา	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+17	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+18	จนถึง	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	วัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+20	ที่	_	PART	_	_	19	amod	_	_
+21	30	_	NUM	_	_	20	nummod	_	_
+22	มิถุนายน	_	NOUN	_	_	21	flat	_	SpaceAfter=No
+
+# sent_id = soc-49
+# text = กรุงเทพมหานคร (กทม.) เตรียมจัดกิจกรรมวิ่งการกุศลรอบสวนเบญจรงค์ในวันอาทิตย์ที่ 8 มีนาคม
+1	กรุงเทพมหานคร	_	PROPN	_	_	5	nsubj	_	_
+2	(	_	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	กทม.	_	PROPN	_	_	1	appos	_	SpaceAfter=No
+4	)	_	PUNCT	_	_	3	punct	_	_
+5	เตรียม	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	จัด	_	VERB	_	_	5	xcomp	_	SpaceAfter=No
+7	กิจกรรม	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	วิ่ง	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	การ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+10	กุศล	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	รอบ	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	สวน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+13	เบญจรงค์	_	PROPN	_	_	12	nmod	_	SpaceAfter=No
+14	ใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	วัน	_	NOUN	_	_	6	obl	_	SpaceAfter=No
+16	อาทิตย์	_	PROPN	_	_	15	compound	_	SpaceAfter=No
+17	ที่	_	PART	_	_	15	amod	_	_
+18	8	_	NUM	_	_	17	nummod	_	_
+19	มีนาคม	_	NOUN	_	_	18	flat	_	SpaceAfter=No
+
+# sent_id = soc-50
+# text = นอกจากนี้ ยังมีการตรวจสุขภาพฟรีและแจกเสื้อที่ระลึกให้แก่ผู้เข้าร่วมทุกคน
+1	นอกจากนี้	_	CCONJ	_	_	3	cc	_	_
+2	ยัง	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ตรวจ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	สุขภาพ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ฟรี	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+8	และ	_	CCONJ	_	_	9	cc	_	SpaceAfter=No
+9	แจก	_	VERB	_	_	5	conj	_	SpaceAfter=No
+10	เสื้อ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ที่ระลึก	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+12	ให้	_	VERB	_	_	9	compound	_	SpaceAfter=No
+13	แก่	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ผู้	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	เข้า	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	ร่วม	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ทุก	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	คน	_	NOUN	_	_	14	clf	_	SpaceAfter=No
+
+# sent_id = soc-51
+# text = นายกเทศมนตรีถามชาวบ้านว่า "อยากให้เทศบาลช่วยเรื่องอะไรมากที่สุดครับ"
+1	นายก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	เทศมนตรี	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ถาม	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ชาว	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	บ้าน	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ว่า	_	SCONJ	_	_	8	mark	_	_
+7	"	_	PUNCT	_	_	8	punct	_	SpaceAfter=No
+8	อยาก	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+9	ให้	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+10	เทศบาล	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+11	ช่วย	_	VERB	_	_	8	ccomp	_	SpaceAfter=No
+12	เรื่อง	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	อะไร	_	DET	_	_	12	det	_	SpaceAfter=No
+14	มาก	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+15	ที่สุด	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	ครับ	_	PART	_	_	8	discourse	_	SpaceAfter=No
+17	"	_	PUNCT	_	_	8	punct	_	SpaceAfter=No
+
+# sent_id = soc-52
+# text = "ไฟถนนครับ ตอนกลางคืนมืดมาก เด็ก ๆ กลับบ้านลำบาก" ชายสูงอายุคนหนึ่งตอบ
+1	"	_	PUNCT	_	_	2	punct	_	SpaceAfter=No
+2	ไฟ	_	NOUN	_	_	20	dislocated	_	SpaceAfter=No
+3	ถนน	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	ครับ	_	PART	_	_	2	discourse	_	_
+5	ตอน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+6	กลางคืน	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	มืด	_	VERB	_	_	2	parataxis	_	SpaceAfter=No
+8	มาก	_	ADV	_	_	7	advmod	_	_
+9	เด็ก	_	NOUN	_	_	11	nsubj	_	_
+10	ๆ	_	PUNCT	_	_	9	punct	_	_
+11	กลับ	_	VERB	_	_	7	parataxis	_	SpaceAfter=No
+12	บ้าน	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ลำบาก	_	VERB	_	_	11	compound	_	SpaceAfter=No
+14	"	_	PUNCT	_	_	2	punct	_	_
+15	ชาย	_	NOUN	_	_	20	nsubj	_	SpaceAfter=No
+16	สูง	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	อายุ	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	คน	_	NOUN	_	_	15	clf	_	SpaceAfter=No
+19	หนึ่ง	_	DET	_	_	15	det	_	SpaceAfter=No
+20	ตอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+
+# sent_id = soc-53
+# text = ผู้ชมหลายพันคนส่งเสียงเชียร์ดังกึกก้องเมื่อนักกีฬาเจ้าบ้านวิ่งเข้าเส้นชัยเป็นคนแรก
+1	ผู้	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ชม	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	หลาย	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	พัน	_	NUM	_	_	1	nummod	_	SpaceAfter=No
+5	คน	_	NOUN	_	_	4	clf	_	SpaceAfter=No
+6	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	เสียง	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	เชียร์	_	VERB	_	_	7	acl	_	SpaceAfter=No
+9	ดัง	_	ADJ	_	_	7	amod	_	SpaceAfter=No
+10	กึกก้อง	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	เมื่อ	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+12	นัก	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+13	กีฬา	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	เจ้าบ้าน	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	วิ่ง	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+16	เข้า	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	เส้น	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ชัย	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	เป็น	_	AUX	_	_	20	cop	_	SpaceAfter=No
+20	คน	_	NOUN	_	_	15	advcl	_	SpaceAfter=No
+21	แรก	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+
+# sent_id = soc-54
+# text = หลังจบการแข่งขัน นักกีฬาทั้งสองฝ่ายต่างเดินเข้ามาจับมือและกอดกันกลางสนาม
+1	หลัง	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	จบ	_	VERB	_	_	11	advcl	_	SpaceAfter=No
+3	การ	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	แข่งขัน	_	VERB	_	_	3	acl	_	_
+5	นัก	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+6	กีฬา	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	ทั้ง	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	สอง	_	NUM	_	_	5	nummod	_	SpaceAfter=No
+9	ฝ่าย	_	NOUN	_	_	8	clf	_	SpaceAfter=No
+10	ต่าง	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+11	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	เข้า	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	มา	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	จับ	_	VERB	_	_	11	compound	_	SpaceAfter=No
+15	มือ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	กอด	_	VERB	_	_	14	conj	_	SpaceAfter=No
+18	กัน	_	PRON	_	_	17	obj	_	SpaceAfter=No
+19	กลาง	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	สนาม	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = soc-55
+# text = ครูประจำชั้นสังเกตว่านักเรียนที่ใช้โทรศัพท์ก่อนนอนมักจะง่วงนอนในคาบเช้า
+1	ครู	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ประจำ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	ชั้น	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	สังเกต	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+6	นัก	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+7	เรียน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	ใช้	_	VERB	_	_	6	acl	_	SpaceAfter=No
+10	โทรศัพท์	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	ก่อน	_	SCONJ	_	_	12	mark	_	SpaceAfter=No
+12	นอน	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+13	มัก	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+14	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	ง่วง	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+16	นอน	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ใน	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	คาบ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+19	เช้า	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+
+# sent_id = soc-56
+# text = งานวิจัยของคณะแพทยศาสตร์ระบุว่า เด็กอายุต่ำกว่า 5 ปีไม่ควรดูหน้าจอเกินวันละ 1 ชั่วโมง
+1	งาน	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	วิจัย	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ของ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	คณะ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	แพทยศาสตร์	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+6	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	16	mark	_	_
+8	เด็ก	_	NOUN	_	_	16	nsubj	_	SpaceAfter=No
+9	อายุ	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ต่ำ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	กว่า	_	ADP	_	_	12	case	_	_
+12	5	_	NUM	_	_	10	obl	_	_
+13	ปี	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ไม่	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+15	ควร	_	AUX	_	_	16	aux	_	SpaceAfter=No
+16	ดู	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+17	หน้า	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	จอ	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	เกิน	_	VERB	_	_	16	compound	_	SpaceAfter=No
+20	วัน	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+21	ละ	_	ADV	_	_	20	advmod	_	_
+22	1	_	NUM	_	_	23	nummod	_	_
+23	ชั่วโมง	_	NOUN	_	_	19	obj	_	SpaceAfter=No
+
+# sent_id = soc-57
+# text = กองทุนเพื่อการศึกษาแห่งนี้ก่อตั้งขึ้นโดยอดีตนักฟุตบอลทีมชาติเมื่อสิบปีก่อน
+1	กอง	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ทุน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	เพื่อ	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ศึกษา	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+7	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+8	ก่อ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ตั้ง	_	VERB	_	_	8	compound	_	SpaceAfter=No
+10	ขึ้น	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+11	โดย	_	ADP	_	_	13	case	_	SpaceAfter=No
+12	อดีต	_	ADJ	_	_	13	amod	_	SpaceAfter=No
+13	นัก	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+14	ฟุตบอล	_	NOUN	_	_	13	compound	_	SpaceAfter=No
+15	ทีม	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	ชาติ	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	เมื่อ	_	ADP	_	_	19	case	_	SpaceAfter=No
+18	สิบ	_	NUM	_	_	19	nummod	_	SpaceAfter=No
+19	ปี	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+20	ก่อน	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = soc-58
+# text = แต่ละปีกองทุนมอบทุนให้นักเรียนที่เรียนดีแต่ขาดแคลนทุนทรัพย์ประมาณ 100 ทุน
+1	แต่ละ	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+2	ปี	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+3	กอง	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+4	ทุน	_	NOUN	_	_	3	compound	_	SpaceAfter=No
+5	มอบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ทุน	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ให้	_	VERB	_	_	5	compound	_	SpaceAfter=No
+8	นัก	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เรียน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ที่	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	เรียน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+12	ดี	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+13	แต่	_	CCONJ	_	_	14	cc	_	SpaceAfter=No
+14	ขาดแคลน	_	VERB	_	_	11	conj	_	SpaceAfter=No
+15	ทุน	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ทรัพย์	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ประมาณ	_	ADV	_	_	18	advmod	_	_
+18	100	_	NUM	_	_	6	nummod	_	_
+19	ทุน	_	NOUN	_	_	18	clf	_	SpaceAfter=No
+
+# sent_id = soc-59
+# text = ถ้าย้อนเวลากลับไปได้ คุณจะเลือกเป็นนักฟุตบอลอีกไหมครับ
+1	ถ้า	_	SCONJ	_	_	2	mark	_	SpaceAfter=No
+2	ย้อน	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+3	เวลา	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	กลับ	_	VERB	_	_	2	compound	_	SpaceAfter=No
+5	ไป	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+6	ได้	_	AUX	_	_	2	aux	_	_
+7	คุณ	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+8	จะ	_	AUX	_	_	9	aux	_	SpaceAfter=No
+9	เลือก	_	VERB	_	_	0	root	_	SpaceAfter=No
+10	เป็น	_	AUX	_	_	11	cop	_	SpaceAfter=No
+11	นัก	_	NOUN	_	_	9	xcomp	_	SpaceAfter=No
+12	ฟุตบอล	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	อีก	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+14	ไหม	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+15	ครับ	_	PART	_	_	9	discourse	_	SpaceAfter=No
+
+# sent_id = soc-60
+# text = เลือกครับ เพราะฟุตบอลทำให้ผมมีทุกอย่างในวันนี้
+1	เลือก	_	VERB	_	_	0	root	_	SpaceAfter=No
+2	ครับ	_	PART	_	_	1	discourse	_	_
+3	เพราะ	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+4	ฟุตบอล	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+5	ทำให้	_	VERB	_	_	1	advcl	_	SpaceAfter=No
+6	ผม	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	มี	_	VERB	_	_	5	ccomp	_	SpaceAfter=No
+8	ทุก	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	อย่าง	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	ใน	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	วัน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+12	นี้	_	DET	_	_	11	det	_	SpaceAfter=No
+
+# sent_id = soc-61
+# text = สมาคมผู้ปกครองและครูเรียกร้องให้โรงเรียนลดค่าใช้จ่ายในการทัศนศึกษานอกสถานที่
+1	สมาคม	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ปกครอง	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	และ	_	CCONJ	_	_	5	cc	_	SpaceAfter=No
+5	ครู	_	NOUN	_	_	2	conj	_	SpaceAfter=No
+6	เรียก	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ร้อง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ให้	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+9	โรง	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	เรียน	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ลด	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+12	ค่า	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ใช้	_	VERB	_	_	12	acl	_	SpaceAfter=No
+14	จ่าย	_	VERB	_	_	13	compound	_	SpaceAfter=No
+15	ใน	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	การ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+17	ทัศนศึกษา	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	นอก	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	สถานที่	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = soc-62
+# text = นางบุษบา แก้วมณี ผู้ปกครองนักเรียนชั้นประถมศึกษาปีที่ 4 บอกว่าค่าใช้จ่ายปีละเกือบหมื่นบาทถือเป็นภาระหนักสำหรับครอบครัวรายได้น้อย
+1	นาง	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+2	บุษบา	_	PROPN	_	_	1	flat	_	_
+3	แก้วมณี	_	PROPN	_	_	2	flat	_	_
+4	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	ปกครอง	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	นัก	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	เรียน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ชั้น	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+9	ประถม	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	ศึกษา	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ปี	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+12	ที่	_	PART	_	_	11	amod	_	_
+13	4	_	NUM	_	_	12	nummod	_	_
+14	บอก	_	VERB	_	_	0	root	_	SpaceAfter=No
+15	ว่า	_	SCONJ	_	_	24	mark	_	SpaceAfter=No
+16	ค่า	_	NOUN	_	_	24	nsubj	_	SpaceAfter=No
+17	ใช้	_	VERB	_	_	16	acl	_	SpaceAfter=No
+18	จ่าย	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	ปี	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+20	ละ	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+21	เกือบ	_	ADV	_	_	22	advmod	_	SpaceAfter=No
+22	หมื่น	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+23	บาท	_	NOUN	_	_	22	clf	_	SpaceAfter=No
+24	ถือ	_	VERB	_	_	14	ccomp	_	SpaceAfter=No
+25	เป็น	_	AUX	_	_	26	cop	_	SpaceAfter=No
+26	ภาระ	_	NOUN	_	_	24	xcomp	_	SpaceAfter=No
+27	หนัก	_	ADJ	_	_	26	amod	_	SpaceAfter=No
+28	สำหรับ	_	ADP	_	_	29	case	_	SpaceAfter=No
+29	ครอบครัว	_	NOUN	_	_	26	nmod	_	SpaceAfter=No
+30	รายได้	_	NOUN	_	_	29	nmod	_	SpaceAfter=No
+31	น้อย	_	ADJ	_	_	30	amod	_	SpaceAfter=No
+
+# sent_id = soc-63
+# text = ขณะที่ฝ่ายบริหารโรงเรียนชี้แจงว่า เงินดังกล่าวใช้เป็นค่ารถและค่าที่พักเท่านั้น
+1	ขณะที่	_	CCONJ	_	_	6	cc	_	SpaceAfter=No
+2	ฝ่าย	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+3	บริหาร	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	โรง	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	เรียน	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ชี้	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	แจง	_	VERB	_	_	6	compound	_	SpaceAfter=No
+8	ว่า	_	SCONJ	_	_	11	mark	_	_
+9	เงิน	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+10	ดังกล่าว	_	DET	_	_	9	det	_	SpaceAfter=No
+11	ใช้	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+12	เป็น	_	AUX	_	_	13	cop	_	SpaceAfter=No
+13	ค่า	_	NOUN	_	_	11	xcomp	_	SpaceAfter=No
+14	รถ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	และ	_	CCONJ	_	_	16	cc	_	SpaceAfter=No
+16	ค่า	_	NOUN	_	_	13	conj	_	SpaceAfter=No
+17	ที่	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+18	พัก	_	VERB	_	_	17	compound	_	SpaceAfter=No
+19	เท่านั้น	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+
+# sent_id = soc-64
+# text = นักกอล์ฟสาวไทยวัย 17 ปีทำสกอร์รวม 12 อันเดอร์พาร์ คว้าแชมป์รายการสมัครเล่นที่ประเทศเกาหลีใต้
+1	นัก	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	กอล์ฟ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	สาว	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+5	วัย	_	NOUN	_	_	1	nmod	_	_
+6	17	_	NUM	_	_	5	nummod	_	_
+7	ปี	_	NOUN	_	_	6	clf	_	SpaceAfter=No
+8	ทำ	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	สกอร์	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	รวม	_	VERB	_	_	9	acl	_	_
+11	12	_	NUM	_	_	12	nummod	_	_
+12	อันเดอร์พาร์	_	NOUN	_	_	10	obj	_	_
+13	คว้า	_	VERB	_	_	8	conj	_	SpaceAfter=No
+14	แชมป์	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	รายการ	_	NOUN	_	_	14	nmod	_	SpaceAfter=No
+16	สมัคร	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	เล่น	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	ที่	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ประเทศ	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+20	เกาหลีใต้	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+
+# sent_id = soc-65
+# text = นี่เป็นแชมป์รายการที่สามของเธอในปีนี้ ต่อจากรายการที่สิงคโปร์และมาเลเซีย
+1	นี่	_	PRON	_	_	3	nsubj	_	SpaceAfter=No
+2	เป็น	_	AUX	_	_	3	cop	_	SpaceAfter=No
+3	แชมป์	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	รายการ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+5	ที่	_	PART	_	_	4	amod	_	SpaceAfter=No
+6	สาม	_	NUM	_	_	5	nummod	_	SpaceAfter=No
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	เธอ	_	PRON	_	_	3	nmod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ปี	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	_
+12	ต่อ	_	VERB	_	_	3	acl	_	SpaceAfter=No
+13	จาก	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	รายการ	_	NOUN	_	_	12	obl	_	SpaceAfter=No
+15	ที่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	สิงคโปร์	_	PROPN	_	_	14	nmod	_	SpaceAfter=No
+17	และ	_	CCONJ	_	_	18	cc	_	SpaceAfter=No
+18	มาเลเซีย	_	PROPN	_	_	16	conj	_	SpaceAfter=No
+
+# sent_id = soc-66
+# text = "หนูไม่ได้คิดเรื่องผลการแข่งขันเลยค่ะ แค่ตั้งใจตีทีละหลุมให้ดีที่สุด" เธอกล่าว
+1	"	_	PUNCT	_	_	5	punct	_	SpaceAfter=No
+2	หนู	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+3	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+4	ได้	_	AUX	_	_	5	aux	_	SpaceAfter=No
+5	คิด	_	VERB	_	_	22	dislocated	_	SpaceAfter=No
+6	เรื่อง	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ผล	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	แข่งขัน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	เลย	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+11	ค่ะ	_	PART	_	_	5	discourse	_	_
+12	แค่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	ตั้งใจ	_	VERB	_	_	5	parataxis	_	SpaceAfter=No
+14	ตี	_	VERB	_	_	13	xcomp	_	SpaceAfter=No
+15	ทีละ	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	หลุม	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+17	ให้	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+18	ดี	_	VERB	_	_	14	advcl	_	SpaceAfter=No
+19	ที่สุด	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+20	"	_	PUNCT	_	_	5	punct	_	_
+21	เธอ	_	PRON	_	_	22	nsubj	_	SpaceAfter=No
+22	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+
+# sent_id = soc-67
+# text = สโมสรฟุตบอลแห่งหนึ่งในไทยลีกประกาศปลดผู้ฝึกสอนชาวต่างชาติ หลังทีมแพ้ติดต่อกันห้านัด
+1	สโมสร	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ฟุตบอล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	ไทยลีก	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+7	ประกาศ	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ปลด	_	VERB	_	_	7	ccomp	_	SpaceAfter=No
+9	ผู้	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ฝึก	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	สอน	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ชาว	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+13	ต่าง	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+14	ชาติ	_	NOUN	_	_	13	compound	_	_
+15	หลัง	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	ทีม	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	แพ้	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+18	ติด	_	VERB	_	_	17	advcl	_	SpaceAfter=No
+19	ต่อ	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	กัน	_	PRON	_	_	18	obj	_	SpaceAfter=No
+21	ห้า	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+22	นัด	_	NOUN	_	_	17	obl	_	SpaceAfter=No
+
+# sent_id = soc-68
+# text = แฟนบอลจำนวนไม่น้อยแสดงความไม่พอใจต่อผลงานของทีมผ่านทางเพจของสโมสร
+1	แฟน	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	บอล	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	จำนวน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ไม่	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+5	น้อย	_	ADJ	_	_	3	amod	_	SpaceAfter=No
+6	แสดง	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ความ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ไม่	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+9	พอใจ	_	VERB	_	_	7	acl	_	SpaceAfter=No
+10	ต่อ	_	ADP	_	_	11	case	_	SpaceAfter=No
+11	ผล	_	NOUN	_	_	9	obl	_	SpaceAfter=No
+12	งาน	_	NOUN	_	_	11	compound	_	SpaceAfter=No
+13	ของ	_	ADP	_	_	14	case	_	SpaceAfter=No
+14	ทีม	_	NOUN	_	_	11	nmod	_	SpaceAfter=No
+15	ผ่าน	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+16	ทาง	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	เพจ	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	สโมสร	_	NOUN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = soc-69
+# text = ซีรีส์ไทยเรื่องหนึ่งติดอันดับหนึ่งบนแพลตฟอร์มสตรีมมิงใน 15 ประเทศ ภายในสัปดาห์แรกที่ออกอากาศ
+1	ซีรีส์	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	ไทย	_	PROPN	_	_	1	nmod	_	SpaceAfter=No
+3	เรื่อง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+4	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+5	ติด	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	อันดับ	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	หนึ่ง	_	NUM	_	_	6	nummod	_	SpaceAfter=No
+8	บน	_	ADP	_	_	9	case	_	SpaceAfter=No
+9	แพลตฟอร์ม	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+10	สตรีมมิง	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	13	case	_	_
+12	15	_	NUM	_	_	13	nummod	_	_
+13	ประเทศ	_	NOUN	_	_	5	obl	_	_
+14	ภายใน	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	สัปดาห์	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+16	แรก	_	ADJ	_	_	15	amod	_	SpaceAfter=No
+17	ที่	_	PRON	_	_	18	obl	_	SpaceAfter=No
+18	ออก	_	VERB	_	_	15	acl	_	SpaceAfter=No
+19	อากาศ	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+
+# sent_id = soc-70
+# text = ผู้กำกับให้สัมภาษณ์ว่า ทีมงานใช้เวลาถ่ายทำนานเกือบหนึ่งปีที่จังหวัดน่าน
+1	ผู้	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	กำกับ	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ให้	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	สัมภาษณ์	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	8	mark	_	_
+6	ทีม	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+7	งาน	_	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	ใช้	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+9	เวลา	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	ถ่าย	_	VERB	_	_	9	acl	_	SpaceAfter=No
+11	ทำ	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	นาน	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+13	เกือบ	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+14	หนึ่ง	_	NUM	_	_	15	nummod	_	SpaceAfter=No
+15	ปี	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+16	ที่	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	จังหวัด	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+18	น่าน	_	PROPN	_	_	17	nmod	_	SpaceAfter=No
+
+# sent_id = soc-71
+# text = นักแสดงหลายคนต้องเรียนภาษาถิ่นเพื่อให้บทพูดฟังเป็นธรรมชาติมากขึ้น
+1	นัก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	แสดง	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	หลาย	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	ต้อง	_	AUX	_	_	6	aux	_	SpaceAfter=No
+6	เรียน	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ภาษา	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ถิ่น	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	เพื่อ	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+10	ให้	_	SCONJ	_	_	13	mark	_	SpaceAfter=No
+11	บท	_	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+12	พูด	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ฟัง	_	VERB	_	_	6	advcl	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	15	cop	_	SpaceAfter=No
+15	ธรรมชาติ	_	NOUN	_	_	13	xcomp	_	SpaceAfter=No
+16	มาก	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+17	ขึ้น	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+
+# sent_id = soc-72
+# text = งานมหกรรมหนังสือแห่งชาติครั้งที่ 30 จะจัดขึ้นระหว่างวันที่ 2-11 ตุลาคม ที่ศูนย์ประชุมแห่งหนึ่งในกรุงเทพฯ
+1	งาน	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	มหกรรม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	หนังสือ	_	NOUN	_	_	2	nmod	_	SpaceAfter=No
+4	แห่ง	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ชาติ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	ครั้ง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	ที่	_	PART	_	_	6	amod	_	_
+8	30	_	NUM	_	_	7	nummod	_	_
+9	จะ	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ขึ้น	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+12	ระหว่าง	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	วัน	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	ที่	_	PART	_	_	13	amod	_	_
+15	2	_	NUM	_	_	14	nummod	_	SpaceAfter=No
+16	-	_	PUNCT	_	_	17	punct	_	SpaceAfter=No
+17	11	_	NUM	_	_	15	flat	_	_
+18	ตุลาคม	_	NOUN	_	_	15	flat	_	_
+19	ที่	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	ศูนย์	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+21	ประชุม	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	แห่ง	_	NOUN	_	_	20	clf	_	SpaceAfter=No
+23	หนึ่ง	_	DET	_	_	20	det	_	SpaceAfter=No
+24	ใน	_	ADP	_	_	25	case	_	SpaceAfter=No
+25	กรุงเทพ	_	PROPN	_	_	20	nmod	_	SpaceAfter=No
+26	ฯ	_	PUNCT	_	_	25	punct	_	SpaceAfter=No
+
+# sent_id = soc-73
+# text = ผู้จัดงานคาดว่าจะมีผู้เข้าชมงานไม่ต่ำกว่าหนึ่งล้านคนตลอดสิบวัน
+1	ผู้	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	จัด	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	งาน	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	คาด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+6	จะ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	มี	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+8	ผู้	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	เข้า	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	ชม	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	งาน	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	ไม่	_	ADV	_	_	13	advmod	_	SpaceAfter=No
+13	ต่ำ	_	VERB	_	_	8	acl	_	SpaceAfter=No
+14	กว่า	_	ADP	_	_	16	case	_	SpaceAfter=No
+15	หนึ่ง	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+16	ล้าน	_	NUM	_	_	13	obl	_	SpaceAfter=No
+17	คน	_	NOUN	_	_	16	clf	_	SpaceAfter=No
+18	ตลอด	_	ADP	_	_	20	case	_	SpaceAfter=No
+19	สิบ	_	NUM	_	_	20	nummod	_	SpaceAfter=No
+20	วัน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+
+# sent_id = soc-74
+# text = สำนักงานสถิติรายงานว่าจำนวนเด็กเกิดใหม่ในปีที่ผ่านมาลดลงเหลือต่ำกว่า 500,000 คนเป็นครั้งแรก
+1	สำนักงาน	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สถิติ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	รายงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+5	จำนวน	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+6	เด็ก	_	NOUN	_	_	5	nmod	_	SpaceAfter=No
+7	เกิด	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	ใหม่	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ปี	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	ที่	_	PRON	_	_	12	nsubj	_	SpaceAfter=No
+12	ผ่าน	_	VERB	_	_	10	acl	_	SpaceAfter=No
+13	มา	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+14	ลด	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+15	ลง	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	เหลือ	_	VERB	_	_	14	compound	_	SpaceAfter=No
+17	ต่ำ	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	กว่า	_	ADP	_	_	19	case	_	_
+19	500,000	_	NUM	_	_	17	obl	_	_
+20	คน	_	NOUN	_	_	19	clf	_	SpaceAfter=No
+21	เป็น	_	AUX	_	_	22	cop	_	SpaceAfter=No
+22	ครั้ง	_	NOUN	_	_	14	advcl	_	SpaceAfter=No
+23	แรก	_	ADJ	_	_	22	amod	_	SpaceAfter=No
+
+# sent_id = soc-75
+# text = นักสังคมวิทยามองว่า ค่าครองชีพที่สูงขึ้นและภาระการดูแลพ่อแม่ทำให้คนรุ่นใหม่ไม่อยากมีลูก
+1	นัก	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	สังคมวิทยา	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	มอง	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ว่า	_	SCONJ	_	_	18	mark	_	_
+5	ค่า	_	NOUN	_	_	18	nsubj	_	SpaceAfter=No
+6	ครอง	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ชีพ	_	NOUN	_	_	6	obj	_	SpaceAfter=No
+8	ที่	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	สูง	_	VERB	_	_	5	acl	_	SpaceAfter=No
+10	ขึ้น	_	ADV	_	_	9	advmod	_	SpaceAfter=No
+11	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+12	ภาระ	_	NOUN	_	_	5	conj	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	ดู	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	แล	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	พ่อ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+17	แม่	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ทำให้	_	VERB	_	_	3	ccomp	_	SpaceAfter=No
+19	คน	_	NOUN	_	_	23	nsubj	_	SpaceAfter=No
+20	รุ่น	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	ใหม่	_	ADJ	_	_	20	amod	_	SpaceAfter=No
+22	ไม่	_	ADV	_	_	23	advmod	_	SpaceAfter=No
+23	อยาก	_	VERB	_	_	18	ccomp	_	SpaceAfter=No
+24	มี	_	VERB	_	_	23	xcomp	_	SpaceAfter=No
+25	ลูก	_	NOUN	_	_	24	obj	_	SpaceAfter=No
+
+# sent_id = soc-76
+# text = คุณครูทำงานที่โรงเรียนแห่งนี้มานานเท่าไรแล้วคะ
+1	คุณ	_	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+2	ครู	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ทำงาน	_	VERB	_	_	0	root	_	SpaceAfter=No
+4	ที่	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	โรง	_	NOUN	_	_	3	obl	_	SpaceAfter=No
+6	เรียน	_	NOUN	_	_	5	compound	_	SpaceAfter=No
+7	แห่ง	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+8	นี้	_	DET	_	_	5	det	_	SpaceAfter=No
+9	มา	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+10	นาน	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+11	เท่าไร	_	ADV	_	_	10	advmod	_	SpaceAfter=No
+12	แล้ว	_	AUX	_	_	3	aux	_	SpaceAfter=No
+13	คะ	_	PART	_	_	3	discourse	_	SpaceAfter=No
+
+# sent_id = soc-77
+# text = ปีนี้ก็เป็นปีที่ 25 แล้วครับ ผมสอนลูกศิษย์มาสามรุ่น บางคนกลับมาเป็นครูที่นี่ด้วย
+1	ปี	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+2	นี้	_	DET	_	_	1	det	_	SpaceAfter=No
+3	ก็	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+4	เป็น	_	AUX	_	_	5	cop	_	SpaceAfter=No
+5	ปี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+6	ที่	_	PART	_	_	5	amod	_	_
+7	25	_	NUM	_	_	6	nummod	_	_
+8	แล้ว	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+9	ครับ	_	PART	_	_	5	discourse	_	_
+10	ผม	_	PRON	_	_	11	nsubj	_	SpaceAfter=No
+11	สอน	_	VERB	_	_	5	parataxis	_	SpaceAfter=No
+12	ลูก	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	ศิษย์	_	NOUN	_	_	12	compound	_	SpaceAfter=No
+14	มา	_	ADV	_	_	11	advmod	_	SpaceAfter=No
+15	สาม	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+16	รุ่น	_	NOUN	_	_	11	obl	_	_
+17	บาง	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	คน	_	NOUN	_	_	19	nsubj	_	SpaceAfter=No
+19	กลับ	_	VERB	_	_	5	parataxis	_	SpaceAfter=No
+20	มา	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	เป็น	_	AUX	_	_	22	cop	_	SpaceAfter=No
+22	ครู	_	NOUN	_	_	19	xcomp	_	SpaceAfter=No
+23	ที่	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+24	นี่	_	DET	_	_	23	det	_	SpaceAfter=No
+25	ด้วย	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+
+# sent_id = soc-78
+# text = ชมรมผู้สูงอายุตำบลบ้านใหม่จัดการแข่งขันกีฬาพื้นบ้าน เช่น ชักเย่อ วิ่งกระสอบ และตีกะลา
+1	ชมรม	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ผู้	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	สูง	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	อายุ	_	NOUN	_	_	3	obj	_	SpaceAfter=No
+5	ตำบล	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	บ้านใหม่	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	การ	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	แข่งขัน	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	กีฬา	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+11	พื้นบ้าน	_	NOUN	_	_	10	nmod	_	_
+12	เช่น	_	PART	_	_	13	mark	_	_
+13	ชักเย่อ	_	NOUN	_	_	10	nmod	_	_
+14	วิ่ง	_	VERB	_	_	13	list	_	SpaceAfter=No
+15	กระสอบ	_	NOUN	_	_	14	obj	_	_
+16	และ	_	CCONJ	_	_	17	cc	_	SpaceAfter=No
+17	ตี	_	VERB	_	_	13	conj	_	SpaceAfter=No
+18	กะลา	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+
+# sent_id = soc-79
+# text = ผู้เข้าร่วมที่อายุมากที่สุดคือคุณยายวัย 91 ปีซึ่งลงแข่งวิ่งกระสอบด้วย
+1	ผู้	_	NOUN	_	_	9	nsubj	_	SpaceAfter=No
+2	เข้า	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ร่วม	_	VERB	_	_	2	compound	_	SpaceAfter=No
+4	ที่	_	SCONJ	_	_	6	mark	_	SpaceAfter=No
+5	อายุ	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+6	มาก	_	VERB	_	_	1	acl	_	SpaceAfter=No
+7	ที่สุด	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+8	คือ	_	AUX	_	_	9	cop	_	SpaceAfter=No
+9	คุณ	_	NOUN	_	_	0	root	_	SpaceAfter=No
+10	ยาย	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	วัย	_	NOUN	_	_	9	nmod	_	_
+12	91	_	NUM	_	_	11	nummod	_	_
+13	ปี	_	NOUN	_	_	12	clf	_	SpaceAfter=No
+14	ซึ่ง	_	PRON	_	_	15	nsubj	_	SpaceAfter=No
+15	ลง	_	VERB	_	_	9	acl	_	SpaceAfter=No
+16	แข่ง	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	วิ่ง	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	กระสอบ	_	NOUN	_	_	17	obj	_	SpaceAfter=No
+19	ด้วย	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+
+# sent_id = soc-80
+# text = เจ้าหน้าที่กู้ภัยกว่า 50 นายถูกส่งไปช่วยเหลือนักท่องเที่ยวที่ติดอยู่บนเกาะหลังเกิดพายุ
+1	เจ้า	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	หน้า	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	ที่	_	NOUN	_	_	2	compound	_	SpaceAfter=No
+4	กู้	_	VERB	_	_	1	acl	_	SpaceAfter=No
+5	ภัย	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	กว่า	_	ADV	_	_	7	advmod	_	_
+7	50	_	NUM	_	_	1	nummod	_	_
+8	นาย	_	NOUN	_	_	7	clf	_	SpaceAfter=No
+9	ถูก	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ส่ง	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ไป	_	VERB	_	_	10	compound	_	SpaceAfter=No
+12	ช่วย	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	เหลือ	_	VERB	_	_	12	compound	_	SpaceAfter=No
+14	นัก	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+15	ท่อง	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	เที่ยว	_	VERB	_	_	15	compound	_	SpaceAfter=No
+17	ที่	_	PRON	_	_	18	nsubj	_	SpaceAfter=No
+18	ติด	_	VERB	_	_	14	acl	_	SpaceAfter=No
+19	อยู่	_	VERB	_	_	18	compound	_	SpaceAfter=No
+20	บน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	เกาะ	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+22	หลัง	_	SCONJ	_	_	23	mark	_	SpaceAfter=No
+23	เกิด	_	VERB	_	_	18	advcl	_	SpaceAfter=No
+24	พายุ	_	NOUN	_	_	23	obj	_	SpaceAfter=No
+
+# sent_id = soc-81
+# text = ทีมเรือยาวหญิงจากอำเภอบางปลาสร้อยคว้าถ้วยรางวัลในงานประเพณีแข่งเรือประจำปีของจังหวัด
+1	ทีม	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	เรือ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ยาว	_	ADJ	_	_	2	amod	_	SpaceAfter=No
+4	หญิง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+5	จาก	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	อำเภอ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	บางปลาสร้อย	_	PROPN	_	_	6	nmod	_	SpaceAfter=No
+8	คว้า	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ถ้วย	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	รางวัล	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	ใน	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	งาน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+13	ประเพณี	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	แข่ง	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	เรือ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	ประจำ	_	VERB	_	_	12	acl	_	SpaceAfter=No
+17	ปี	_	NOUN	_	_	16	obj	_	SpaceAfter=No
+18	ของ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	จังหวัด	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+
+# sent_id = soc-82
+# text = "ทุกคนในทีมเป็นแม่ค้าในตลาดค่ะ เราซ้อมกันตอนเช้ามืดก่อนไปขายของ" กัปตันทีมเล่าให้ฟัง
+1	"	_	PUNCT	_	_	7	punct	_	SpaceAfter=No
+2	ทุก	_	ADV	_	_	3	advmod	_	SpaceAfter=No
+3	คน	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+4	ใน	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ทีม	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+6	เป็น	_	AUX	_	_	7	cop	_	SpaceAfter=No
+7	แม่	_	NOUN	_	_	25	dislocated	_	SpaceAfter=No
+8	ค้า	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ตลาด	_	NOUN	_	_	7	nmod	_	SpaceAfter=No
+11	ค่ะ	_	PART	_	_	7	discourse	_	_
+12	เรา	_	PRON	_	_	13	nsubj	_	SpaceAfter=No
+13	ซ้อม	_	VERB	_	_	7	parataxis	_	SpaceAfter=No
+14	กัน	_	PRON	_	_	13	obl	_	SpaceAfter=No
+15	ตอน	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+16	เช้า	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	มืด	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	ก่อน	_	SCONJ	_	_	19	mark	_	SpaceAfter=No
+19	ไป	_	VERB	_	_	13	advcl	_	SpaceAfter=No
+20	ขาย	_	VERB	_	_	19	compound	_	SpaceAfter=No
+21	ของ	_	NOUN	_	_	20	obj	_	SpaceAfter=No
+22	"	_	PUNCT	_	_	7	punct	_	_
+23	กัปตัน	_	NOUN	_	_	25	nsubj	_	SpaceAfter=No
+24	ทีม	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+25	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+26	ให้	_	VERB	_	_	25	compound	_	SpaceAfter=No
+27	ฟัง	_	VERB	_	_	26	ccomp	_	SpaceAfter=No
+
+# sent_id = soc-83
+# text = นักเทนนิสมือวางอันดับ 3 ของรายการต้องถอนตัวจากการแข่งขันรอบที่สองเพราะอาการบาดเจ็บที่ข้อมือ
+1	นัก	_	NOUN	_	_	10	nsubj	_	SpaceAfter=No
+2	เทนนิส	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	มือ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	วาง	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	อันดับ	_	NOUN	_	_	3	nmod	_	_
+6	3	_	NUM	_	_	5	nummod	_	_
+7	ของ	_	ADP	_	_	8	case	_	SpaceAfter=No
+8	รายการ	_	NOUN	_	_	3	nmod	_	SpaceAfter=No
+9	ต้อง	_	AUX	_	_	10	aux	_	SpaceAfter=No
+10	ถอน	_	VERB	_	_	0	root	_	SpaceAfter=No
+11	ตัว	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	จาก	_	ADP	_	_	13	case	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+14	แข่งขัน	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	รอบ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+16	ที่	_	PART	_	_	15	amod	_	SpaceAfter=No
+17	สอง	_	NUM	_	_	16	nummod	_	SpaceAfter=No
+18	เพราะ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	อาการ	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+20	บาด	_	VERB	_	_	19	acl	_	SpaceAfter=No
+21	เจ็บ	_	VERB	_	_	20	compound	_	SpaceAfter=No
+22	ที่	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	ข้อ	_	NOUN	_	_	20	obl	_	SpaceAfter=No
+24	มือ	_	NOUN	_	_	23	nmod	_	SpaceAfter=No
+
+# sent_id = soc-84
+# text = ผู้ตัดสินถูกแฟนบอลบางส่วนโห่ไล่ หลังจากให้ใบแดงแก่กองกลางของทีมเจ้าบ้านในนาทีที่ 63
+1	ผู้	_	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+2	ตัดสิน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	ถูก	_	AUX	_	_	8	aux	_	SpaceAfter=No
+4	แฟน	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+5	บอล	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	บาง	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+7	ส่วน	_	NOUN	_	_	4	nmod	_	SpaceAfter=No
+8	โห่	_	VERB	_	_	0	root	_	SpaceAfter=No
+9	ไล่	_	VERB	_	_	8	compound	_	_
+10	หลังจาก	_	SCONJ	_	_	11	mark	_	SpaceAfter=No
+11	ให้	_	VERB	_	_	8	advcl	_	SpaceAfter=No
+12	ใบ	_	NOUN	_	_	11	obj	_	SpaceAfter=No
+13	แดง	_	ADJ	_	_	12	amod	_	SpaceAfter=No
+14	แก่	_	ADP	_	_	15	case	_	SpaceAfter=No
+15	กอง	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+16	กลาง	_	NOUN	_	_	15	compound	_	SpaceAfter=No
+17	ของ	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	ทีม	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+19	เจ้าบ้าน	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	ใน	_	ADP	_	_	21	case	_	SpaceAfter=No
+21	นาที	_	NOUN	_	_	11	obl	_	SpaceAfter=No
+22	ที่	_	PART	_	_	21	amod	_	_
+23	63	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+
+# sent_id = soc-85
+# text = วงออร์เคสตราเยาวชนแห่งชาติจะเดินทางไปแสดงที่กรุงเวียนนา ประเทศออสเตรีย ในเดือนหน้า
+1	วง	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	ออร์เคสตรา	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	เยาวชน	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	แห่ง	_	ADP	_	_	5	case	_	SpaceAfter=No
+5	ชาติ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	จะ	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	เดิน	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	ทาง	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ไป	_	VERB	_	_	7	compound	_	SpaceAfter=No
+10	แสดง	_	VERB	_	_	9	compound	_	SpaceAfter=No
+11	ที่	_	ADP	_	_	12	case	_	SpaceAfter=No
+12	กรุง	_	NOUN	_	_	10	obl	_	SpaceAfter=No
+13	เวียนนา	_	PROPN	_	_	12	nmod	_	_
+14	ประเทศ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+15	ออสเตรีย	_	PROPN	_	_	14	nmod	_	_
+16	ใน	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	เดือน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+18	หน้า	_	ADJ	_	_	17	amod	_	SpaceAfter=No
+
+# sent_id = soc-86
+# text = สมาชิกของวงมีอายุเฉลี่ยเพียง 16 ปี และส่วนใหญ่เริ่มเล่นดนตรีตั้งแต่ชั้นประถม
+1	สมาชิก	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	ของ	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	วง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	อายุ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	เฉลี่ย	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	เพียง	_	ADV	_	_	8	advmod	_	_
+8	16	_	NUM	_	_	5	nummod	_	_
+9	ปี	_	NOUN	_	_	8	clf	_	_
+10	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+11	ส่วนใหญ่	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+12	เริ่ม	_	VERB	_	_	4	conj	_	SpaceAfter=No
+13	เล่น	_	VERB	_	_	12	xcomp	_	SpaceAfter=No
+14	ดนตรี	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	ตั้งแต่	_	ADP	_	_	16	case	_	SpaceAfter=No
+16	ชั้น	_	NOUN	_	_	13	obl	_	SpaceAfter=No
+17	ประถม	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = soc-87
+# text = นักเขียนนวนิยายวัย 72 ปีได้รับรางวัลวรรณกรรมสร้างสรรค์ยอดเยี่ยมประจำปีนี้จากผลงานเรื่อง "เงาในสายน้ำ"
+1	นัก	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	เขียน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	นวนิยาย	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	วัย	_	NOUN	_	_	1	nmod	_	_
+5	72	_	NUM	_	_	4	nummod	_	_
+6	ปี	_	NOUN	_	_	5	clf	_	SpaceAfter=No
+7	ได้	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	รับ	_	VERB	_	_	7	compound	_	SpaceAfter=No
+9	รางวัล	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+10	วรรณกรรม	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	สร้างสรรค์	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	ยอดเยี่ยม	_	ADJ	_	_	9	amod	_	SpaceAfter=No
+13	ประจำ	_	VERB	_	_	9	acl	_	SpaceAfter=No
+14	ปี	_	NOUN	_	_	13	obj	_	SpaceAfter=No
+15	นี้	_	DET	_	_	14	det	_	SpaceAfter=No
+16	จาก	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ผล	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+18	งาน	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	เรื่อง	_	NOUN	_	_	17	clf	_	_
+20	"	_	PUNCT	_	_	21	punct	_	SpaceAfter=No
+21	เงาในสายน้ำ	_	PROPN	_	_	17	nmod	_	SpaceAfter=No
+22	"	_	PUNCT	_	_	21	punct	_	SpaceAfter=No
+
+# sent_id = soc-88
+# text = เขากล่าวในพิธีมอบรางวัลว่า เขาเขียนหนังสือเล่มนี้เพื่ออุทิศให้แก่ภรรยาที่จากไปเมื่อสามปีก่อน
+1	เขา	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ใน	_	ADP	_	_	4	case	_	SpaceAfter=No
+4	พิธี	_	NOUN	_	_	2	obl	_	SpaceAfter=No
+5	มอบ	_	VERB	_	_	4	acl	_	SpaceAfter=No
+6	รางวัล	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	9	mark	_	_
+8	เขา	_	PRON	_	_	9	nsubj	_	SpaceAfter=No
+9	เขียน	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+10	หนังสือ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	เล่ม	_	NOUN	_	_	10	clf	_	SpaceAfter=No
+12	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+13	เพื่อ	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+14	อุทิศ	_	VERB	_	_	9	advcl	_	SpaceAfter=No
+15	ให้	_	VERB	_	_	14	compound	_	SpaceAfter=No
+16	แก่	_	ADP	_	_	17	case	_	SpaceAfter=No
+17	ภรรยา	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+18	ที่	_	PRON	_	_	19	nsubj	_	SpaceAfter=No
+19	จาก	_	VERB	_	_	17	acl	_	SpaceAfter=No
+20	ไป	_	ADV	_	_	19	advmod	_	SpaceAfter=No
+21	เมื่อ	_	ADP	_	_	23	case	_	SpaceAfter=No
+22	สาม	_	NUM	_	_	23	nummod	_	SpaceAfter=No
+23	ปี	_	NOUN	_	_	19	obl	_	SpaceAfter=No
+24	ก่อน	_	ADV	_	_	23	advmod	_	SpaceAfter=No
+
+# sent_id = soc-89
+# text = คุณใช้เวลาเขียนเล่มนี้นานแค่ไหนครับ
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	ใช้	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	เวลา	_	NOUN	_	_	2	obj	_	SpaceAfter=No
+4	เขียน	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	เล่ม	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	นี้	_	DET	_	_	5	det	_	SpaceAfter=No
+7	นาน	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+8	แค่ไหน	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ครับ	_	PART	_	_	2	discourse	_	SpaceAfter=No
+
+# sent_id = soc-90
+# text = ประมาณสองปีครับ ส่วนใหญ่ผมเขียนตอนตีสี่ถึงเจ็ดโมงเช้า เพราะบ้านเงียบที่สุด
+1	ประมาณ	_	ADV	_	_	2	advmod	_	SpaceAfter=No
+2	สอง	_	NUM	_	_	3	nummod	_	SpaceAfter=No
+3	ปี	_	NOUN	_	_	0	root	_	SpaceAfter=No
+4	ครับ	_	PART	_	_	3	discourse	_	_
+5	ส่วนใหญ่	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+6	ผม	_	PRON	_	_	7	nsubj	_	SpaceAfter=No
+7	เขียน	_	VERB	_	_	3	parataxis	_	SpaceAfter=No
+8	ตอน	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+9	ตี	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+10	สี่	_	NUM	_	_	9	nummod	_	SpaceAfter=No
+11	ถึง	_	ADP	_	_	13	case	_	SpaceAfter=No
+12	เจ็ด	_	NUM	_	_	13	nummod	_	SpaceAfter=No
+13	โมง	_	NOUN	_	_	8	nmod	_	SpaceAfter=No
+14	เช้า	_	NOUN	_	_	13	nmod	_	_
+15	เพราะ	_	SCONJ	_	_	17	mark	_	SpaceAfter=No
+16	บ้าน	_	NOUN	_	_	17	nsubj	_	SpaceAfter=No
+17	เงียบ	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+18	ที่สุด	_	ADV	_	_	17	advmod	_	SpaceAfter=No
+
+# sent_id = soc-91
+# text = โรงเรียนหลายแห่งในจังหวัดชายแดนภาคใต้เริ่มนำระบบการเรียนสองภาษา คือ ภาษาไทยและภาษามลายูถิ่น มาใช้ในชั้นอนุบาล
+1	โรง	_	NOUN	_	_	11	nsubj	_	SpaceAfter=No
+2	เรียน	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	หลาย	_	ADV	_	_	4	advmod	_	SpaceAfter=No
+4	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	ใน	_	ADP	_	_	6	case	_	SpaceAfter=No
+6	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+7	ชาย	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+8	แดน	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ภาค	_	NOUN	_	_	6	nmod	_	SpaceAfter=No
+10	ใต้	_	NOUN	_	_	9	nmod	_	SpaceAfter=No
+11	เริ่ม	_	VERB	_	_	0	root	_	SpaceAfter=No
+12	นำ	_	VERB	_	_	11	xcomp	_	SpaceAfter=No
+13	ระบบ	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	การ	_	NOUN	_	_	13	nmod	_	SpaceAfter=No
+15	เรียน	_	VERB	_	_	14	acl	_	SpaceAfter=No
+16	สอง	_	NUM	_	_	17	nummod	_	SpaceAfter=No
+17	ภาษา	_	NOUN	_	_	15	obj	_	_
+18	คือ	_	AUX	_	_	19	cop	_	_
+19	ภาษา	_	NOUN	_	_	17	appos	_	SpaceAfter=No
+20	ไทย	_	PROPN	_	_	19	nmod	_	SpaceAfter=No
+21	และ	_	CCONJ	_	_	22	cc	_	SpaceAfter=No
+22	ภาษา	_	NOUN	_	_	19	conj	_	SpaceAfter=No
+23	มลายู	_	PROPN	_	_	22	nmod	_	SpaceAfter=No
+24	ถิ่น	_	NOUN	_	_	22	nmod	_	_
+25	มา	_	VERB	_	_	12	compound	_	SpaceAfter=No
+26	ใช้	_	VERB	_	_	25	compound	_	SpaceAfter=No
+27	ใน	_	ADP	_	_	28	case	_	SpaceAfter=No
+28	ชั้น	_	NOUN	_	_	26	obl	_	SpaceAfter=No
+29	อนุบาล	_	NOUN	_	_	28	nmod	_	SpaceAfter=No
+
+# sent_id = soc-92
+# text = ผลการประเมินพบว่า เด็กที่เรียนในระบบนี้อ่านออกเขียนได้เร็วกว่าเด็กกลุ่มอื่น
+1	ผล	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	การ	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	ประเมิน	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	พบ	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ว่า	_	SCONJ	_	_	12	mark	_	_
+6	เด็ก	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+7	ที่	_	PRON	_	_	8	nsubj	_	SpaceAfter=No
+8	เรียน	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	ใน	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ระบบ	_	NOUN	_	_	8	obl	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+12	อ่าน	_	VERB	_	_	4	ccomp	_	SpaceAfter=No
+13	ออก	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+14	เขียน	_	VERB	_	_	12	compound	_	SpaceAfter=No
+15	ได้	_	ADV	_	_	14	advmod	_	SpaceAfter=No
+16	เร็ว	_	ADV	_	_	12	advmod	_	SpaceAfter=No
+17	กว่า	_	ADP	_	_	18	case	_	SpaceAfter=No
+18	เด็ก	_	NOUN	_	_	16	obl	_	SpaceAfter=No
+19	กลุ่ม	_	NOUN	_	_	18	nmod	_	SpaceAfter=No
+20	อื่น	_	DET	_	_	19	det	_	SpaceAfter=No
+
+# sent_id = soc-93
+# text = สภาเด็กและเยาวชนจังหวัดพะเยาจัดเวทีให้นักเรียนมัธยมได้แสดงความคิดเห็นเกี่ยวกับปัญหาการกลั่นแกล้งในโรงเรียน
+1	สภา	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+2	เด็ก	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+3	และ	_	CCONJ	_	_	4	cc	_	SpaceAfter=No
+4	เยาวชน	_	NOUN	_	_	2	conj	_	SpaceAfter=No
+5	จังหวัด	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+6	พะเยา	_	PROPN	_	_	5	nmod	_	SpaceAfter=No
+7	จัด	_	VERB	_	_	0	root	_	SpaceAfter=No
+8	เวที	_	NOUN	_	_	7	obj	_	SpaceAfter=No
+9	ให้	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+10	นัก	_	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+11	เรียน	_	VERB	_	_	10	acl	_	SpaceAfter=No
+12	มัธยม	_	NOUN	_	_	10	nmod	_	SpaceAfter=No
+13	ได้	_	AUX	_	_	14	aux	_	SpaceAfter=No
+14	แสดง	_	VERB	_	_	7	advcl	_	SpaceAfter=No
+15	ความ	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	คิด	_	VERB	_	_	15	acl	_	SpaceAfter=No
+17	เห็น	_	VERB	_	_	16	compound	_	SpaceAfter=No
+18	เกี่ยวกับ	_	ADP	_	_	19	case	_	SpaceAfter=No
+19	ปัญหา	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	กลั่นแกล้ง	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	ใน	_	ADP	_	_	23	case	_	SpaceAfter=No
+23	โรง	_	NOUN	_	_	21	obl	_	SpaceAfter=No
+24	เรียน	_	NOUN	_	_	23	compound	_	SpaceAfter=No
+
+# sent_id = soc-94
+# text = นักเรียนหญิงคนหนึ่งเล่าว่าเธอเคยถูกเพื่อนร่วมชั้นล้อเลียนเรื่องรูปร่างจนไม่อยากไปโรงเรียน
+1	นัก	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	เรียน	_	VERB	_	_	1	acl	_	SpaceAfter=No
+3	หญิง	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	คน	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+5	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+6	เล่า	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	14	mark	_	SpaceAfter=No
+8	เธอ	_	PRON	_	_	14	nsubj	_	SpaceAfter=No
+9	เคย	_	AUX	_	_	14	aux	_	SpaceAfter=No
+10	ถูก	_	AUX	_	_	14	aux	_	SpaceAfter=No
+11	เพื่อน	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+12	ร่วม	_	VERB	_	_	11	acl	_	SpaceAfter=No
+13	ชั้น	_	NOUN	_	_	12	obj	_	SpaceAfter=No
+14	ล้อเลียน	_	VERB	_	_	6	ccomp	_	SpaceAfter=No
+15	เรื่อง	_	NOUN	_	_	14	obl	_	SpaceAfter=No
+16	รูป	_	NOUN	_	_	15	nmod	_	SpaceAfter=No
+17	ร่าง	_	NOUN	_	_	16	compound	_	SpaceAfter=No
+18	จน	_	SCONJ	_	_	20	mark	_	SpaceAfter=No
+19	ไม่	_	ADV	_	_	20	advmod	_	SpaceAfter=No
+20	อยาก	_	VERB	_	_	14	advcl	_	SpaceAfter=No
+21	ไป	_	VERB	_	_	20	xcomp	_	SpaceAfter=No
+22	โรง	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	เรียน	_	NOUN	_	_	22	compound	_	SpaceAfter=No
+
+# sent_id = soc-95
+# text = คุณคิดว่าโรงเรียนควรทำอย่างไรกับปัญหานี้
+1	คุณ	_	PRON	_	_	2	nsubj	_	SpaceAfter=No
+2	คิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ว่า	_	SCONJ	_	_	7	mark	_	SpaceAfter=No
+4	โรง	_	NOUN	_	_	7	nsubj	_	SpaceAfter=No
+5	เรียน	_	NOUN	_	_	4	compound	_	SpaceAfter=No
+6	ควร	_	AUX	_	_	7	aux	_	SpaceAfter=No
+7	ทำ	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+8	อย่างไร	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	กับ	_	ADP	_	_	10	case	_	SpaceAfter=No
+10	ปัญหา	_	NOUN	_	_	7	obl	_	SpaceAfter=No
+11	นี้	_	DET	_	_	10	det	_	SpaceAfter=No
+
+# sent_id = soc-96
+# text = หนูอยากให้ครูฟังพวกเรามากขึ้นค่ะ และอย่ามองว่าเป็นแค่เรื่องเล่น ๆ ของเด็ก
+1	หนู	_	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+2	อยาก	_	VERB	_	_	0	root	_	SpaceAfter=No
+3	ให้	_	SCONJ	_	_	5	mark	_	SpaceAfter=No
+4	ครู	_	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+5	ฟัง	_	VERB	_	_	2	ccomp	_	SpaceAfter=No
+6	พวกเรา	_	PRON	_	_	5	obj	_	SpaceAfter=No
+7	มาก	_	ADV	_	_	5	advmod	_	SpaceAfter=No
+8	ขึ้น	_	ADV	_	_	7	advmod	_	SpaceAfter=No
+9	ค่ะ	_	PART	_	_	2	discourse	_	_
+10	และ	_	CCONJ	_	_	12	cc	_	SpaceAfter=No
+11	อย่า	_	AUX	_	_	12	aux	_	SpaceAfter=No
+12	มอง	_	VERB	_	_	5	conj	_	SpaceAfter=No
+13	ว่า	_	SCONJ	_	_	16	mark	_	SpaceAfter=No
+14	เป็น	_	AUX	_	_	16	cop	_	SpaceAfter=No
+15	แค่	_	ADV	_	_	16	advmod	_	SpaceAfter=No
+16	เรื่อง	_	NOUN	_	_	12	ccomp	_	SpaceAfter=No
+17	เล่น	_	VERB	_	_	16	acl	_	_
+18	ๆ	_	PUNCT	_	_	17	punct	_	_
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	เด็ก	_	NOUN	_	_	16	nmod	_	SpaceAfter=No
+
+# sent_id = soc-97
+# text = มูลนิธิแห่งหนึ่งเปิดโครงการสอนว่ายน้ำฟรีให้เด็กอายุ 6-12 ปี เพื่อลดอัตราการจมน้ำในช่วงปิดภาคเรียน
+1	มูลนิธิ	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	แห่ง	_	NOUN	_	_	1	clf	_	SpaceAfter=No
+3	หนึ่ง	_	DET	_	_	1	det	_	SpaceAfter=No
+4	เปิด	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	โครงการ	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	สอน	_	VERB	_	_	5	acl	_	SpaceAfter=No
+7	ว่าย	_	VERB	_	_	6	xcomp	_	SpaceAfter=No
+8	น้ำ	_	NOUN	_	_	7	compound	_	SpaceAfter=No
+9	ฟรี	_	ADV	_	_	6	advmod	_	SpaceAfter=No
+10	ให้	_	VERB	_	_	6	compound	_	SpaceAfter=No
+11	เด็ก	_	NOUN	_	_	10	obj	_	SpaceAfter=No
+12	อายุ	_	NOUN	_	_	11	nmod	_	_
+13	6	_	NUM	_	_	12	nummod	_	SpaceAfter=No
+14	-	_	PUNCT	_	_	15	punct	_	SpaceAfter=No
+15	12	_	NUM	_	_	13	flat	_	_
+16	ปี	_	NOUN	_	_	13	clf	_	_
+17	เพื่อ	_	SCONJ	_	_	18	mark	_	SpaceAfter=No
+18	ลด	_	VERB	_	_	4	advcl	_	SpaceAfter=No
+19	อัตรา	_	NOUN	_	_	18	obj	_	SpaceAfter=No
+20	การ	_	NOUN	_	_	19	nmod	_	SpaceAfter=No
+21	จม	_	VERB	_	_	20	acl	_	SpaceAfter=No
+22	น้ำ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	ใน	_	ADP	_	_	24	case	_	SpaceAfter=No
+24	ช่วง	_	NOUN	_	_	18	obl	_	SpaceAfter=No
+25	ปิด	_	VERB	_	_	24	acl	_	SpaceAfter=No
+26	ภาค	_	NOUN	_	_	25	obj	_	SpaceAfter=No
+27	เรียน	_	NOUN	_	_	26	compound	_	SpaceAfter=No
+
+# sent_id = soc-98
+# text = ข้อมูลจากกรมควบคุมโรคระบุว่า การจมน้ำเป็นสาเหตุการเสียชีวิตอันดับต้น ๆ ของเด็กไทย
+1	ข้อมูล	_	NOUN	_	_	6	nsubj	_	SpaceAfter=No
+2	จาก	_	ADP	_	_	3	case	_	SpaceAfter=No
+3	กรม	_	NOUN	_	_	1	nmod	_	SpaceAfter=No
+4	ควบคุม	_	VERB	_	_	3	acl	_	SpaceAfter=No
+5	โรค	_	NOUN	_	_	4	obj	_	SpaceAfter=No
+6	ระบุ	_	VERB	_	_	0	root	_	SpaceAfter=No
+7	ว่า	_	SCONJ	_	_	12	mark	_	_
+8	การ	_	NOUN	_	_	12	nsubj	_	SpaceAfter=No
+9	จม	_	VERB	_	_	8	acl	_	SpaceAfter=No
+10	น้ำ	_	NOUN	_	_	9	obj	_	SpaceAfter=No
+11	เป็น	_	AUX	_	_	12	cop	_	SpaceAfter=No
+12	สาเหตุ	_	NOUN	_	_	6	ccomp	_	SpaceAfter=No
+13	การ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+14	เสีย	_	VERB	_	_	13	acl	_	SpaceAfter=No
+15	ชีวิต	_	NOUN	_	_	14	obj	_	SpaceAfter=No
+16	อันดับ	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+17	ต้น	_	NOUN	_	_	16	nmod	_	_
+18	ๆ	_	PUNCT	_	_	17	punct	_	_
+19	ของ	_	ADP	_	_	20	case	_	SpaceAfter=No
+20	เด็ก	_	NOUN	_	_	12	nmod	_	SpaceAfter=No
+21	ไทย	_	PROPN	_	_	20	nmod	_	SpaceAfter=No
+
+# sent_id = soc-99
+# text = ในวันเปิดโครงการ มีผู้ปกครองพาบุตรหลานมาสมัครกว่า 300 คน จนเจ้าหน้าที่ต้องเพิ่มรอบเรียนอีกสองรอบ
+1	ใน	_	ADP	_	_	2	case	_	SpaceAfter=No
+2	วัน	_	NOUN	_	_	5	obl	_	SpaceAfter=No
+3	เปิด	_	VERB	_	_	2	acl	_	SpaceAfter=No
+4	โครงการ	_	NOUN	_	_	3	obj	_	_
+5	มี	_	VERB	_	_	0	root	_	SpaceAfter=No
+6	ผู้	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ปกครอง	_	VERB	_	_	6	acl	_	SpaceAfter=No
+8	พา	_	VERB	_	_	6	acl	_	SpaceAfter=No
+9	บุตร	_	NOUN	_	_	8	obj	_	SpaceAfter=No
+10	หลาน	_	NOUN	_	_	9	compound	_	SpaceAfter=No
+11	มา	_	VERB	_	_	8	compound	_	SpaceAfter=No
+12	สมัคร	_	VERB	_	_	11	compound	_	SpaceAfter=No
+13	กว่า	_	ADV	_	_	14	advmod	_	_
+14	300	_	NUM	_	_	6	nummod	_	_
+15	คน	_	NOUN	_	_	14	clf	_	_
+16	จน	_	SCONJ	_	_	21	mark	_	SpaceAfter=No
+17	เจ้า	_	NOUN	_	_	21	nsubj	_	SpaceAfter=No
+18	หน้า	_	NOUN	_	_	17	compound	_	SpaceAfter=No
+19	ที่	_	NOUN	_	_	18	compound	_	SpaceAfter=No
+20	ต้อง	_	AUX	_	_	21	aux	_	SpaceAfter=No
+21	เพิ่ม	_	VERB	_	_	5	advcl	_	SpaceAfter=No
+22	รอบ	_	NOUN	_	_	21	obj	_	SpaceAfter=No
+23	เรียน	_	VERB	_	_	22	acl	_	SpaceAfter=No
+24	อีก	_	ADV	_	_	25	advmod	_	SpaceAfter=No
+25	สอง	_	NUM	_	_	22	nummod	_	SpaceAfter=No
+26	รอบ	_	NOUN	_	_	25	clf	_	SpaceAfter=No
+
+# sent_id = soc-100
+# text = นายอำเภอบ้านฉางกล่าวขอบคุณอาสาสมัครทุกคน และหวังว่ากิจกรรมนี้จะจัดต่อเนื่องทุกปี
+1	นาย	_	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+2	อำเภอ	_	NOUN	_	_	1	compound	_	SpaceAfter=No
+3	บ้านฉาง	_	PROPN	_	_	2	nmod	_	SpaceAfter=No
+4	กล่าว	_	VERB	_	_	0	root	_	SpaceAfter=No
+5	ขอบคุณ	_	VERB	_	_	4	xcomp	_	SpaceAfter=No
+6	อาสาสมัคร	_	NOUN	_	_	5	obj	_	SpaceAfter=No
+7	ทุก	_	ADV	_	_	8	advmod	_	SpaceAfter=No
+8	คน	_	NOUN	_	_	6	clf	_	_
+9	และ	_	CCONJ	_	_	10	cc	_	SpaceAfter=No
+10	หวัง	_	VERB	_	_	4	conj	_	SpaceAfter=No
+11	ว่า	_	SCONJ	_	_	15	mark	_	SpaceAfter=No
+12	กิจกรรม	_	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+13	นี้	_	DET	_	_	12	det	_	SpaceAfter=No
+14	จะ	_	AUX	_	_	15	aux	_	SpaceAfter=No
+15	จัด	_	VERB	_	_	10	ccomp	_	SpaceAfter=No
+16	ต่อเนื่อง	_	ADV	_	_	15	advmod	_	SpaceAfter=No
+17	ทุก	_	ADV	_	_	18	advmod	_	SpaceAfter=No
+18	ปี	_	NOUN	_	_	15	obl	_	SpaceAfter=No
+

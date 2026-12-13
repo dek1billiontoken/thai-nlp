@@ -12,14 +12,14 @@ Every model was trained only on data that may be used commercially.
 | sentence segmentation (12 sets, boundary F1) | **81.7** | 78.6 | win | yes, `sent` ([details](#sentence-segmentation)) |
 | named entities (ThaiNER v2.2, entity F1) | **88.60** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
 | word segmentation (7 sets, word F1) | **85.78** (Rust model); 86.28 (Python ensemble of 3) | 85.65 | win | yes, `seg-bert` ([model](https://huggingface.co/JonusNattapong/thai-nlp-seg-large), [details](#word-segmentation-with-a-transformer-seg-bert)) |
-| POS (TUD/PUD/TDT, raw UPOS F1) | 74.54 | **74.7** | behind | not yet |
-| dependencies (raw LAS F1) | 52.02 | **52.8** | behind | not yet |
-| clause segmentation (boundary F1) | 70.35 | **70.8** | behind | not yet |
+| POS (TUD/PUD/TDT, raw UPOS F1) | 74.73 | 74.7 | tie (inside Core-Lite's rounding) | not yet |
+| dependencies (raw LAS F1) | 52.79 | **52.8** | behind by 0.01 | not yet |
+| clause segmentation (boundary F1) | **71.41** | 70.8 | win | not yet |
 | constituency | | 79.4 | not comparable | |
 
-- POS, dependencies and clauses win on UD Thai-TUD but lose on PUD and TDT.
+- POS, dependencies and clauses are the self-trained Python ensemble of look 3 ([results](bench/joint/RESULTS.md), the third and last disclosed test-set look). They win on UD Thai-TUD but lose on PUD and TDT.
 - Constituency needs iApp's unpublished tree converter.
-- The test sets of the joint model were scored twice, and both looks are disclosed in
+- The test sets of the joint model were scored three times, and every look is disclosed in
   [`bench/joint/RESULTS.md`](bench/joint/RESULTS.md).
 
 Thai embeddings live in the companion project [thai-embed-rs](https://github.com/dek1billiontoken/thai-embed-rs).
