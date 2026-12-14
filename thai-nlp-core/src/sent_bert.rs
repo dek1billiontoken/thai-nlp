@@ -270,11 +270,32 @@ impl SentenceBert {
     /// Splits `text` into sentences (trimmed, zero-copy, in order).
     #[must_use]
     pub fn split<'a>(&self, text: &'a str) -> Vec<&'a str> {
+        self.split_where(text, |_| true)
+    }
+
+    /// [`split`](Self::split), but a sentence may only end where a word
+    /// ends: `word_ends` are byte offsets into `text` (for example from a
+    /// word segmenter). A token that ends inside a word (the subword
+    /// tokenizer can join the end of one word to the start of the next,
+    /// as in `แต่ง|บ` for `แต่|งบ`) is never a sentence end, so the
+    /// boundary moves to the best-scoring token that ends a word.
+    #[must_use]
+    pub fn split_at_words<'a>(&self, text: &'a str, word_ends: &[usize]) -> Vec<&'a str> {
+        let mut ends = vec![false; text.len() + 1];
+        for &e in word_ends {
+            if let Some(slot) = ends.get_mut(e) {
+                *slot = true;
+            }
+        }
+        self.split_where(text, |end| ends.get(end).copied().unwrap_or(false))
+    }
+
+    fn split_where<'a, F: Fn(usize) -> bool>(&self, text: &'a str, may_end: F) -> Vec<&'a str> {
         let (toks, lg) = self.token_logits(text);
         let w = self.window as usize;
         let n = toks.len();
         let score = |i: usize| {
-            if toks[i].span.is_empty() {
+            if toks[i].span.is_empty() || !may_end(toks[i].span.end) {
                 f32::NEG_INFINITY
             } else {
                 lg[i]
@@ -489,5 +510,21 @@ mod tests {
         let back = SentenceBert::from_bytes(&m.to_bytes()).expect("roundtrip");
         assert_eq!(back.window(), 2);
         assert_eq!(back.split("ab c. ab"), m.split("ab c. ab"));
+    }
+
+    #[test]
+    fn ends_sentences_only_at_word_ends() {
+        let m = SentenceBert {
+            bert: base(),
+            threshold: -1e9,
+            window: 0,
+        };
+        // every token would end a sentence; only the word end at byte 5 may
+        let text = "ab c. ab";
+        assert!(m.split(text).len() > 2);
+        assert_eq!(m.split_at_words(text, &[5]), ["ab c.", "ab"]);
+        assert_eq!(m.split_at_words(text, &[]), [text]);
+        // offsets past the text are ignored
+        assert_eq!(m.split_at_words(text, &[5, 99]), ["ab c.", "ab"]);
     }
 }
