@@ -10,7 +10,7 @@ Every model was trained only on data that may be used commercially.
 | task (benchmark) | thai-nlp | Core-Lite | | runs in this crate |
 |---|---:|---:|---|---|
 | sentence segmentation (12 sets, boundary F1) | **81.7** | 78.6 | win | yes, `sent` ([details](#sentence-segmentation)) |
-| named entities (ThaiNER v2.2, entity F1) | **88.60** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
+| named entities (ThaiNER v2.2, entity F1) | **89.95** | 84.67 | win | yes, `ner-bert` ([details](#named-entities-with-a-transformer-ner-bert)) |
 | word segmentation (7 sets, word F1) | **85.78** (Rust model); 86.28 (Python ensemble of 3) | 85.65 | win | yes, `seg-bert` ([model](https://huggingface.co/JonusNattapong/thai-nlp-seg-large), [details](#word-segmentation-with-a-transformer-seg-bert)) |
 | POS (TUD/PUD/TDT, raw UPOS F1) | 74.73 | 74.7 | tie (inside Core-Lite's rounding) | not yet |
 | dependencies (raw LAS F1) | 52.79 | **52.8** | behind by 0.01 | not yet |
@@ -171,7 +171,10 @@ segmentation") and `bench/sentence/gpu/`.
 PERCENT, LEN, AGO, LAW, PHONE, EMAIL, ZIP, TEMPERATURE) on the same pure Rust encoder as `sent`.
 A BIO-constrained Viterbi search runs over the piece log-probabilities, the piece spans become
 character spans, and their edges are snapped so that a span never starts on a Thai combining mark
-or ends right before one. With several models that share the XLM-R tokenizer the piece
+or ends right before one. Last, an entity's edges lose what ThaiNER never annotates
+(`trim_edges`): whitespace, a leading dash, an opening bracket or quote whose closing half is not in
+the entity (and the reverse at the end), and a leading `ใน` / `ของ` (`ในประเทศไทย` → `ประเทศไทย`;
+`ในหลวง` keeps its `ใน`). With several models that share the XLM-R tokenizer the piece
 probabilities are averaged first. Only the first 254 tokens of a text are tagged (one 256-token
 input, as in training). The perceptron `ner` command is unchanged.
 
@@ -194,8 +197,15 @@ ones):
 
 | system | All | Not in train | Three types |
 |---|---:|---:|---:|
-| thai-nlp transformer ensemble of 3 | **88.60** | **88.46** | **90.61** |
+| thai-nlp transformer ensemble of 3, edges trimmed | **89.95** | **89.80** | **91.43** |
+| thai-nlp transformer ensemble of 3, before trimming | 88.60 | 88.46 | 90.61 |
 | OpenThai2.0-NLP-Core-Lite | 84.67 | 84.81 | 86.33 |
+
+The edge trimming came from an error count on the ThaiNER validation set (dev F1 87.55 → 90.12;
+102 entities changed, none from right to wrong); in the training data no entity starts with `(`,
+`ของ` or a dash, and only `ในหลวง` starts with `ใน`. The test set was then scored a second time with
+the same ensemble outputs plus the trimming: this is the second disclosed look at the NER test set
+(the first gave 88.60). The Python mirror of `trim_edges` and both results are in `bench/ner/`.
 
 The Rust output matches the PyTorch reference (float32, same decoding) on the first 300 ThaiNER
 v2.2 validation texts: identical entity sets for 300 / 300 texts with f32 weights and 297 / 300

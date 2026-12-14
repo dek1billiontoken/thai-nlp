@@ -3,7 +3,8 @@
 //! probabilities (averaged over the models of an ensemble that share a
 //! tokenizer) go through a BIO-constrained Viterbi search, the winning piece
 //! spans become character spans, and their edges are snapped so that a span
-//! never starts on a Thai combining mark or ends right before one.
+//! never starts on a Thai combining mark or ends right before one, then
+//! trimmed of what ThaiNER never annotates ([`trim_edges`]).
 //!
 //! Texts longer than one window are cut at [`WINDOW`] tokens (`<s>` and
 //! `</s>` included); the rest is not tagged, as in the training setup.
@@ -69,6 +70,62 @@ pub fn snap(chars: &[char], mut a: usize, mut b: usize) -> (usize, usize) {
         b += 1;
     }
     (a, b)
+}
+
+/// Bracket and quote pairs whose unmatched half is trimmed off an entity.
+const PAIRS: [(char, char); 5] = [('(', ')'), ('"', '"'), ('“', '”'), ('‘', '’'), ('[', ']')];
+
+/// Words a Thai entity never starts with that the model sometimes pulls in
+/// (`ในประเทศไทย` → `ประเทศไทย`); `ในหลวง` keeps its `ใน`.
+const LEAD_WORDS: [&str; 2] = ["ของ", "ใน"];
+
+/// Trims what ThaiNER never annotates off an entity's edges: whitespace, an
+/// opening bracket or quote whose closing half is not in the entity (and
+/// the reverse at the end), a leading dash, and a leading `ใน` / `ของ`.
+/// Returns an empty span (`a == b`) when nothing is left.
+#[must_use]
+pub fn trim_edges(chars: &[char], mut a: usize, mut b: usize) -> (usize, usize) {
+    let b0 = b.min(chars.len());
+    b = b0;
+    'trim: while a < b {
+        let w = &chars[a..b];
+        let (first, last) = (w[0], w[w.len() - 1]);
+        if is_space(first) || matches!(first, '-' | '–') {
+            a += 1;
+            continue;
+        }
+        if is_space(last) {
+            b -= 1;
+            continue;
+        }
+        if PAIRS
+            .iter()
+            .any(|&(open, close)| first == open && !w[1..].contains(&close))
+        {
+            a += 1;
+            continue;
+        }
+        if PAIRS
+            .iter()
+            .any(|&(open, close)| last == close && !w[..w.len() - 1].contains(&open))
+        {
+            b -= 1;
+            continue;
+        }
+        for word in LEAD_WORDS {
+            let k = word.chars().count();
+            if w.len() > k
+                && w.iter().take(k).copied().eq(word.chars())
+                && !(word == "ใน" && w.iter().take(6).copied().eq("ในหลวง".chars()))
+                && !is_nonstart(w[k])
+            {
+                a += k;
+                continue 'trim;
+            }
+        }
+        break;
+    }
+    (a, b.max(a))
 }
 
 /// BIO role of a label: `(is_begin, is_inside, type)`; labels without a
@@ -172,9 +229,10 @@ pub fn decode(text: &str, pieces: &PieceProbs, labels: &[String]) -> Vec<NerSpan
     }
     out.extend(cur);
     out.into_iter()
-        .map(|(a, b, t)| {
+        .filter_map(|(a, b, t)| {
             let (a, b) = snap(&chars, a, b);
-            (a, b, t.to_string())
+            let (a, b) = trim_edges(&chars, a, b);
+            (a < b).then(|| (a, b, t.to_string()))
         })
         .collect()
 }
@@ -677,6 +735,30 @@ mod tests {
             decode("abcdef", &p, &l),
             [(0, 2, "PER".to_string()), (2, 6, "LOC".to_string())]
         );
+    }
+
+    #[test]
+    fn trim_edges_drops_what_thainer_never_annotates() {
+        let t = |s: &str| -> String {
+            let c: Vec<char> = s.chars().collect();
+            let (a, b) = trim_edges(&c, 0, c.len());
+            c[a..b].iter().collect()
+        };
+        assert_eq!(t("(20 ส.ค. 61"), "20 ส.ค. 61");
+        assert_eq!(t("-16 ม.ค."), "16 ม.ค.");
+        assert_eq!(t("ในประเทศไทย"), "ประเทศไทย");
+        assert_eq!(t("ของการรถไฟแห่งประเทศไทย"), "การรถไฟแห่งประเทศไทย");
+        assert_eq!(t("สำนักงาน (องค์การมหาชน)"), "สำนักงาน (องค์การมหาชน)");
+        assert_eq!(t("ทีดีอาร์ไอ)"), "ทีดีอาร์ไอ");
+        assert_eq!(t("“สยาม”"), "“สยาม”");
+        assert_eq!(t("สยาม”"), "สยาม");
+        assert_eq!(t("ในหลวง ร.10"), "ในหลวง ร.10");
+        // a lead word alone, or one whose next character is a mark, stays
+        assert_eq!(t("ใน"), "ใน");
+        assert_eq!(t(" กทม. "), "กทม.");
+        assert_eq!(t("("), "");
+        let c: Vec<char> = "ab (cd".chars().collect();
+        assert_eq!(trim_edges(&c, 3, 6), (4, 6));
     }
 
     #[test]
