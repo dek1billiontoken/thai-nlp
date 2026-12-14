@@ -126,6 +126,19 @@ THAI_NLP_SENT_MODEL=sentence-q8.model thai-nlp sent "สวัสดีครั
 # [1] สวัสดีครับ วันนี้อากาศดีมาก  [2] ผมจะไปเที่ยวทะเล  [3] คุณจะไปด้วยไหม
 ```
 
+The transformer reads subword tokens, and a token can join the end of one word to the start of the
+next (`แต่ง|บ` in `แต่งบ`, "but the budget"), so it can end a sentence inside a word. With
+`THAI_NLP_SEG_BERT_MODEL` set as well, a sentence ends only where a `seg-bert` word ends:
+
+```bash
+THAI_NLP_SENT_MODEL=sentence-q8.model THAI_NLP_SEG_BERT_MODEL=thai-nlp-seg-large.q8.model \
+  thai-nlp sent "…ภายในเดือนหน้าแต่งบยังไม่อนุมัติเลยต้องรอบอร์ดก่อนนะครับ"
+# without the word segmenter: […เดือนหน้าแต่ง] [บยังไม่อนุมัติ…]; with it: no sentence ends inside a word
+```
+
+`thai-nlp sent --lines` treats every input line as a document of its own and prints one line per
+document (`--json`: one JSON object per line).
+
 Boundary F1 on the sentence part of
 [OpenThai2.0-NLP-Core-Benchmark](https://huggingface.co/datasets/iapp/OpenThai2.0-NLP-Core-Benchmark),
 all 12 sets (ALT, PUD, sukity, OPUS-100; mean of the four per condition). Thresholds were chosen on

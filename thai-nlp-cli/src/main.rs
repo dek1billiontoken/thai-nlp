@@ -30,6 +30,9 @@ fn print_usage() {
         "  tokenize <text | ->                Normalize, segment, filter stopwords, and POS-tag"
     );
     println!("  sent <text | ->                    Split text into Thai sentences");
+    println!(
+        "    [--lines]                        One document per input line, one result line each"
+    );
     println!("  soundex <word>                     Compute Thai Soundex LK82 code");
     println!("  dialect <text | ->                 Detect regional dialect (Isan/Northern/Southern) & translate");
     println!("  eval                               Run F1-Score segmentation evaluation");
@@ -141,6 +144,8 @@ fn print_usage() {
     println!("  THAI_NLP_SENT_MODEL=<file>         Learned sentence model (sent-train, sent-train-nn) for `sent`");
     println!("  THAI_NLP_SENT_THRESHOLD=<t>        Override the model's threshold (log-odds)");
     println!("  THAI_NLP_SENT_WINDOW=<n>           Override the neural model's suppression window");
+    println!("                                     (a transformer sentence model ends sentences only at word");
+    println!("                                     ends when THAI_NLP_SEG_BERT_MODEL is set too)");
 }
 
 /// Escapes a string into a valid JSON string literal without external crates.
@@ -181,6 +186,8 @@ struct CmdOptions {
     with_dialect: bool,
     dict_path: Option<String>,
     file_path: Option<String>,
+    /// `sent`: every input line is a document of its own
+    lines: bool,
     text_parts: Vec<String>,
 }
 
@@ -190,6 +197,7 @@ fn parse_options(args: &[String]) -> CmdOptions {
         with_dialect: false,
         dict_path: None,
         file_path: None,
+        lines: false,
         text_parts: Vec::new(),
     };
 
@@ -198,6 +206,7 @@ fn parse_options(args: &[String]) -> CmdOptions {
         match args[i].as_str() {
             "--json" => opts.json = true,
             "--dialect" => opts.with_dialect = true,
+            "--lines" => opts.lines = true,
             "--dict" => {
                 if let Some(p) = args.get(i + 1) {
                     opts.dict_path = Some(p.clone());
@@ -315,6 +324,119 @@ fn cmd_tokenize(opts: &CmdOptions) {
     }
 }
 
+/// The sentence splitter `sent` uses: the model in `THAI_NLP_SENT_MODEL`
+/// (a transformer one ends sentences only at word ends when
+/// `THAI_NLP_SEG_BERT_MODEL` is set too), else the rule-based one.
+enum Splitter {
+    Bert(SentenceBert, Option<SegEnsemble>),
+    Net(SentenceNet),
+    Linear(SentenceSegmenter),
+    Rules,
+}
+
+impl Splitter {
+    fn from_env() -> Self {
+        let threshold = env::var("THAI_NLP_SENT_THRESHOLD")
+            .ok()
+            .and_then(|t| t.parse().ok());
+        let window = env::var("THAI_NLP_SENT_WINDOW")
+            .ok()
+            .and_then(|w| w.parse().ok());
+        let Some(path) = env::var_os("THAI_NLP_SENT_MODEL") else {
+            return Self::Rules;
+        };
+        let bytes = fs::read(&path).unwrap_or_else(|e| {
+            eprintln!(
+                "error: cannot read sentence model {}: {e}",
+                path.to_string_lossy()
+            );
+            process::exit(3);
+        });
+        let fail = |e: thai_nlp_core::Error| -> ! {
+            eprintln!("error: bad sentence model {}: {e}", path.to_string_lossy());
+            process::exit(3);
+        };
+        if SentenceBert::is_model(&bytes) {
+            let mut m = SentenceBert::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+            if let Some(t) = threshold {
+                m.set_threshold(t);
+            }
+            if let Some(w) = window {
+                m.set_window(w);
+            }
+            Self::Bert(m, seg_ensemble_from_env())
+        } else if SentenceNet::is_model(&bytes) {
+            let mut m = SentenceNet::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+            if let Some(t) = threshold {
+                m.set_threshold(t);
+            }
+            if let Some(w) = window {
+                m.set_window(w);
+            }
+            Self::Net(m)
+        } else {
+            let mut m = SentenceSegmenter::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
+            if let Some(t) = threshold {
+                m.set_threshold(t);
+            }
+            Self::Linear(m)
+        }
+    }
+
+    fn split(&self, text: &str) -> Vec<String> {
+        let own = |v: Vec<&str>| v.into_iter().map(str::to_owned).collect();
+        match self {
+            Self::Bert(m, None) => own(m.split(text)),
+            Self::Bert(m, Some(seg)) => {
+                // word spans are in characters; the splitter wants byte offsets
+                let bytes: Vec<usize> = text
+                    .char_indices()
+                    .map(|(b, _)| b)
+                    .chain(std::iter::once(text.len()))
+                    .collect();
+                let short = thai_nlp_core::seg_bert::parse_convention("short")
+                    .unwrap_or([1.0, 0.0, 0.0, 0.0]);
+                let ends: Vec<usize> = seg
+                    .segment(text, &short, 0.5)
+                    .into_iter()
+                    .filter_map(|(_, e)| bytes.get(e).copied())
+                    .collect();
+                own(m.split_at_words(text, &ends))
+            }
+            Self::Net(m) => own(m.split(text)),
+            Self::Linear(m) => own(m.split(text)),
+            Self::Rules => own(sent_tokenize(text)),
+        }
+    }
+}
+
+/// The transformer word segmenter(s) in `THAI_NLP_SEG_BERT_MODEL`, if set.
+fn seg_ensemble_from_env() -> Option<SegEnsemble> {
+    let paths: Vec<std::path::PathBuf> = env::split_paths(&env::var_os("THAI_NLP_SEG_BERT_MODEL")?)
+        .filter(|p| !p.as_os_str().is_empty())
+        .collect();
+    if paths.is_empty() {
+        return None;
+    }
+    let models = paths
+        .iter()
+        .map(|p| {
+            let bytes = fs::read(p).unwrap_or_else(|e| {
+                eprintln!("error: cannot read {}: {e}", p.display());
+                process::exit(3);
+            });
+            SegBert::from_bytes(&bytes).unwrap_or_else(|e| {
+                eprintln!("error: bad model {}: {e}", p.display());
+                process::exit(3);
+            })
+        })
+        .collect();
+    Some(SegEnsemble::new(models).unwrap_or_else(|e| {
+        eprintln!("error: {e}");
+        process::exit(3);
+    }))
+}
+
 fn cmd_sent(opts: &CmdOptions) {
     let text = match resolve_input(opts) {
         Ok(t) if !t.is_empty() => t,
@@ -327,56 +449,28 @@ fn cmd_sent(opts: &CmdOptions) {
             process::exit(1);
         }
     };
-
-    let threshold = env::var("THAI_NLP_SENT_THRESHOLD")
-        .ok()
-        .and_then(|t| t.parse().ok());
-    let sentences = match env::var_os("THAI_NLP_SENT_MODEL") {
-        Some(path) => {
-            let bytes = fs::read(&path).unwrap_or_else(|e| {
-                eprintln!(
-                    "error: cannot read sentence model {}: {e}",
-                    path.to_string_lossy()
+    let splitter = Splitter::from_env();
+    if opts.lines {
+        // one document per line, one result line each
+        for line in text.lines() {
+            let sentences = splitter.split(line);
+            if opts.json {
+                println!(
+                    "{{\"sentences\":{}}}",
+                    json_str_array(&sentences.iter().map(String::as_str).collect::<Vec<_>>())
                 );
-                process::exit(3);
-            });
-            let fail = |e: thai_nlp_core::Error| -> ! {
-                eprintln!("error: bad sentence model {}: {e}", path.to_string_lossy());
-                process::exit(3);
-            };
-            let window = env::var("THAI_NLP_SENT_WINDOW")
-                .ok()
-                .and_then(|w| w.parse().ok());
-            if SentenceBert::is_model(&bytes) {
-                let mut m = SentenceBert::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
-                if let Some(t) = threshold {
-                    m.set_threshold(t);
-                }
-                if let Some(w) = window {
-                    m.set_window(w);
-                }
-                m.split(&text)
-            } else if SentenceNet::is_model(&bytes) {
-                let mut m = SentenceNet::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
-                if let Some(t) = threshold {
-                    m.set_threshold(t);
-                }
-                if let Some(w) = window {
-                    m.set_window(w);
-                }
-                m.split(&text)
             } else {
-                let mut m = SentenceSegmenter::from_bytes(&bytes).unwrap_or_else(|e| fail(e));
-                if let Some(t) = threshold {
-                    m.set_threshold(t);
-                }
-                m.split(&text)
+                println!("{}", sentences.join("\t"));
             }
         }
-        None => sent_tokenize(&text),
-    };
+        return;
+    }
+    let sentences = splitter.split(&text);
     if opts.json {
-        println!("{{\"sentences\":{}}}", json_str_array(&sentences));
+        println!(
+            "{{\"sentences\":{}}}",
+            json_str_array(&sentences.iter().map(String::as_str).collect::<Vec<_>>())
+        );
     } else {
         for (i, s) in sentences.iter().enumerate() {
             println!("[{}] {s}", i + 1);
