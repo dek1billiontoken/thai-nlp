@@ -1,0 +1,19 @@
+{
+ "name": "ens3-look2-trim",
+ "set": "thainer22-test",
+ "f1": {
+  "all": 89.95,
+  "not-in-train": 89.8,
+  "three-types": 91.43
+ },
+ "p": {
+  "all": 88.95,
+  "not-in-train": 88.82,
+  "three-types": 90.6
+ },
+ "r": {
+  "all": 90.96,
+  "not-in-train": 90.79,
+  "three-types": 92.27
+ }
+}

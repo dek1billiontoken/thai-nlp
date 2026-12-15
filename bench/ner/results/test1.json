@@ -1,0 +1,19 @@
+{
+ "name": "ens3-look1-rescore",
+ "set": "thainer22-test",
+ "f1": {
+  "all": 88.6,
+  "not-in-train": 88.46,
+  "three-types": 90.61
+ },
+ "p": {
+  "all": 87.62,
+  "not-in-train": 87.5,
+  "three-types": 89.79
+ },
+ "r": {
+  "all": 89.6,
+  "not-in-train": 89.44,
+  "three-types": 91.44
+ }
+}
