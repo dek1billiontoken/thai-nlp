@@ -154,6 +154,10 @@ were scored:
 | thai-nlp linear model (ALT, PUD, sukity only) | | | 65.2 | 48.0 | 46.0 |
 | thai-nlp rules (`sent_tokenize`; ALT, PUD, sukity only) | | | 13.3 | 4.1 | 0.0 |
 
+On our hand-written hard cases (`bench/hard/`: chat, speech, meetings, mixed Thai–English, medical
+notes), Core-Lite splits informal text without spaces better (boundary F1 82.4 vs our 72.8): our
+model misses boundaries after particles when no space follows.
+
 The transformer models are the Hugging Face repositories `JonusNattapong/thai-nlp-sent-large`,
 `JonusNattapong/thai-nlp-sent-base` and `JonusNattapong/thai-nlp-sent-small` (public, CC BY-SA 4.0):
 `sentence-q8.model` for this crate, the PyTorch checkpoint beside it. On a 4-core CPU the base model
