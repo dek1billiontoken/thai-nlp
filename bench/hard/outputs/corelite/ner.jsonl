@@ -1,0 +1,60 @@
+{"id": "ner-001", "entities": [[0, 15, "ORGANIZATION"], [27, 38, "ORGANIZATION"], [60, 72, "DATE"], [78, 86, "TIME"], [90, 115, "FACILITY"]]}
+{"id": "ner-002", "entities": [[0, 17, "PERSON"], [29, 34, "AGO"], [38, 54, "ORGANIZATION"], [91, 109, "ORGANIZATION"], [117, 128, "FACILITY"], [129, 139, "LOCATION"]]}
+{"id": "ner-003", "entities": [[0, 19, "ORGANIZATION"], [28, 50, "ORGANIZATION"], [51, 61, "MONEY"], [83, 91, "ORGANIZATION"], [104, 110, "DATE"], [136, 164, "ORGANIZATION"], [166, 171, "ORGANIZATION"]]}
+{"id": "ner-004", "entities": [[29, 49, "ORGANIZATION"], [52, 62, "ORGANIZATION"], [65, 80, "FACILITY"], [88, 101, "DATE"], [107, 115, "TIME"], [128, 139, "ORGANIZATION"]]}
+{"id": "ner-005", "entities": [[6, 19, "ORGANIZATION"], [40, 58, "ORGANIZATION"], [65, 98, "URL"], [107, 119, "PHONE"], [127, 133, "DATE"], [137, 144, "DATE"]]}
+{"id": "ner-006", "entities": [[0, 17, "PERSON"], [27, 37, "ORGANIZATION"], [54, 69, "ORGANIZATION"], [77, 85, "LOCATION"]]}
+{"id": "ner-007", "entities": [[0, 21, "PERSON"], [30, 39, "LOCATION"], [40, 47, "LOCATION"], [63, 79, "FACILITY"], [87, 99, "DATE"], [114, 125, "MONEY"]]}
+{"id": "ner-008", "entities": [[19, 34, "LEN"], [48, 56, "TIME"], [64, 76, "DATE"], [80, 89, "LOCATION"], [90, 98, "LOCATION"], [129, 146, "TIME"]]}
+{"id": "ner-009", "entities": [[0, 18, "ORGANIZATION"], [28, 35, "PERSON"], [47, 61, "ORGANIZATION"], [75, 85, "MONEY"], [104, 108, "TIME"]]}
+{"id": "ner-010", "entities": [[19, 35, "ORGANIZATION"], [38, 55, "ORGANIZATION"], [58, 87, "FACILITY"], [107, 115, "TIME"], [136, 145, "TIME"]]}
+{"id": "ner-011", "entities": [[7, 25, "PERSON"], [39, 48, "LOCATION"], [49, 58, "LOCATION"], [59, 70, "LOCATION"], [71, 76, "ZIP"], [81, 93, "PHONE"]]}
+{"id": "ner-012", "entities": [[18, 32, "FACILITY"], [32, 42, "LOCATION"], [42, 54, "LOCATION"], [54, 64, "LOCATION"], [64, 72, "LOCATION"], [72, 77, "ZIP"], [79, 102, "PERSON"], [103, 115, "PHONE"]]}
+{"id": "ner-013", "entities": [[0, 20, "PERSON"], [28, 39, "LOCATION"], [40, 52, "LOCATION"], [53, 64, "LOCATION"], [65, 78, "LOCATION"], [79, 84, "ZIP"], [91, 113, "URL"]]}
+{"id": "ner-014", "entities": [[15, 26, "LOCATION"], [34, 43, "LOCATION"], [44, 58, "LOCATION"], [59, 68, "LOCATION"], [69, 74, "ZIP"], [85, 103, "PERSON"], [111, 123, "PHONE"]]}
+{"id": "ner-015", "entities": [[29, 47, "LOCATION"], [48, 59, "FACILITY"], [60, 72, "LOCATION"], [73, 94, "LOCATION"], [95, 113, "LOCATION"], [114, 119, "ZIP"]]}
+{"id": "ner-016", "entities": [[25, 44, "FACILITY"], [45, 55, "LOCATION"], [56, 67, "LOCATION"], [68, 78, "LOCATION"], [79, 89, "LOCATION"], [90, 95, "ZIP"], [101, 111, "PERSON"], [119, 131, "PHONE"]]}
+{"id": "ner-017", "entities": [[19, 47, "ORGANIZATION"], [72, 85, "LOCATION"], [86, 96, "LOCATION"], [97, 106, "LOCATION"], [107, 115, "LOCATION"], [116, 121, "ZIP"], [145, 158, "ZIP"]]}
+{"id": "ner-018", "entities": [[28, 31, "LOCATION"], [32, 38, "LOCATION"], [39, 52, "LOCATION"], [53, 61, "LOCATION"], [62, 67, "ZIP"], [78, 101, "PERSON"], [117, 129, "PHONE"]]}
+{"id": "ner-019", "entities": [[24, 33, "LOCATION"], [45, 61, "FACILITY"], [62, 74, "LOCATION"], [75, 87, "LOCATION"], [88, 95, "LOCATION"], [96, 101, "ZIP"], [115, 126, "DATE"]]}
+{"id": "ner-020", "entities": [[9, 27, "PERSON"], [33, 38, "AGO"], [46, 57, "LOCATION"], [57, 67, "LOCATION"], [75, 96, "URL"], [102, 113, "PHONE"]]}
+{"id": "ner-021", "entities": [[0, 24, "PERSON"], [28, 31, "ORGANIZATION"], [42, 62, "ORGANIZATION"], [107, 169, "LAW"]]}
+{"id": "ner-022", "entities": [[0, 4, "LOCATION"], [11, 33, "ORGANIZATION"], [35, 41, "ORGANIZATION"], [62, 78, "LOCATION"], [91, 99, "TIME"], [110, 122, "DATE"], [127, 135, "TIME"], [146, 157, "DATE"]]}
+{"id": "ner-023", "entities": [[0, 21, "PERSON"], [38, 57, "ORGANIZATION"], [59, 63, "ORGANIZATION"], [104, 108, "ORGANIZATION"], [159, 163, "PHONE"]]}
+{"id": "ner-024", "entities": [[0, 4, "ORGANIZATION"], [11, 28, "ORGANIZATION"], [30, 37, "ORGANIZATION"], [52, 60, "LOCATION"], [61, 74, "LOCATION"], [75, 86, "DATE"], [88, 95, "DATE"], [114, 147, "LAW"], [159, 169, "MONEY"]]}
+{"id": "ner-025", "entities": [[0, 13, "ORGANIZATION"], [33, 40, "DATE"], [44, 62, "ORGANIZATION"], [96, 104, "ORGANIZATION"], [106, 118, "LOCATION"]]}
+{"id": "ner-026", "entities": [[0, 19, "PERSON"], [24, 32, "LOCATION"], [50, 58, "LOCATION"], [67, 72, "TIME"], [106, 114, "LEN"], [121, 131, "TIME"]]}
+{"id": "ner-027", "entities": [[0, 39, "LAW"], [68, 77, "MONEY"], [83, 124, "ORGANIZATION"], [126, 130, "ORGANIZATION"]]}
+{"id": "ner-028", "entities": [[9, 13, "ORGANIZATION"], [25, 36, "DATE"], [51, 64, "MONEY"], [68, 82, "ORGANIZATION"], [84, 87, "ORGANIZATION"], [91, 119, "ORGANIZATION"], [148, 154, "LOCATION"]]}
+{"id": "ner-029", "entities": [[0, 25, "PERSON"], [30, 40, "LOCATION"], [61, 66, "AGO"], [79, 91, "FACILITY"], [101, 109, "TIME"], [133, 143, "MONEY"]]}
+{"id": "ner-030", "entities": [[0, 22, "ORGANIZATION"], [24, 28, "ORGANIZATION"], [55, 68, "ORGANIZATION"], [83, 94, "PERCENT"], [109, 175, "LAW"]]}
+{"id": "ner-031", "entities": [[0, 23, "ORGANIZATION"], [25, 29, "ORGANIZATION"], [80, 91, "PERCENT"], [115, 127, "DATE"]]}
+{"id": "ner-032", "entities": [[15, 22, "TIME"], [31, 40, "MONEY"], [43, 55, "MONEY"], [78, 84, "DATE"], [88, 112, "MONEY"]]}
+{"id": "ner-033", "entities": [[0, 37, "ORGANIZATION"], [42, 69, "ORGANIZATION"], [84, 97, "MONEY"], [107, 112, "PERCENT"], [118, 122, "DATE"]]}
+{"id": "ner-034", "entities": [[10, 26, "ORGANIZATION"], [53, 61, "MONEY"], [88, 99, "DATE"], [118, 130, "DATE"]]}
+{"id": "ner-035", "entities": [[0, 29, "ORGANIZATION"], [48, 53, "PERCENT"], [80, 90, "MONEY"], [108, 116, "TIME"]]}
+{"id": "ner-036", "entities": [[24, 31, "LOCATION"], [32, 45, "MONEY"], [48, 58, "DATE"], [71, 86, "ORGANIZATION"], [93, 107, "ORGANIZATION"]]}
+{"id": "ner-037", "entities": [[0, 33, "ORGANIZATION"], [35, 39, "ORGANIZATION"], [41, 55, "ORGANIZATION"], [79, 98, "DATE"], [107, 117, "PERCENT"]]}
+{"id": "ner-038", "entities": [[0, 23, "PERSON"], [47, 85, "ORGANIZATION"], [100, 113, "MONEY"], [134, 138, "TIME"], [152, 157, "PERCENT"]]}
+{"id": "ner-039", "entities": [[0, 13, "ORGANIZATION"], [45, 55, "MONEY"], [62, 67, "MONEY"], [68, 78, "MONEY"], [89, 97, "TIME"], [98, 104, "DATE"], [106, 113, "DATE"]]}
+{"id": "ner-040", "entities": [[0, 21, "ORGANIZATION"], [23, 27, "ORGANIZATION"], [59, 66, "LOCATION"], [73, 94, "MONEY"], [103, 114, "MONEY"], [126, 142, "DATE"]]}
+{"id": "ner-041", "entities": [[0, 8, "DATE"], [8, 15, "TIME"], [25, 39, "FACILITY"], [53, 58, "PERSON"]]}
+{"id": "ner-042", "entities": [[0, 6, "PERSON"], [28, 34, "LOCATION"], [42, 48, "LOCATION"], [54, 66, "TIME"]]}
+{"id": "ner-043", "entities": [[35, 41, "PERSON"], [80, 90, "PHONE"]]}
+{"id": "ner-044", "entities": [[12, 33, "URL"], [37, 45, "TIME"], [47, 58, "PERSON"], [64, 70, "TIME"]]}
+{"id": "ner-045", "entities": [[0, 11, "DATE"], [20, 32, "ORGANIZATION"], [35, 42, "LOCATION"], [48, 55, "PERSON"], [67, 73, "MONEY"]]}
+{"id": "ner-046", "entities": [[11, 20, "FACILITY"], [33, 36, "ORGANIZATION"], [51, 63, "FACILITY"], [76, 82, "TIME"]]}
+{"id": "ner-047", "entities": [[7, 14, "LOCATION"], [14, 20, "DATE"], [26, 30, "AGO"], [64, 72, "TIME"]]}
+{"id": "ner-048", "entities": [[13, 22, "PERSON"], [28, 36, "MONEY"], [53, 61, "DATE"]]}
+{"id": "ner-049", "entities": [[7, 16, "LOCATION"], [19, 25, "TIME"], [36, 44, "LOCATION"], [48, 56, "TIME"], [63, 67, "PERSON"], [70, 75, "PERSON"]]}
+{"id": "ner-050", "entities": [[19, 42, "URL"], [51, 57, "DATE"], [66, 72, "MONEY"], [77, 82, "LEN"]]}
+{"id": "ner-051", "entities": [[0, 25, "PERSON"], [48, 61, "ORGANIZATION"], [62, 83, "ORGANIZATION"], [126, 141, "TEMPERATURE"], [150, 155, "TIME"]]}
+{"id": "ner-052", "entities": [[15, 20, "AGO"], [29, 37, "FACILITY"], [39, 49, "LOCATION"], [59, 67, "TIME"], [78, 85, "DATE"], [108, 125, "TEMPERATURE"]]}
+{"id": "ner-053", "entities": [[0, 12, "ORGANIZATION"], [13, 29, "ORGANIZATION"], [31, 34, "ORGANIZATION"], [72, 78, "DATE"], [83, 95, "DATE"], [142, 146, "PHONE"]]}
+{"id": "ner-054", "entities": [[17, 35, "PERSON"], [65, 77, "DATE"], [83, 91, "TIME"], [115, 126, "PHONE"]]}
+{"id": "ner-055", "entities": [[0, 16, "PERSON"], [18, 24, "PERSON"], [31, 36, "AGO"], [55, 65, "FACILITY"], [78, 95, "TEMPERATURE"], [134, 139, "TIME"]]}
+{"id": "ner-056", "entities": [[3, 15, "ORGANIZATION"], [19, 25, "DATE"], [27, 34, "DATE"], [75, 97, "FACILITY"], [110, 124, "TIME"]]}
+{"id": "ner-057", "entities": [[0, 17, "PERSON"], [25, 39, "ORGANIZATION"], [79, 86, "LEN"], [104, 115, "TIME"]]}
+{"id": "ner-058", "entities": [[0, 9, "ORGANIZATION"], [21, 32, "DATE"], [43, 59, "LOCATION"], [69, 84, "TEMPERATURE"], [118, 132, "TIME"]]}
+{"id": "ner-059", "entities": [[36, 43, "LOCATION"], [44, 55, "LOCATION"], [56, 66, "LOCATION"], [67, 75, "LOCATION"], [76, 81, "ZIP"], [99, 111, "URL"], [123, 137, "TIME"]]}
+{"id": "ner-060", "entities": [[0, 20, "PERSON"], [33, 65, "ORGANIZATION"], [67, 72, "ORGANIZATION"], [83, 87, "DATE"], [111, 123, "MONEY"], [143, 153, "PERCENT"]]}
